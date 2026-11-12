@@ -4,7 +4,7 @@
 
 ## Data Summary
 
-*Status: scope decisions taken; the analysis dataset is built (`Code/outputs/data/analysis.parquet`, 7,053 children). The description of the old two-column environmental export has been reduced to a note, since it is not used. The descriptions of PR and HR variables that were not selected are still present, pending one open question (survey design variables, under Decisions). All counts are unweighted, from `Code/01_describe_sources.py` (full output in `Code/outputs/01_describe/describe.txt`) and the build scripts' logs.*
+*Status: scope decisions taken; the analysis dataset is built (`Code/outputs/data/analysis.parquet`, 7,780 children, of whom 7,053 have a location). The description of the old two-column environmental export has been reduced to a note, since it is not used. PR and HR variables that were not selected are named once and not described. Step 1 closed on 2026-11-12. All counts are unweighted, from `Code/01_describe_sources.py` (full output in `Code/outputs/01_describe/describe.txt`) and the build scripts' logs.*
 
 ### Provenance
 
@@ -42,36 +42,33 @@ All 8,957 households in PR match HR, and all 340 PR clusters match GE in both di
 
 ### Malaria test results (PR)
 
-Children aged 0–59 months are tested: `hc1` (age in months) is present for 8,125 persons. Both test results are biomarker measurements, not reports or model outputs.
+Children aged 0–59 months are tested: 8,125 children are eligible, and 7,780 have a usable microscopy result (the rest were not present, refused, or had an unusable sample). Both test results are biomarker measurements, not reports or model outputs.
 
-| Variable | Label | Coding and counts (unweighted) |
+| Variable | Label | Coding and counts among the 7,780 (unweighted) |
 | --- | --- | --- |
-| `hml33` | result of malaria measurement | measured 7,780; not present 201; refused 130; other 9; missing 5 (of the 8,125 children) |
-| `hml35` | result of malaria rapid test (RDT) | negative 6,134; positive 1,653; 7,787 with a result |
-| `hml32` | final result of malaria from blood smear (microscopy) | negative 6,897; positive 883; test undetermined 5; sample not found in lab 2; 7,787 with a code |
-| `hml32a`–`hml32d` | species present: *P. falciparum*, *malariae*, *ovale*, *vivax* | recorded for the 883 microscopy positives |
+| `hml32` (outcome) | final result of malaria from blood smear (microscopy) | 0 negative 6,897; 1 positive 883 |
+| `hml35` (carried, not the outcome) | result of malaria rapid test (RDT) | 0 negative; 1 positive; present for all 7,780 |
 
 The RDT brand and target antigen are not in the data file. They have to be taken from the survey report, which has not yet been opened.
 
 ### Household and person characteristics
 
-These are the variables that match the brief's risk factors. None has missing values in either file.
+The selected variables, as carried in the analysis dataset. Codes are DHS codes.
 
-| Variable | File | Meaning | Coding / unit |
+| Variable | Source file | Meaning | Coding / unit |
 | --- | --- | --- | --- |
-| `hv253` | HR (also carried in PR) | dwelling sprayed against mosquitoes (IRS) in last 12 months | no 7,774; yes 1,109; don't know 74 households |
-| `sh117a` | HR | months since dwelling last sprayed | months; present for the 1,109 sprayed households |
-| `hv253a`–`hv253z` | HR | who sprayed (government, private, NGO, other, don't know) | 0/1 |
-| `hv270` | HR, PR | wealth index quintile | 1 poorest … 5 richest |
-| `hv271` | HR, PR | wealth index factor score | integer with 5 implied decimals. The index is a principal-components score built by DHS from asset and housing items, so it is a constructed score, not a measurement. |
-| `hv213`, `hv214`, `hv215` | HR | main floor, wall and roof material | DHS categorical codes (e.g. roof: thatch 2,986, iron sheets 5,737 households) |
-| `hv201`, `hv205`, `hv206` | HR | drinking water source, toilet type, electricity | DHS categorical codes |
-| `hml1` | HR | number of mosquito nets in household | count, 0–7 |
-| `hml12`, `hml20`, `hml10` | PR | net slept under last night: type; LLIN; ITN | 0 none, 1 ITN only, 3 untreated only; 0/1; 0/1 |
-| `hv103`, `hv104`, `hc1` | PR | slept in household last night; sex; age in months | 0/1; 1 male, 2 female; months |
-| `hc56`, `hc57` | PR | altitude-adjusted haemoglobin; anaemia level | g/dl × 10 (range 18–187); 1 severe … 4 not anaemic |
+| `hv104` | PR | sex | 1 male, 2 female |
+| `hml16a` | PR | age in months (corrected from the individual file) | months, 0–59 |
+| `hml19` | PR | slept under an ever-treated net last night | 0 no, 1 yes |
+| `hv253` | HR | dwelling sprayed against mosquitoes (IRS) in last 12 months | 0 no, 1 yes; "don't know" set to missing |
+| `hv270` | HR | wealth index quintile | 1 poorest … 5 richest. DHS builds the index as a principal-components score from asset and housing items, so it is a constructed score, not a measurement. |
+| `hv213`, `hv214`, `hv215` | HR | main floor, wall and roof material | DHS categorical codes (e.g. roof: thatch 2,986, iron sheets 5,737 households in HR) |
+| `hv005`, `hv022`, `hv001` | PR | sample weight (÷ 1,000,000), stratum, cluster (= PSU) | survey design |
+| `hv008`, `hv024`, `hv025` | PR | interview month (CMC), region, urban/rural/refugee | as described under Structure and linkage |
 
-`hv253` is the only IRS variable. It records whether the dwelling was sprayed, not when relative to the malaria test, apart from `sh117a`.
+`hv253` records whether the dwelling was sprayed in the 12 months before the interview, not when relative to the malaria test.
+
+Not selected, and not described further: the other malaria-module variables (test status `hml33`, species `hml32a`–`d`, other net variables), who sprayed and when (`hv253a`–`z`, `sh117a`), the wealth factor score `hv271`, water, toilet and electricity (`hv201`, `hv205`, `hv206`), haemoglobin and anaemia (`hc56`, `hc57`), age in years `hv105`, and district `shdistrict`. All remain in the source files; `Code/outputs/01_describe/PR_variables.csv` and `HR_variables.csv` list every variable.
 
 ### Geography
 
@@ -142,12 +139,13 @@ The user's direction is one combined dataset, built from the original DHS files 
 | tested children kept | 7,780 |
 | after left join to HR on `hv001`, `hv002` | 7,780 (all matched; HR keys unique) |
 
-Result: 7,780 children in 4,991 households and 340 clusters, with 17 columns. From PR: `hv001`, `hv002`, `hvidx`, `hv005`, `hv008`, `hv104`, `hv024`, `hv025`, `hml32`, `hml35`, `hml16a`, `hml19`. From HR: `hv270`, `hv213`, `hv214`, `hv215`, `hv253`. Values are DHS numeric codes, with labels as in the tables above, except for the one cleaning step below. `hv005` is still the stored integer (divide by 1,000,000 for the weight). Outcome among the 7,780: negative 6,897, positive 883.
+Result: 7,780 children in 4,991 households and 340 clusters, with 18 columns. From PR: `hv001`, `hv002`, `hvidx`, `hv005`, `hv008`, `hv022`, `hv104`, `hv024`, `hv025`, `hml32`, `hml35`, `hml16a`, `hml19`. From HR: `hv270`, `hv213`, `hv214`, `hv215`, `hv253`. Values are DHS numeric codes, with labels as in the tables above, except for the one cleaning step below. `hv005` is still the stored integer (divide by 1,000,000 for the weight). Outcome among the 7,780: negative 6,897, positive 883.
 
 - **Decision (age): `hv105` dropped; `hml16a` is the age variable.** Taken by the user. `hv105` (age in completed years, household schedule) runs 0–5 among the tested children. 155 of them have `hv105` = 5 although all are 0–59 months by `hml16a` (age in months, corrected from the individual file). For some the two disagree by more than the rounding of years: 4 children under 12 months by `hml16a` have `hv105` = 5. `hml16a` is the age measure for the tested children. Supersedes the first build of merge 1, which kept `hv105` (18 columns).
+- **Decision (survey design variables): `hv022` added.** Taken by the user. The weight `hv005` and the stratum `hv022` (16 strata: the 15 regions and refugee settlements) are carried. The primary sampling unit `hv021` is identical to `hv001` for every person in PR, so `hv001` serves as the PSU and `hv021` is not duplicated. Reason: regional prevalence needs the weight, and its confidence intervals need PSU and stratum. Children in one cluster share their environmental values and are not independent, which also matters for how a model's train/test split is drawn. The weight is not uniform: across clusters, `hv005` ÷ 1,000,000 runs from 0.08 to 15.50. Before → after: 17 → 18 columns in merge 1.
 - **Cleaning (IRS "don't know").** Taken by the user. `hv253` = 8 ("don't know") set to missing for 41 children (74 households in all of HR), leaving 6,721 no and 1,018 yes. Reason: "don't know" is not an answer about spraying, and coding it as "no" would assert one. It is now the only column with missing values in merge 1. Supersedes the first build, which left it coded 8.
 
-**Merge 2: + cluster GPS (GE)** — `Code/03_merge_gps.py`. Left join on `hv001` = `DHSCLUST`; GPS cluster ids are unique, every child's cluster matched, and the row count is unchanged at 7,780. Columns added: `LATNUM`, `LONGNUM` (decimal degrees, WGS84, displaced by DHS), `ALT_GPS`, `ALT_DEM` (metres), `SOURCE`. Result: 7,780 rows × 22 columns.
+**Merge 2: + cluster GPS (GE)** — `Code/03_merge_gps.py`. Left join on `hv001` = `DHSCLUST`; GPS cluster ids are unique, every child's cluster matched, and the row count is unchanged at 7,780. Columns added: `LATNUM`, `LONGNUM` (decimal degrees, WGS84, displaced by DHS), `ALT_GPS`, `ALT_DEM` (metres), `SOURCE`. Result: 7,780 rows × 23 columns (22 before `hv022` was added).
 
 Cleaning in merge 2, agreed with the user. Both are DHS placeholder codes, not wrong values, and setting them to missing stops them being read as data:
 
@@ -159,9 +157,26 @@ Cleaning in merge 2, agreed with the user. Both are DHS placeholder codes, not w
 
 After cleaning, located clusters span latitude −1.364 to 3.569 and longitude 29.623 to 34.922. `ALT_GPS` runs 591–2,290 m and `ALT_DEM` 619–2,282 m. `ALT_DEM` is far more complete than `ALT_GPS` (120 children missing against 1,088).
 
-**Merge 3: + environmental columns** — `Code/04_merge_env.py`. All nine columns of `Uganda_Malaria_Env_Full-new.csv` (decision taken by the user), left-joined on `hv001`, `hv002`, `hvidx`; one-to-one, every child matched, 7,780 rows × 31 columns.
+**Decision (altitude): `ALT_DEM` only.** Taken by the user. `ALT_GPS` is not carried into the analysis dataset. Reason: `ALT_DEM` is missing for 120 children (4 clusters, all without coordinates), against 1,088 for `ALT_GPS`. Both are in metres, and `ALT_DEM` is the SRTM elevation-model value at the displaced point, so it is a model-derived value.
 
-**Decision (scope): children without a location are dropped.** Taken by the user. The 727 children without coordinates are exactly the 727 without environmental values. They are dropped, leaving the analysis dataset.
+**Merge 3: + environmental columns** — `Code/04_merge_env.py`. All nine columns of `Uganda_Malaria_Env_Full-new.csv` (decision taken by the user), left-joined on `hv001`, `hv002`, `hvidx`; one-to-one, every child matched.
+
+**Decision (scope, current): all 7,780 children kept, with a flag `has_location`.** Taken by the user, reversing the decision below. `has_location` = 1 for the 7,053 children whose cluster has coordinates, and therefore environmental values. It is 0 for the 727 without: 674 in 22 refugee-settlement clusters withheld by DHS, and 53 in clusters 172 and 208, whose location DHS could not verify. Reason: the 727 children have a test result, every child and household variable, and a region (`hv024`) and stratum (`hv022`). Regional prevalence and its weights cover them, and dropping them would leave West Nile's figure describing only its host communities. Analyses that need environmental values use `has_location` = 1. The two samples, 7,780 and 7,053, are to be stated wherever each is used.
+
+Analysis dataset (`Code/outputs/data/analysis.parquet`): 7,780 children, 4,991 households, 340 clusters, 32 columns. Outcome `hml32`: negative 6,897, positive 883.
+
+| Missing values | All 7,780 | `has_location` = 1 (7,053) |
+| --- | --- | --- |
+| `hv253` (IRS; "don't know" set to missing) | 41 | 41 |
+| `LATNUM`, `LONGNUM` and all nine environmental columns | 727 each | 0 |
+| `ALT_DEM` | 120 | 0 |
+| every other column | 0 | 0 |
+
+**Missing data: left missing, nothing imputed.** Taken by the user. The gaps are systematic, not random. The 727 are exactly the clusters DHS withheld or could not verify, and filling them would invent a location. The 41 are the children whose household did not know whether it was sprayed. For a model on the 7,053 children with a location, the only missing values are those 41 `hv253` values. How a model handles them (drop the 41, a separate "don't know" category, or an estimator that accepts missing values) is a modelling choice, left to the step that fits the model.
+
+*Superseded: the decision below was reversed by the user in favour of the flag above.*
+
+**Decision (scope, superseded): children without a location are dropped.** Taken by the user. The 727 children without coordinates are exactly the 727 without environmental values. They are dropped, leaving the analysis dataset.
 
 | | Children | Households | Clusters |
 | --- | --- | --- | --- |
@@ -173,16 +188,13 @@ After cleaning, located clusters span latitude −1.364 to 3.569 and longitude 2
 
 What this costs. The analysis dataset contains no refugee-settlement children: `hv025` is now urban 1,482 and rural 5,571, and the "refugee" category is empty. Inferences cannot extend to the refugee population, which DHS sampled as its own stratum. The dropped children are not spread evenly across regions (`hv024`): West Nile 435, Tooro 104, Ankole 79, Acholi 48, Lango 35, Bunyoro 26, and none elsewhere. West Nile loses the most, 435 children, all from refugee-settlement clusters (the two unverified clusters are in Lango and Acholi). The DHS sample weights were designed for the full sample including refugee settlements. Any weighted figure from the analysis dataset describes the non-refugee population of the 316 located clusters.
 
-Analysis dataset (`Code/outputs/data/analysis.parquet`): 7,053 children × 31 columns. Outcome `hml32`: negative 6,269, positive 784. Missing values: `hv253` 41 (IRS "don't know") and `ALT_GPS` 968. `ALT_DEM` is now complete, since its 4 missing clusters were among those dropped. Every other column, including all nine environmental columns, is complete.
+The superseded version of the dataset had 7,053 children × 31 columns (no `has_location`, `ALT_GPS` still present): outcome negative 6,269, positive 784; missing `hv253` 41 and `ALT_GPS` 968.
 
 ### Decisions
 
-Taken: survey round (2018–19 only); spatial unit (region; no district file); outcome (`hml32`); net variable (`hml19`); age variable (`hml16a`; `hv105` dropped); IRS "don't know" set to missing; GPS placeholders set to missing; environmental data (all nine columns of the nine-column export); children without a location dropped (727); old two-column export to trash; region shapefile publisher accepted as unknown; stray `UGGE7IFL.shp` copy kept. Superseded: "the environmental export of record is the two-column `Uganda_Malaria_Env_Full-new.csv`" (that file was overwritten).
+Taken: survey round (2018–19 only); spatial unit (region; no district file); outcome (`hml32`); net variable (`hml19`); age variable (`hml16a`; `hv105` dropped); survey design variables (`hv005`, `hv022`; `hv001` as PSU); IRS "don't know" set to missing; GPS placeholders set to missing; altitude (`ALT_DEM` only); environmental data (all nine columns of the nine-column export); all 7,780 children kept with `has_location`; missing values left missing; old two-column export to trash; region shapefile publisher accepted as unknown; stray `UGGE7IFL.shp` copy kept. Superseded: "the environmental export of record is the two-column `Uganda_Malaria_Env_Full-new.csv`" (that file was overwritten); "children without a location are dropped" (reversed).
 
-Open:
-
-- **Survey design variables.** The dataset carries the weight `hv005`, but not the primary sampling unit `hv021` or the stratum `hv022`. Standard errors that respect the survey design (clustered by PSU, stratified) need both. Children in the same cluster share their environmental values and are not independent observations. Whether to add them is not yet decided. Once it is, the descriptions of PR and HR variables that were not selected come out of this summary.
-- **Old export to trash.** Not yet done. The Obsidian CLI is not enabled in this vault, so the file was not moved by script.
+Outstanding housekeeping (no bearing on the data used): the old two-column export is still to be moved to trash. The Obsidian CLI is not enabled in this vault, so the file was not moved by script, and no script reads it.
 
 ## Research Question
 
@@ -206,6 +218,8 @@ Open:
 | 6 | The user decided to drop `hv105` and to set IRS "don't know" to missing; rebuilt merge 1. Before → after: 18 → 17 columns; `hv253` = 8 for 41 children → missing (no missing values → 41). Row count unchanged at 7,780. Built merge 2, adding GPS (`LATNUM`, `LONGNUM`, `ALT_GPS`, `ALT_DEM`, `SOURCE`) on `hv001` = `DHSCLUST`: all matched, 7,780 rows × 22 columns. Set (0, 0) coordinates to missing for 24 clusters (727 children), and 9999 altitudes for 49 (`ALT_GPS`) and 4 (`ALT_DEM`) clusters. Merge 3 (environmental CSV) on hold at the user's request. | `Code/02_merge_pr_hr.py`, `Code/03_merge_gps.py`; `Code/outputs/data/01_pr_hr.*`, `02_pr_hr_ge.*` |
 | 7 | The user replaced `Uganda_Malaria_Env_Full-new.csv` with the nine-column export from the active GEE script (checksum `fad1d8f3…` → `1e9900d8…`). The two-column `-new` file no longer exists, and its "export of record" status is marked superseded. Described the new file: 7,780 rows, same children as the upload. Monthly rainfall totals, day/night LST, NDVI, EVI and SMAP soil moisture, with 2 km buffer means and single-month lags. All 9 columns are missing for exactly the 727 children in the 24 clusters at (0, 0). A rainfall construction check against the old file gives a median ratio of 1.000. Flagged that `precip_lag2` has a different meaning and unit in the two files. | `Code/01b_describe_env_new.py`; `Code/outputs/01_describe/describe_env_new.txt` |
 | 8 | The user decided on: all nine environmental columns; dropping children without a location; the old export to trash; keeping the stray `.shp` copy; region shapefile publisher unknown. Built merge 3 (environmental columns, all matched, 7,780 × 31) and dropped the 727 children without coordinates or environmental values: 674 refugee-settlement, 53 unverified-location. Before → after: 7,780 → 7,053 children, 4,991 → 4,574 households, 340 → 316 clusters; outcome positives 883 → 784. Reduced the old export's description in `Data Summary` to a note. The move to trash was blocked: the Obsidian CLI is not enabled, and the file was not moved by shell. Made `01_describe_sources.py` and `01b_describe_env_new.py` skip the old file once it is gone. Re-ran merges 1–3 in order. | `Code/04_merge_env.py`; `Code/outputs/data/analysis.*` |
+| 9 | Explained to the user what the 727 dropped children were and how survey weights bear on each stage of their plan. Checked that `hv021` (PSU) equals `hv001` for every person, and the cluster weight range (0.08–15.50). The user then decided to: reverse the drop and keep all 7,780 children with a `has_location` flag; add the stratum `hv022`; use `ALT_DEM` for altitude and not carry `ALT_GPS`; leave missing values missing. Rebuilt merges 1–3. Before → after: analysis dataset 7,053 × 31 → 7,780 × 32 (4,574 → 4,991 households, 316 → 340 clusters, outcome positives 784 → 883). Merge 1 went 17 → 18 columns and merge 2 22 → 23. With `has_location` = 1, the only missing values are `hv253` (41). The earlier drop is kept in `Data Summary`, marked superseded. | `Code/02_merge_pr_hr.py`, `Code/04_merge_env.py`; `Code/outputs/data/analysis.*` |
+| 10 | Step 1 closed by the user. With the variable set settled, removed from `Data Summary` the descriptions of PR and HR variables not in the analysis dataset, leaving a one-line list of their names. The descriptions of the selected variables were rewritten to match the analysis dataset. Never discussed and left as they are: no further variables from the brief were added. | `Appendix.md` |
 
 ## Code Summary
 
@@ -215,7 +229,7 @@ Open:
 | `Code/01b_describe_env_new.py` | Step 1 description of the nine-column Earth Engine export: structure, keys and coordinates against the uploaded points, ranges, which rows are missing, constancy within cluster-month, and a check that its monthly rainfall totals match the old file's two-month daily mean × 61 days. Run with `cd Code && uv run python 01b_describe_env_new.py`. No parameters or seeds. | `Attachments/Uganda_Malaria_Env_Full-new.csv`, `Uganda_Malaria_Env_Full.csv`, `malaria_points_for_gee.csv`, `UGGE7IFL/UGGE7IFL.shp` | `Code/outputs/01_describe/describe_env_new.txt` |
 | `Code/02_merge_pr_hr.py` | Merge 1 of the analysis dataset. Keeps PR children with `hml32` ∈ {0, 1}, selects the agreed PR and HR columns, and left-joins HR on `hv001`, `hv002` (validated many-to-one, asserts every child matches). Keeps DHS numeric codes, except `hv253` = 8 → missing. Run with `cd Code && uv run python 02_merge_pr_hr.py`. No parameters or seeds. | `Attachments/UGPR7IFL.DTA`, `UGHR7IFL.DTA` | `Code/outputs/data/01_pr_hr.parquet` (used by the next merge), `01_pr_hr.csv` (same, for inspection), `01_pr_hr_log.txt` (row counts) |
 | `Code/03_merge_gps.py` | Merge 2. Left-joins the GPS cluster table on `hv001` = `DHSCLUST` (validated many-to-one, asserts every child matches). Adds `LATNUM`, `LONGNUM`, `ALT_GPS`, `ALT_DEM`, `SOURCE`. Sets (0, 0) coordinates and 9999 altitudes to missing at cluster level before joining. Run with `cd Code && uv run python 03_merge_gps.py`, after `02_merge_pr_hr.py`. No parameters or seeds. | `Code/outputs/data/01_pr_hr.parquet`, `Attachments/UGGE7IFL/UGGE7IFL.shp` | `Code/outputs/data/02_pr_hr_ge.parquet`, `02_pr_hr_ge.csv`, `02_pr_hr_ge_log.txt` |
-| `Code/04_merge_env.py` | Merge 3 and the scope restriction. Left-joins all nine environmental columns on `hv001`, `hv002`, `hvidx` (validated one-to-one, asserts every child matches). Then drops children without coordinates, after checking they are the same children as those without environmental values. Run with `cd Code && uv run python 04_merge_env.py`, after `03_merge_gps.py`. No parameters or seeds. | `Code/outputs/data/02_pr_hr_ge.parquet`, `Attachments/Uganda_Malaria_Env_Full-new.csv` | `Code/outputs/data/analysis.parquet` (the analysis dataset), `analysis.csv`, `analysis_log.txt` |
+| `Code/04_merge_env.py` | Merge 3. Left-joins all nine environmental columns on `hv001`, `hv002`, `hvidx` (validated one-to-one, asserts every child matches). Drops `ALT_GPS`. Adds `has_location` (1 = cluster has coordinates), after asserting that the children without coordinates are exactly those without environmental values. Keeps all 7,780 children. Logs missing values for all children and for `has_location` = 1. Run with `cd Code && uv run python 04_merge_env.py`, after `03_merge_gps.py`. No parameters or seeds. | `Code/outputs/data/02_pr_hr_ge.parquet`, `Attachments/Uganda_Malaria_Env_Full-new.csv` | `Code/outputs/data/analysis.parquet` (the analysis dataset), `analysis.csv`, `analysis_log.txt` |
 
 Full rebuild, in order: `cd Code && uv run python 02_merge_pr_hr.py && uv run python 03_merge_gps.py && uv run python 04_merge_env.py`. The DHS files and every row-level output are kept out of version control (see `Attachments/SOURCE.md`), so a fresh clone needs the source files placed in `Attachments/` first.
 

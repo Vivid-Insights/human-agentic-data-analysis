@@ -14,6 +14,8 @@ Choices (agreed with the user, recorded in Appendix.md > Data Summary):
 - hv105 (age in years) not selected: it disagrees with hml16a (age in months) for some
   children, and hml16a is the age measure for the tested children.
 - hv253 = 8 ("don't know") set to missing. Otherwise values are kept as DHS codes.
+- Survey design: hv005 (weight) and hv022 (stratum). The PSU hv021 is identical to hv001
+  in this survey, so hv001 serves as the PSU.
 """
 
 from __future__ import annotations
@@ -30,7 +32,7 @@ ATT = CODE.parent / "Attachments"
 OUT = CODE / "outputs" / "data"
 OUT.mkdir(parents=True, exist_ok=True)
 
-PR_COLS = ["hv001", "hv002", "hvidx", "hv005", "hv008", "hv104", "hv024",
+PR_COLS = ["hv001", "hv002", "hvidx", "hv005", "hv008", "hv022", "hv104", "hv024",
            "hv025", "hml32", "hml35", "hml16a", "hml19"]
 HR_COLS = ["hv001", "hv002", "hv270", "hv213", "hv214", "hv215", "hv253"]
 KEEP_HML32 = [0, 1]
