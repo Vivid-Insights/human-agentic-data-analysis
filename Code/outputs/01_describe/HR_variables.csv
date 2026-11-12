@@ -1,0 +1,1830 @@
+variable,label,dtype,non_missing,pct_non_missing
+hhid,case identification,str,8957,100.0
+hv000,country code and phase,str,8957,100.0
+hv001,cluster number,int16,8957,100.0
+hv002,household number,int16,8957,100.0
+hv003,respondent's line number (answering household questionnaire),int8,8957,100.0
+hv004,ultimate area unit,int16,8957,100.0
+hv005,household sample weight (6 decimals),int32,8957,100.0
+hv006,month of interview,int8,8957,100.0
+hv007,year of interview,int16,8957,100.0
+hv008,date of interview (cmc),int16,8957,100.0
+hv008a,date of interview century day code (cdc),int32,8957,100.0
+hv009,number of household members,int8,8957,100.0
+hv010,number of eligible women in household,int8,8957,100.0
+hv011,na - number of eligible men in household,float64,0,0.0
+hv012,number of de jure members,int8,8957,100.0
+hv013,number of de facto members,int8,8957,100.0
+hv014,number of children 5 and under (de jure),int8,8957,100.0
+hv015,result of household interview,int8,8957,100.0
+hv016,day of interview,int8,8957,100.0
+hv017,number of visits,int8,8957,100.0
+hv018,interviewer identification,int16,8957,100.0
+hv019,na - keyer identification,float64,0,0.0
+hv020,ever-married sample,int8,8957,100.0
+hv021,primary sampling unit,int16,8957,100.0
+hv022,sample strata for sampling errors,int8,8957,100.0
+hv023,stratification used in sample design,int8,8957,100.0
+hv024,region,int8,8957,100.0
+hv025,type of place of residence,int8,8957,100.0
+hv026,na - place of residence,float64,0,0.0
+hv027,household selected for male interview,int8,8957,100.0
+hv028,household weight for male subsample (6 decimals),int8,8957,100.0
+hv030,field supervisor,int16,8957,100.0
+hv031,na - field editor,float64,0,0.0
+hv032,na - office editor,float64,0,0.0
+hv035,number of eligible children for height and weight,int8,8957,100.0
+hv040,cluster altitude in meters,float64,8851,98.8
+hv041,total adults measured,int8,8957,100.0
+hv042,household selected for hemoglobin,int8,8957,100.0
+hv045a,language of questionnaire,int8,8957,100.0
+hv045b,language of interview,int8,8957,100.0
+hv045c,native language of respondent,int8,8957,100.0
+hv046,translator used,int8,8957,100.0
+hv801,time interview started (hhmm - 24 hour clock),int16,8957,100.0
+hv802,time interview ended (hhmm - 24 hour clock),int16,8957,100.0
+hv803,length of interview in minutes,int8,8957,100.0
+hv804,number of visits for biomarker,float64,5554,62.0
+hv807d,day of biomarker visit,float64,5554,62.0
+hv807m,month of biomarker visit,float64,5554,62.0
+hv807y,year of biomarker visit,float64,5554,62.0
+hv807c,date of biomarker (cmc),float64,5554,62.0
+hv807a,date of biomarker century day code (cdc),float64,5554,62.0
+hv201,source of drinking water,int8,8957,100.0
+hv202,source of non-drinking water,float64,50,0.6
+hv201a,na - water not available for at least a day last two weeks,float64,0,0.0
+hv204,time to get to water source (minutes),int16,8957,100.0
+hv205,type of toilet facility,int8,8957,100.0
+hv206,has electricity,int8,8957,100.0
+hv207,has radio,int8,8957,100.0
+hv208,has television,int8,8957,100.0
+hv209,has refrigerator,int8,8957,100.0
+hv210,has bicycle,int8,8957,100.0
+hv211,has motorcycle/scooter,int8,8957,100.0
+hv212,has car/truck,int8,8957,100.0
+hv213,main floor material,int8,8957,100.0
+hv214,main wall material,int8,8957,100.0
+hv215,main roof material,int8,8957,100.0
+hv216,number of rooms used for sleeping,int8,8957,100.0
+hv217,relationship structure,int8,8957,100.0
+hv218,line number of head of household,int8,8957,100.0
+hv219,sex of head of household,int8,8957,100.0
+hv220,age of head of household,int8,8957,100.0
+hv221,has telephone (land-line),int8,8957,100.0
+hv225,share toilet with other households,float64,8240,92.0
+hv226,type of cooking fuel,int8,8957,100.0
+hv227,has mosquito bed net for sleeping,int8,8957,100.0
+hv228,children under 5 slept under mosquito bed net last night,float64,5085,56.8
+hv235,location of source for water,float64,8039,89.8
+hv238,number of households sharing toilet,float64,2964,33.1
+hv243a,has mobile telephone,int8,8957,100.0
+hv243b,has watch,int8,8957,100.0
+hv243c,has animal-drawn cart,int8,8957,100.0
+hv243d,has boat with a motor,int8,8957,100.0
+hv243e,has a computer,int8,8957,100.0
+hv244,owns land usable for agriculture,int8,8957,100.0
+hv245,hectares of agricultural land (1 decimal),float64,5523,61.7
+hv246,"owns livestock, herds or farm animals",int8,8957,100.0
+hv246a,na - owns cattle,float64,0,0.0
+hv246b,na - owns cows/ bulls,float64,0,0.0
+hv246c,owns horses/ donkeys/ mules,int8,8957,100.0
+hv246d,owns goats,int8,8957,100.0
+hv246e,owns sheep,int8,8957,100.0
+hv246f,owns chickens/poultry,int8,8957,100.0
+hv246g,owns exotic/cross-breed cattle,int8,8957,100.0
+hv246h,owns local cattle,int8,8957,100.0
+hv246i,owns pigs,int8,8957,100.0
+hv246j,na - owns cs,float64,0,0.0
+hv246k,na - owns cs,float64,0,0.0
+hv247,has bank account,int8,8957,100.0
+hv253,has dwelling been sprayed against mosquitoes in last 12 months,int8,8957,100.0
+hv253a,dwelling sprayed by: government worker/program,int8,8957,100.0
+hv253b,dwelling sprayed by: private company,int8,8957,100.0
+hv253c,dwelling sprayed by: ngo,int8,8957,100.0
+hv253d,na - dwelling sprayed by: cs,float64,0,0.0
+hv253e,na - dwelling sprayed by: cs,float64,0,0.0
+hv253f,na - dwelling sprayed by: cs,float64,0,0.0
+hv253g,na - dwelling sprayed by: cs,float64,0,0.0
+hv253h,na - dwelling sprayed by: cs,float64,0,0.0
+hv253x,dwelling sprayed by: other,int8,8957,100.0
+hv253z,dwelling sprayed by: don't know,int8,8957,100.0
+hv270,wealth index combined,int8,8957,100.0
+hv271,wealth index factor score combined (5 decimals),int32,8957,100.0
+hv270a,wealth index for urban/rural,int8,8957,100.0
+hv271a,wealth index factor score for urban/rural (5 decimals),int32,8957,100.0
+hml1,number of mosquito bed nets,int8,8957,100.0
+hml1a,number of mosquito bed nets with specific information,int8,8957,100.0
+hml2,number of children under mosquito bed net previous night,int8,8957,100.0
+shdistrict,district,int16,8957,100.0
+shrefugee,refugee settlements,int8,8957,100.0
+sh114g,has cassette/cd/dvd player,int8,8957,100.0
+sh114h,has table,int8,8957,100.0
+sh114i,has chair,int8,8957,100.0
+sh114j,has sofa set,int8,8957,100.0
+sh114k,has bed,int8,8957,100.0
+sh114l,has cupboard,int8,8957,100.0
+sh114m,has clock,int8,8957,100.0
+sh115h,has boat without a motor,int8,8957,100.0
+sh117a,months ago dwelling was last sprayed,float64,1109,12.4
+sh117c,paid for dwelling to be sprayed,float64,1109,12.4
+sh118,chw/cmd/vht who distributes malaria medicine in community,int8,8957,100.0
+sh118a,chw currently has malaria medicine available,float64,5110,57.1
+hvidx_01,line number,int8,8957,100.0
+hvidx_02,line number,float64,7978,89.1
+hvidx_03,line number,float64,7212,80.5
+hvidx_04,line number,float64,6114,68.3
+hvidx_05,line number,float64,4866,54.3
+hvidx_06,line number,float64,3668,41.0
+hvidx_07,line number,float64,2548,28.4
+hvidx_08,line number,float64,1707,19.1
+hvidx_09,line number,float64,1055,11.8
+hvidx_10,line number,float64,637,7.1
+hvidx_11,line number,float64,389,4.3
+hvidx_12,line number,float64,235,2.6
+hvidx_13,line number,float64,137,1.5
+hvidx_14,line number,float64,84,0.9
+hvidx_15,line number,float64,50,0.6
+hvidx_16,line number,float64,41,0.5
+hvidx_17,line number,float64,29,0.3
+hvidx_18,line number,float64,22,0.2
+hvidx_19,line number,float64,10,0.1
+hvidx_20,line number,float64,8,0.1
+hvidx_21,line number,float64,3,0.0
+hvidx_22,line number,float64,3,0.0
+hvidx_23,line number,float64,1,0.0
+hvidx_24,line number,float64,1,0.0
+hvidx_25,line number,float64,1,0.0
+hvidx_26,line number,float64,1,0.0
+hvidx_27,line number,float64,1,0.0
+hvidx_28,line number,float64,1,0.0
+hvidx_29,line number,float64,1,0.0
+hvidx_30,line number,float64,1,0.0
+hvidx_31,line number,float64,1,0.0
+hvidx_32,line number,float64,1,0.0
+hvidx_33,line number,float64,1,0.0
+hvidx_34,line number,float64,1,0.0
+hvidx_35,line number,float64,1,0.0
+hvidx_36,line number,float64,1,0.0
+hv101_01,relationship to head,int8,8957,100.0
+hv101_02,relationship to head,float64,7978,89.1
+hv101_03,relationship to head,float64,7212,80.5
+hv101_04,relationship to head,float64,6114,68.3
+hv101_05,relationship to head,float64,4866,54.3
+hv101_06,relationship to head,float64,3668,41.0
+hv101_07,relationship to head,float64,2548,28.4
+hv101_08,relationship to head,float64,1707,19.1
+hv101_09,relationship to head,float64,1055,11.8
+hv101_10,relationship to head,float64,637,7.1
+hv101_11,relationship to head,float64,389,4.3
+hv101_12,relationship to head,float64,235,2.6
+hv101_13,relationship to head,float64,137,1.5
+hv101_14,relationship to head,float64,84,0.9
+hv101_15,relationship to head,float64,50,0.6
+hv101_16,relationship to head,float64,41,0.5
+hv101_17,relationship to head,float64,29,0.3
+hv101_18,relationship to head,float64,22,0.2
+hv101_19,relationship to head,float64,10,0.1
+hv101_20,relationship to head,float64,8,0.1
+hv101_21,relationship to head,float64,3,0.0
+hv101_22,relationship to head,float64,3,0.0
+hv101_23,relationship to head,float64,1,0.0
+hv101_24,relationship to head,float64,1,0.0
+hv101_25,relationship to head,float64,1,0.0
+hv101_26,relationship to head,float64,1,0.0
+hv101_27,relationship to head,float64,1,0.0
+hv101_28,relationship to head,float64,1,0.0
+hv101_29,relationship to head,float64,1,0.0
+hv101_30,relationship to head,float64,1,0.0
+hv101_31,relationship to head,float64,1,0.0
+hv101_32,relationship to head,float64,1,0.0
+hv101_33,relationship to head,float64,1,0.0
+hv101_34,relationship to head,float64,1,0.0
+hv101_35,relationship to head,float64,1,0.0
+hv101_36,relationship to head,float64,1,0.0
+hv102_01,usual resident,int8,8957,100.0
+hv102_02,usual resident,float64,7978,89.1
+hv102_03,usual resident,float64,7212,80.5
+hv102_04,usual resident,float64,6114,68.3
+hv102_05,usual resident,float64,4866,54.3
+hv102_06,usual resident,float64,3668,41.0
+hv102_07,usual resident,float64,2548,28.4
+hv102_08,usual resident,float64,1707,19.1
+hv102_09,usual resident,float64,1055,11.8
+hv102_10,usual resident,float64,637,7.1
+hv102_11,usual resident,float64,389,4.3
+hv102_12,usual resident,float64,235,2.6
+hv102_13,usual resident,float64,137,1.5
+hv102_14,usual resident,float64,84,0.9
+hv102_15,usual resident,float64,50,0.6
+hv102_16,usual resident,float64,41,0.5
+hv102_17,usual resident,float64,29,0.3
+hv102_18,usual resident,float64,22,0.2
+hv102_19,usual resident,float64,10,0.1
+hv102_20,usual resident,float64,8,0.1
+hv102_21,usual resident,float64,3,0.0
+hv102_22,usual resident,float64,3,0.0
+hv102_23,usual resident,float64,1,0.0
+hv102_24,usual resident,float64,1,0.0
+hv102_25,usual resident,float64,1,0.0
+hv102_26,usual resident,float64,1,0.0
+hv102_27,usual resident,float64,1,0.0
+hv102_28,usual resident,float64,1,0.0
+hv102_29,usual resident,float64,1,0.0
+hv102_30,usual resident,float64,1,0.0
+hv102_31,usual resident,float64,1,0.0
+hv102_32,usual resident,float64,1,0.0
+hv102_33,usual resident,float64,1,0.0
+hv102_34,usual resident,float64,1,0.0
+hv102_35,usual resident,float64,1,0.0
+hv102_36,usual resident,float64,1,0.0
+hv103_01,slept last night,int8,8957,100.0
+hv103_02,slept last night,float64,7978,89.1
+hv103_03,slept last night,float64,7212,80.5
+hv103_04,slept last night,float64,6114,68.3
+hv103_05,slept last night,float64,4866,54.3
+hv103_06,slept last night,float64,3668,41.0
+hv103_07,slept last night,float64,2548,28.4
+hv103_08,slept last night,float64,1707,19.1
+hv103_09,slept last night,float64,1055,11.8
+hv103_10,slept last night,float64,637,7.1
+hv103_11,slept last night,float64,389,4.3
+hv103_12,slept last night,float64,235,2.6
+hv103_13,slept last night,float64,137,1.5
+hv103_14,slept last night,float64,84,0.9
+hv103_15,slept last night,float64,50,0.6
+hv103_16,slept last night,float64,41,0.5
+hv103_17,slept last night,float64,29,0.3
+hv103_18,slept last night,float64,22,0.2
+hv103_19,slept last night,float64,10,0.1
+hv103_20,slept last night,float64,8,0.1
+hv103_21,slept last night,float64,3,0.0
+hv103_22,slept last night,float64,3,0.0
+hv103_23,slept last night,float64,1,0.0
+hv103_24,slept last night,float64,1,0.0
+hv103_25,slept last night,float64,1,0.0
+hv103_26,slept last night,float64,1,0.0
+hv103_27,slept last night,float64,1,0.0
+hv103_28,slept last night,float64,1,0.0
+hv103_29,slept last night,float64,1,0.0
+hv103_30,slept last night,float64,1,0.0
+hv103_31,slept last night,float64,1,0.0
+hv103_32,slept last night,float64,1,0.0
+hv103_33,slept last night,float64,1,0.0
+hv103_34,slept last night,float64,1,0.0
+hv103_35,slept last night,float64,1,0.0
+hv103_36,slept last night,float64,1,0.0
+hv104_01,sex of household member,int8,8957,100.0
+hv104_02,sex of household member,float64,7978,89.1
+hv104_03,sex of household member,float64,7212,80.5
+hv104_04,sex of household member,float64,6114,68.3
+hv104_05,sex of household member,float64,4866,54.3
+hv104_06,sex of household member,float64,3668,41.0
+hv104_07,sex of household member,float64,2548,28.4
+hv104_08,sex of household member,float64,1707,19.1
+hv104_09,sex of household member,float64,1055,11.8
+hv104_10,sex of household member,float64,637,7.1
+hv104_11,sex of household member,float64,389,4.3
+hv104_12,sex of household member,float64,235,2.6
+hv104_13,sex of household member,float64,137,1.5
+hv104_14,sex of household member,float64,84,0.9
+hv104_15,sex of household member,float64,50,0.6
+hv104_16,sex of household member,float64,41,0.5
+hv104_17,sex of household member,float64,29,0.3
+hv104_18,sex of household member,float64,22,0.2
+hv104_19,sex of household member,float64,10,0.1
+hv104_20,sex of household member,float64,8,0.1
+hv104_21,sex of household member,float64,3,0.0
+hv104_22,sex of household member,float64,3,0.0
+hv104_23,sex of household member,float64,1,0.0
+hv104_24,sex of household member,float64,1,0.0
+hv104_25,sex of household member,float64,1,0.0
+hv104_26,sex of household member,float64,1,0.0
+hv104_27,sex of household member,float64,1,0.0
+hv104_28,sex of household member,float64,1,0.0
+hv104_29,sex of household member,float64,1,0.0
+hv104_30,sex of household member,float64,1,0.0
+hv104_31,sex of household member,float64,1,0.0
+hv104_32,sex of household member,float64,1,0.0
+hv104_33,sex of household member,float64,1,0.0
+hv104_34,sex of household member,float64,1,0.0
+hv104_35,sex of household member,float64,1,0.0
+hv104_36,sex of household member,float64,1,0.0
+hv105_01,age of household members,int8,8957,100.0
+hv105_02,age of household members,float64,7978,89.1
+hv105_03,age of household members,float64,7212,80.5
+hv105_04,age of household members,float64,6114,68.3
+hv105_05,age of household members,float64,4866,54.3
+hv105_06,age of household members,float64,3668,41.0
+hv105_07,age of household members,float64,2548,28.4
+hv105_08,age of household members,float64,1707,19.1
+hv105_09,age of household members,float64,1055,11.8
+hv105_10,age of household members,float64,637,7.1
+hv105_11,age of household members,float64,389,4.3
+hv105_12,age of household members,float64,235,2.6
+hv105_13,age of household members,float64,137,1.5
+hv105_14,age of household members,float64,84,0.9
+hv105_15,age of household members,float64,50,0.6
+hv105_16,age of household members,float64,41,0.5
+hv105_17,age of household members,float64,29,0.3
+hv105_18,age of household members,float64,22,0.2
+hv105_19,age of household members,float64,10,0.1
+hv105_20,age of household members,float64,8,0.1
+hv105_21,age of household members,float64,3,0.0
+hv105_22,age of household members,float64,3,0.0
+hv105_23,age of household members,float64,1,0.0
+hv105_24,age of household members,float64,1,0.0
+hv105_25,age of household members,float64,1,0.0
+hv105_26,age of household members,float64,1,0.0
+hv105_27,age of household members,float64,1,0.0
+hv105_28,age of household members,float64,1,0.0
+hv105_29,age of household members,float64,1,0.0
+hv105_30,age of household members,float64,1,0.0
+hv105_31,age of household members,float64,1,0.0
+hv105_32,age of household members,float64,1,0.0
+hv105_33,age of household members,float64,1,0.0
+hv105_34,age of household members,float64,1,0.0
+hv105_35,age of household members,float64,1,0.0
+hv105_36,age of household members,float64,1,0.0
+hv117_01,eligibility for female interview,int8,8957,100.0
+hv117_02,eligibility for female interview,float64,7978,89.1
+hv117_03,eligibility for female interview,float64,7212,80.5
+hv117_04,eligibility for female interview,float64,6114,68.3
+hv117_05,eligibility for female interview,float64,4866,54.3
+hv117_06,eligibility for female interview,float64,3668,41.0
+hv117_07,eligibility for female interview,float64,2548,28.4
+hv117_08,eligibility for female interview,float64,1707,19.1
+hv117_09,eligibility for female interview,float64,1055,11.8
+hv117_10,eligibility for female interview,float64,637,7.1
+hv117_11,eligibility for female interview,float64,389,4.3
+hv117_12,eligibility for female interview,float64,235,2.6
+hv117_13,eligibility for female interview,float64,137,1.5
+hv117_14,eligibility for female interview,float64,84,0.9
+hv117_15,eligibility for female interview,float64,50,0.6
+hv117_16,eligibility for female interview,float64,41,0.5
+hv117_17,eligibility for female interview,float64,29,0.3
+hv117_18,eligibility for female interview,float64,22,0.2
+hv117_19,eligibility for female interview,float64,10,0.1
+hv117_20,eligibility for female interview,float64,8,0.1
+hv117_21,eligibility for female interview,float64,3,0.0
+hv117_22,eligibility for female interview,float64,3,0.0
+hv117_23,eligibility for female interview,float64,1,0.0
+hv117_24,eligibility for female interview,float64,1,0.0
+hv117_25,eligibility for female interview,float64,1,0.0
+hv117_26,eligibility for female interview,float64,1,0.0
+hv117_27,eligibility for female interview,float64,1,0.0
+hv117_28,eligibility for female interview,float64,1,0.0
+hv117_29,eligibility for female interview,float64,1,0.0
+hv117_30,eligibility for female interview,float64,1,0.0
+hv117_31,eligibility for female interview,float64,1,0.0
+hv117_32,eligibility for female interview,float64,1,0.0
+hv117_33,eligibility for female interview,float64,1,0.0
+hv117_34,eligibility for female interview,float64,1,0.0
+hv117_35,eligibility for female interview,float64,1,0.0
+hv117_36,eligibility for female interview,float64,1,0.0
+hv120_01,children eligibility for height/weight and hemoglobin,int8,8957,100.0
+hv120_02,children eligibility for height/weight and hemoglobin,float64,7978,89.1
+hv120_03,children eligibility for height/weight and hemoglobin,float64,7212,80.5
+hv120_04,children eligibility for height/weight and hemoglobin,float64,6114,68.3
+hv120_05,children eligibility for height/weight and hemoglobin,float64,4866,54.3
+hv120_06,children eligibility for height/weight and hemoglobin,float64,3668,41.0
+hv120_07,children eligibility for height/weight and hemoglobin,float64,2548,28.4
+hv120_08,children eligibility for height/weight and hemoglobin,float64,1707,19.1
+hv120_09,children eligibility for height/weight and hemoglobin,float64,1055,11.8
+hv120_10,children eligibility for height/weight and hemoglobin,float64,637,7.1
+hv120_11,children eligibility for height/weight and hemoglobin,float64,389,4.3
+hv120_12,children eligibility for height/weight and hemoglobin,float64,235,2.6
+hv120_13,children eligibility for height/weight and hemoglobin,float64,137,1.5
+hv120_14,children eligibility for height/weight and hemoglobin,float64,84,0.9
+hv120_15,children eligibility for height/weight and hemoglobin,float64,50,0.6
+hv120_16,children eligibility for height/weight and hemoglobin,float64,41,0.5
+hv120_17,children eligibility for height/weight and hemoglobin,float64,29,0.3
+hv120_18,children eligibility for height/weight and hemoglobin,float64,22,0.2
+hv120_19,children eligibility for height/weight and hemoglobin,float64,10,0.1
+hv120_20,children eligibility for height/weight and hemoglobin,float64,8,0.1
+hv120_21,children eligibility for height/weight and hemoglobin,float64,3,0.0
+hv120_22,children eligibility for height/weight and hemoglobin,float64,3,0.0
+hv120_23,children eligibility for height/weight and hemoglobin,float64,1,0.0
+hv120_24,children eligibility for height/weight and hemoglobin,float64,1,0.0
+hv120_25,children eligibility for height/weight and hemoglobin,float64,1,0.0
+hv120_26,children eligibility for height/weight and hemoglobin,float64,1,0.0
+hv120_27,children eligibility for height/weight and hemoglobin,float64,1,0.0
+hv120_28,children eligibility for height/weight and hemoglobin,float64,1,0.0
+hv120_29,children eligibility for height/weight and hemoglobin,float64,1,0.0
+hv120_30,children eligibility for height/weight and hemoglobin,float64,1,0.0
+hv120_31,children eligibility for height/weight and hemoglobin,float64,1,0.0
+hv120_32,children eligibility for height/weight and hemoglobin,float64,1,0.0
+hv120_33,children eligibility for height/weight and hemoglobin,float64,1,0.0
+hv120_34,children eligibility for height/weight and hemoglobin,float64,1,0.0
+hv120_35,children eligibility for height/weight and hemoglobin,float64,1,0.0
+hv120_36,children eligibility for height/weight and hemoglobin,float64,1,0.0
+hc0_1,index to household schedule,float64,5167,57.7
+hc0_2,index to household schedule,float64,2319,25.9
+hc0_3,index to household schedule,float64,504,5.6
+hc0_4,index to household schedule,float64,93,1.0
+hc0_5,index to household schedule,float64,28,0.3
+hc0_6,index to household schedule,float64,10,0.1
+hc0_7,index to household schedule,float64,4,0.0
+hc1_1,child's age in months,float64,5167,57.7
+hc1_2,child's age in months,float64,2319,25.9
+hc1_3,child's age in months,float64,504,5.6
+hc1_4,child's age in months,float64,93,1.0
+hc1_5,child's age in months,float64,28,0.3
+hc1_6,child's age in months,float64,10,0.1
+hc1_7,child's age in months,float64,4,0.0
+hc1a_1,child's age in days,float64,5167,57.7
+hc1a_2,child's age in days,float64,2319,25.9
+hc1a_3,child's age in days,float64,504,5.6
+hc1a_4,child's age in days,float64,93,1.0
+hc1a_5,child's age in days,float64,28,0.3
+hc1a_6,child's age in days,float64,10,0.1
+hc1a_7,child's age in days,float64,4,0.0
+hc16_1,day of birth,float64,5167,57.7
+hc16_2,day of birth,float64,2319,25.9
+hc16_3,day of birth,float64,504,5.6
+hc16_4,day of birth,float64,93,1.0
+hc16_5,day of birth,float64,28,0.3
+hc16_6,day of birth,float64,10,0.1
+hc16_7,day of birth,float64,4,0.0
+hc17_1,date measured (day),float64,5167,57.7
+hc17_2,date measured (day),float64,2319,25.9
+hc17_3,date measured (day),float64,504,5.6
+hc17_4,date measured (day),float64,93,1.0
+hc17_5,date measured (day),float64,28,0.3
+hc17_6,date measured (day),float64,10,0.1
+hc17_7,date measured (day),float64,4,0.0
+hc18_1,date measured (month),float64,5167,57.7
+hc18_2,date measured (month),float64,2319,25.9
+hc18_3,date measured (month),float64,504,5.6
+hc18_4,date measured (month),float64,93,1.0
+hc18_5,date measured (month),float64,28,0.3
+hc18_6,date measured (month),float64,10,0.1
+hc18_7,date measured (month),float64,4,0.0
+hc19_1,date measured (year),float64,5167,57.7
+hc19_2,date measured (year),float64,2319,25.9
+hc19_3,date measured (year),float64,504,5.6
+hc19_4,date measured (year),float64,93,1.0
+hc19_5,date measured (year),float64,28,0.3
+hc19_6,date measured (year),float64,10,0.1
+hc19_7,date measured (year),float64,4,0.0
+hc20_1,century day code (cdc) of measurement,float64,5167,57.7
+hc20_2,century day code (cdc) of measurement,float64,2319,25.9
+hc20_3,century day code (cdc) of measurement,float64,504,5.6
+hc20_4,century day code (cdc) of measurement,float64,93,1.0
+hc20_5,century day code (cdc) of measurement,float64,28,0.3
+hc20_6,century day code (cdc) of measurement,float64,10,0.1
+hc20_7,century day code (cdc) of measurement,float64,4,0.0
+hc21_1,fieldworker measurer code,float64,5167,57.7
+hc21_2,fieldworker measurer code,float64,2319,25.9
+hc21_3,fieldworker measurer code,float64,504,5.6
+hc21_4,fieldworker measurer code,float64,93,1.0
+hc21_5,fieldworker measurer code,float64,28,0.3
+hc21_6,fieldworker measurer code,float64,10,0.1
+hc21_7,fieldworker measurer code,float64,4,0.0
+hc27_1,sex,float64,5167,57.7
+hc27_2,sex,float64,2319,25.9
+hc27_3,sex,float64,504,5.6
+hc27_4,sex,float64,93,1.0
+hc27_5,sex,float64,28,0.3
+hc27_6,sex,float64,10,0.1
+hc27_7,sex,float64,4,0.0
+hc30_1,month of birth,float64,5167,57.7
+hc30_2,month of birth,float64,2319,25.9
+hc30_3,month of birth,float64,504,5.6
+hc30_4,month of birth,float64,93,1.0
+hc30_5,month of birth,float64,28,0.3
+hc30_6,month of birth,float64,10,0.1
+hc30_7,month of birth,float64,4,0.0
+hc31_1,year of birth,float64,5167,57.7
+hc31_2,year of birth,float64,2319,25.9
+hc31_3,year of birth,float64,504,5.6
+hc31_4,year of birth,float64,93,1.0
+hc31_5,year of birth,float64,28,0.3
+hc31_6,year of birth,float64,10,0.1
+hc31_7,year of birth,float64,4,0.0
+hc32_1,date of birth (cmc),float64,5167,57.7
+hc32_2,date of birth (cmc),float64,2319,25.9
+hc32_3,date of birth (cmc),float64,504,5.6
+hc32_4,date of birth (cmc),float64,93,1.0
+hc32_5,date of birth (cmc),float64,28,0.3
+hc32_6,date of birth (cmc),float64,10,0.1
+hc32_7,date of birth (cmc),float64,4,0.0
+hc32a_1,century day code (cdc) of birth,float64,5167,57.7
+hc32a_2,century day code (cdc) of birth,float64,2319,25.9
+hc32a_3,century day code (cdc) of birth,float64,504,5.6
+hc32a_4,century day code (cdc) of birth,float64,93,1.0
+hc32a_5,century day code (cdc) of birth,float64,28,0.3
+hc32a_6,century day code (cdc) of birth,float64,10,0.1
+hc32a_7,century day code (cdc) of birth,float64,4,0.0
+hc33_1,completeness of hc32 information,float64,5167,57.7
+hc33_2,completeness of hc32 information,float64,2319,25.9
+hc33_3,completeness of hc32 information,float64,504,5.6
+hc33_4,completeness of hc32 information,float64,93,1.0
+hc33_5,completeness of hc32 information,float64,28,0.3
+hc33_6,completeness of hc32 information,float64,10,0.1
+hc33_7,completeness of hc32 information,float64,4,0.0
+hc51_1,line number of parent/caretaker,float64,5167,57.7
+hc51_2,line number of parent/caretaker,float64,2319,25.9
+hc51_3,line number of parent/caretaker,float64,504,5.6
+hc51_4,line number of parent/caretaker,float64,93,1.0
+hc51_5,line number of parent/caretaker,float64,28,0.3
+hc51_6,line number of parent/caretaker,float64,10,0.1
+hc51_7,line number of parent/caretaker,float64,4,0.0
+hc52_1,read consent statement - hemoglobin,float64,5167,57.7
+hc52_2,read consent statement - hemoglobin,float64,2319,25.9
+hc52_3,read consent statement - hemoglobin,float64,504,5.6
+hc52_4,read consent statement - hemoglobin,float64,93,1.0
+hc52_5,read consent statement - hemoglobin,float64,28,0.3
+hc52_6,read consent statement - hemoglobin,float64,10,0.1
+hc52_7,read consent statement - hemoglobin,float64,4,0.0
+hc53_1,hemoglobin level (g/dl - 1 decimal),float64,5167,57.7
+hc53_2,hemoglobin level (g/dl - 1 decimal),float64,2319,25.9
+hc53_3,hemoglobin level (g/dl - 1 decimal),float64,504,5.6
+hc53_4,hemoglobin level (g/dl - 1 decimal),float64,93,1.0
+hc53_5,hemoglobin level (g/dl - 1 decimal),float64,28,0.3
+hc53_6,hemoglobin level (g/dl - 1 decimal),float64,10,0.1
+hc53_7,hemoglobin level (g/dl - 1 decimal),float64,4,0.0
+hc55_1,result of measurement - hemoglobin,float64,5167,57.7
+hc55_2,result of measurement - hemoglobin,float64,2319,25.9
+hc55_3,result of measurement - hemoglobin,float64,504,5.6
+hc55_4,result of measurement - hemoglobin,float64,93,1.0
+hc55_5,result of measurement - hemoglobin,float64,28,0.3
+hc55_6,result of measurement - hemoglobin,float64,10,0.1
+hc55_7,result of measurement - hemoglobin,float64,4,0.0
+hc56_1,hemoglobin level adjusted for altitude (g/dl - 1 decimal),float64,4955,55.3
+hc56_2,hemoglobin level adjusted for altitude (g/dl - 1 decimal),float64,2226,24.9
+hc56_3,hemoglobin level adjusted for altitude (g/dl - 1 decimal),float64,476,5.3
+hc56_4,hemoglobin level adjusted for altitude (g/dl - 1 decimal),float64,90,1.0
+hc56_5,hemoglobin level adjusted for altitude (g/dl - 1 decimal),float64,28,0.3
+hc56_6,hemoglobin level adjusted for altitude (g/dl - 1 decimal),float64,10,0.1
+hc56_7,hemoglobin level adjusted for altitude (g/dl - 1 decimal),float64,4,0.0
+hc57_1,anemia level,float64,4955,55.3
+hc57_2,anemia level,float64,2226,24.9
+hc57_3,anemia level,float64,476,5.3
+hc57_4,anemia level,float64,90,1.0
+hc57_5,anemia level,float64,28,0.3
+hc57_6,anemia level,float64,10,0.1
+hc57_7,anemia level,float64,4,0.0
+hc58_1,na - agrees to referral - anemia,float64,0,0.0
+hc58_2,na - agrees to referral - anemia,float64,0,0.0
+hc58_3,na - agrees to referral - anemia,float64,0,0.0
+hc58_4,na - agrees to referral - anemia,float64,0,0.0
+hc58_5,na - agrees to referral - anemia,float64,0,0.0
+hc58_6,na - agrees to referral - anemia,float64,0,0.0
+hc58_7,na - agrees to referral - anemia,float64,0,0.0
+hc60_1,mother's line number (woman's questionnaire),float64,5167,57.7
+hc60_2,mother's line number (woman's questionnaire),float64,2319,25.9
+hc60_3,mother's line number (woman's questionnaire),float64,504,5.6
+hc60_4,mother's line number (woman's questionnaire),float64,93,1.0
+hc60_5,mother's line number (woman's questionnaire),float64,28,0.3
+hc60_6,mother's line number (woman's questionnaire),float64,10,0.1
+hc60_7,mother's line number (woman's questionnaire),float64,4,0.0
+hc61_1,mother's highest educational level,float64,4187,46.7
+hc61_2,mother's highest educational level,float64,1948,21.7
+hc61_3,mother's highest educational level,float64,385,4.3
+hc61_4,mother's highest educational level,float64,69,0.8
+hc61_5,mother's highest educational level,float64,20,0.2
+hc61_6,mother's highest educational level,float64,7,0.1
+hc61_7,mother's highest educational level,float64,2,0.0
+hc62_1,mother's highest year of education,float64,3326,37.1
+hc62_2,mother's highest year of education,float64,1526,17.0
+hc62_3,mother's highest year of education,float64,294,3.3
+hc62_4,mother's highest year of education,float64,50,0.6
+hc62_5,mother's highest year of education,float64,19,0.2
+hc62_6,mother's highest year of education,float64,3,0.0
+hc62_7,mother's highest year of education,float64,2,0.0
+hc63_1,preceding birth interval (months),float64,1103,12.3
+hc63_2,preceding birth interval (months),float64,1625,18.1
+hc63_3,preceding birth interval (months),float64,277,3.1
+hc63_4,preceding birth interval (months),float64,46,0.5
+hc63_5,preceding birth interval (months),float64,13,0.1
+hc63_6,preceding birth interval (months),float64,2,0.0
+hc63_7,preceding birth interval (months),float64,0,0.0
+hc64_1,birth order number,float64,4187,46.7
+hc64_2,birth order number,float64,1948,21.7
+hc64_3,birth order number,float64,385,4.3
+hc64_4,birth order number,float64,69,0.8
+hc64_5,birth order number,float64,20,0.2
+hc64_6,birth order number,float64,7,0.1
+hc64_7,birth order number,float64,2,0.0
+hc68_1,mother's highest educational level (for preliminary and final report),float64,4187,46.7
+hc68_2,mother's highest educational level (for preliminary and final report),float64,1948,21.7
+hc68_3,mother's highest educational level (for preliminary and final report),float64,385,4.3
+hc68_4,mother's highest educational level (for preliminary and final report),float64,69,0.8
+hc68_5,mother's highest educational level (for preliminary and final report),float64,20,0.2
+hc68_6,mother's highest educational level (for preliminary and final report),float64,7,0.1
+hc68_7,mother's highest educational level (for preliminary and final report),float64,2,0.0
+hc70_1,height/age standard deviation (new who),float64,0,0.0
+hc70_2,height/age standard deviation (new who),float64,0,0.0
+hc70_3,height/age standard deviation (new who),float64,0,0.0
+hc70_4,height/age standard deviation (new who),float64,0,0.0
+hc70_5,height/age standard deviation (new who),float64,0,0.0
+hc70_6,height/age standard deviation (new who),float64,0,0.0
+hc70_7,height/age standard deviation (new who),float64,0,0.0
+hc71_1,weight/age standard deviation (new who),float64,0,0.0
+hc71_2,weight/age standard deviation (new who),float64,0,0.0
+hc71_3,weight/age standard deviation (new who),float64,0,0.0
+hc71_4,weight/age standard deviation (new who),float64,0,0.0
+hc71_5,weight/age standard deviation (new who),float64,0,0.0
+hc71_6,weight/age standard deviation (new who),float64,0,0.0
+hc71_7,weight/age standard deviation (new who),float64,0,0.0
+hc72_1,weight/height standard deviation (new who),float64,0,0.0
+hc72_2,weight/height standard deviation (new who),float64,0,0.0
+hc72_3,weight/height standard deviation (new who),float64,0,0.0
+hc72_4,weight/height standard deviation (new who),float64,0,0.0
+hc72_5,weight/height standard deviation (new who),float64,0,0.0
+hc72_6,weight/height standard deviation (new who),float64,0,0.0
+hc72_7,weight/height standard deviation (new who),float64,0,0.0
+hc73_1,bmi standard deviation (new who),float64,0,0.0
+hc73_2,bmi standard deviation (new who),float64,0,0.0
+hc73_3,bmi standard deviation (new who),float64,0,0.0
+hc73_4,bmi standard deviation (new who),float64,0,0.0
+hc73_5,bmi standard deviation (new who),float64,0,0.0
+hc73_6,bmi standard deviation (new who),float64,0,0.0
+hc73_7,bmi standard deviation (new who),float64,0,0.0
+sb118a_1,child has any symptoms: extreme weakness,float64,1054,11.8
+sb118a_2,child has any symptoms: extreme weakness,float64,445,5.0
+sb118a_3,child has any symptoms: extreme weakness,float64,94,1.0
+sb118a_4,child has any symptoms: extreme weakness,float64,22,0.2
+sb118a_5,child has any symptoms: extreme weakness,float64,9,0.1
+sb118a_6,child has any symptoms: extreme weakness,float64,2,0.0
+sb118a_7,child has any symptoms: extreme weakness,float64,1,0.0
+sb118b_1,child has any symptoms: heart problems,float64,1054,11.8
+sb118b_2,child has any symptoms: heart problems,float64,445,5.0
+sb118b_3,child has any symptoms: heart problems,float64,94,1.0
+sb118b_4,child has any symptoms: heart problems,float64,22,0.2
+sb118b_5,child has any symptoms: heart problems,float64,9,0.1
+sb118b_6,child has any symptoms: heart problems,float64,2,0.0
+sb118b_7,child has any symptoms: heart problems,float64,1,0.0
+sb118c_1,child has any symptoms: loss of consciousness,float64,1054,11.8
+sb118c_2,child has any symptoms: loss of consciousness,float64,445,5.0
+sb118c_3,child has any symptoms: loss of consciousness,float64,94,1.0
+sb118c_4,child has any symptoms: loss of consciousness,float64,22,0.2
+sb118c_5,child has any symptoms: loss of consciousness,float64,9,0.1
+sb118c_6,child has any symptoms: loss of consciousness,float64,2,0.0
+sb118c_7,child has any symptoms: loss of consciousness,float64,1,0.0
+sb118d_1,child has any symptoms: rapid or difficult breathing,float64,1054,11.8
+sb118d_2,child has any symptoms: rapid or difficult breathing,float64,445,5.0
+sb118d_3,child has any symptoms: rapid or difficult breathing,float64,94,1.0
+sb118d_4,child has any symptoms: rapid or difficult breathing,float64,22,0.2
+sb118d_5,child has any symptoms: rapid or difficult breathing,float64,9,0.1
+sb118d_6,child has any symptoms: rapid or difficult breathing,float64,2,0.0
+sb118d_7,child has any symptoms: rapid or difficult breathing,float64,1,0.0
+sb118e_1,child has any symptoms: seizures,float64,1054,11.8
+sb118e_2,child has any symptoms: seizures,float64,445,5.0
+sb118e_3,child has any symptoms: seizures,float64,94,1.0
+sb118e_4,child has any symptoms: seizures,float64,22,0.2
+sb118e_5,child has any symptoms: seizures,float64,9,0.1
+sb118e_6,child has any symptoms: seizures,float64,2,0.0
+sb118e_7,child has any symptoms: seizures,float64,1,0.0
+sb118f_1,child has any symptoms: abnormal bleeding,float64,1054,11.8
+sb118f_2,child has any symptoms: abnormal bleeding,float64,445,5.0
+sb118f_3,child has any symptoms: abnormal bleeding,float64,94,1.0
+sb118f_4,child has any symptoms: abnormal bleeding,float64,22,0.2
+sb118f_5,child has any symptoms: abnormal bleeding,float64,9,0.1
+sb118f_6,child has any symptoms: abnormal bleeding,float64,2,0.0
+sb118f_7,child has any symptoms: abnormal bleeding,float64,1,0.0
+sb118g_1,child has any symptoms: jaundice or yellow skin,float64,1054,11.8
+sb118g_2,child has any symptoms: jaundice or yellow skin,float64,445,5.0
+sb118g_3,child has any symptoms: jaundice or yellow skin,float64,94,1.0
+sb118g_4,child has any symptoms: jaundice or yellow skin,float64,22,0.2
+sb118g_5,child has any symptoms: jaundice or yellow skin,float64,9,0.1
+sb118g_6,child has any symptoms: jaundice or yellow skin,float64,2,0.0
+sb118g_7,child has any symptoms: jaundice or yellow skin,float64,1,0.0
+sb118h_1,child has any symptoms: dark urine,float64,1054,11.8
+sb118h_2,child has any symptoms: dark urine,float64,445,5.0
+sb118h_3,child has any symptoms: dark urine,float64,94,1.0
+sb118h_4,child has any symptoms: dark urine,float64,22,0.2
+sb118h_5,child has any symptoms: dark urine,float64,9,0.1
+sb118h_6,child has any symptoms: dark urine,float64,2,0.0
+sb118h_7,child has any symptoms: dark urine,float64,1,0.0
+sb121_1,child has been given malaria medication in past two weeks,float64,928,10.4
+sb121_2,child has been given malaria medication in past two weeks,float64,359,4.0
+sb121_3,child has been given malaria medication in past two weeks,float64,78,0.9
+sb121_4,child has been given malaria medication in past two weeks,float64,17,0.2
+sb121_5,child has been given malaria medication in past two weeks,float64,7,0.1
+sb121_6,child has been given malaria medication in past two weeks,float64,2,0.0
+sb121_7,child has been given malaria medication in past two weeks,float64,1,0.0
+sb125_1,malaria medication accepted,float64,687,7.7
+sb125_2,malaria medication accepted,float64,263,2.9
+sb125_3,malaria medication accepted,float64,56,0.6
+sb125_4,malaria medication accepted,float64,11,0.1
+sb125_5,malaria medication accepted,float64,6,0.1
+sb125_6,malaria medication accepted,float64,2,0.0
+sb125_7,malaria medication accepted,float64,1,0.0
+hmlidx_1,mosquito bed net designation number,float64,7610,85.0
+hmlidx_2,mosquito bed net designation number,float64,5802,64.8
+hmlidx_3,mosquito bed net designation number,float64,3556,39.7
+hmlidx_4,mosquito bed net designation number,float64,1756,19.6
+hmlidx_5,mosquito bed net designation number,float64,800,8.9
+hmlidx_6,mosquito bed net designation number,float64,418,4.7
+hmlidx_7,mosquito bed net designation number,float64,192,2.1
+hml3_1,net observed by interviewer,float64,7610,85.0
+hml3_2,net observed by interviewer,float64,5802,64.8
+hml3_3,net observed by interviewer,float64,3556,39.7
+hml3_4,net observed by interviewer,float64,1756,19.6
+hml3_5,net observed by interviewer,float64,800,8.9
+hml3_6,net observed by interviewer,float64,418,4.7
+hml3_7,net observed by interviewer,float64,192,2.1
+hml4_1,months ago net obtained,float64,7610,85.0
+hml4_2,months ago net obtained,float64,5802,64.8
+hml4_3,months ago net obtained,float64,3556,39.7
+hml4_4,months ago net obtained,float64,1756,19.6
+hml4_5,months ago net obtained,float64,800,8.9
+hml4_6,months ago net obtained,float64,418,4.7
+hml4_7,months ago net obtained,float64,192,2.1
+hml5_1,na - net treated with insecticide when bought,float64,0,0.0
+hml5_2,na - net treated with insecticide when bought,float64,0,0.0
+hml5_3,na - net treated with insecticide when bought,float64,0,0.0
+hml5_4,na - net treated with insecticide when bought,float64,0,0.0
+hml5_5,na - net treated with insecticide when bought,float64,0,0.0
+hml5_6,na - net treated with insecticide when bought,float64,0,0.0
+hml5_7,na - net treated with insecticide when bought,float64,0,0.0
+hml6_1,na - net treatment status,float64,0,0.0
+hml6_2,na - net treatment status,float64,0,0.0
+hml6_3,na - net treatment status,float64,0,0.0
+hml6_4,na - net treatment status,float64,0,0.0
+hml6_5,na - net treatment status,float64,0,0.0
+hml6_6,na - net treatment status,float64,0,0.0
+hml6_7,na - net treatment status,float64,0,0.0
+hml7_1,brand of net,float64,7610,85.0
+hml7_2,brand of net,float64,5802,64.8
+hml7_3,brand of net,float64,3556,39.7
+hml7_4,brand of net,float64,1756,19.6
+hml7_5,brand of net,float64,800,8.9
+hml7_6,brand of net,float64,418,4.7
+hml7_7,brand of net,float64,192,2.1
+hml8_1,net treated since received,float64,7379,82.4
+hml8_2,net treated since received,float64,5669,63.3
+hml8_3,net treated since received,float64,3479,38.8
+hml8_4,net treated since received,float64,1714,19.1
+hml8_5,net treated since received,float64,767,8.6
+hml8_6,net treated since received,float64,394,4.4
+hml8_7,net treated since received,float64,181,2.0
+hml9_1,na - time since last re-treatment (months),float64,0,0.0
+hml9_2,na - time since last re-treatment (months),float64,0,0.0
+hml9_3,na - time since last re-treatment (months),float64,0,0.0
+hml9_4,na - time since last re-treatment (months),float64,0,0.0
+hml9_5,na - time since last re-treatment (months),float64,0,0.0
+hml9_6,na - time since last re-treatment (months),float64,0,0.0
+hml9_7,na - time since last re-treatment (months),float64,0,0.0
+hml10_1,insecticide-treated net (itn),float64,7610,85.0
+hml10_2,insecticide-treated net (itn),float64,5802,64.8
+hml10_3,insecticide-treated net (itn),float64,3556,39.7
+hml10_4,insecticide-treated net (itn),float64,1756,19.6
+hml10_5,insecticide-treated net (itn),float64,800,8.9
+hml10_6,insecticide-treated net (itn),float64,418,4.7
+hml10_7,insecticide-treated net (itn),float64,192,2.1
+hml11_1,number of persons who slept under this net,float64,7610,85.0
+hml11_2,number of persons who slept under this net,float64,5802,64.8
+hml11_3,number of persons who slept under this net,float64,3556,39.7
+hml11_4,number of persons who slept under this net,float64,1756,19.6
+hml11_5,number of persons who slept under this net,float64,800,8.9
+hml11_6,number of persons who slept under this net,float64,418,4.7
+hml11_7,number of persons who slept under this net,float64,192,2.1
+hml21_1,someone slept under this net last night,float64,7610,85.0
+hml21_2,someone slept under this net last night,float64,5802,64.8
+hml21_3,someone slept under this net last night,float64,3556,39.7
+hml21_4,someone slept under this net last night,float64,1756,19.6
+hml21_5,someone slept under this net last night,float64,800,8.9
+hml21_6,someone slept under this net last night,float64,418,4.7
+hml21_7,someone slept under this net last night,float64,192,2.1
+hmla_1,line number of person who slept in this net,float64,6661,74.4
+hmla_2,line number of person who slept in this net,float64,4516,50.4
+hmla_3,line number of person who slept in this net,float64,2365,26.4
+hmla_4,line number of person who slept in this net,float64,976,10.9
+hmla_5,line number of person who slept in this net,float64,360,4.0
+hmla_6,line number of person who slept in this net,float64,138,1.5
+hmla_7,line number of person who slept in this net,float64,53,0.6
+hmlb_1,line number of person who slept in this net,float64,4254,47.5
+hmlb_2,line number of person who slept in this net,float64,2722,30.4
+hmlb_3,line number of person who slept in this net,float64,1216,13.6
+hmlb_4,line number of person who slept in this net,float64,410,4.6
+hmlb_5,line number of person who slept in this net,float64,131,1.5
+hmlb_6,line number of person who slept in this net,float64,41,0.5
+hmlb_7,line number of person who slept in this net,float64,13,0.1
+hmlc_1,line number of person who slept in this net,float64,1468,16.4
+hmlc_2,line number of person who slept in this net,float64,785,8.8
+hmlc_3,line number of person who slept in this net,float64,273,3.0
+hmlc_4,line number of person who slept in this net,float64,80,0.9
+hmlc_5,line number of person who slept in this net,float64,26,0.3
+hmlc_6,line number of person who slept in this net,float64,6,0.1
+hmlc_7,line number of person who slept in this net,float64,3,0.0
+hmld_1,line number of person who slept in this net,float64,215,2.4
+hmld_2,line number of person who slept in this net,float64,169,1.9
+hmld_3,line number of person who slept in this net,float64,43,0.5
+hmld_4,line number of person who slept in this net,float64,11,0.1
+hmld_5,line number of person who slept in this net,float64,1,0.0
+hmld_6,line number of person who slept in this net,float64,0,0.0
+hmld_7,line number of person who slept in this net,float64,1,0.0
+hmle_1,na - line number of person who slept in this net,float64,0,0.0
+hmle_2,na - line number of person who slept in this net,float64,0,0.0
+hmle_3,na - line number of person who slept in this net,float64,0,0.0
+hmle_4,na - line number of person who slept in this net,float64,0,0.0
+hmle_5,na - line number of person who slept in this net,float64,0,0.0
+hmle_6,na - line number of person who slept in this net,float64,0,0.0
+hmle_7,na - line number of person who slept in this net,float64,0,0.0
+hml22_1,"obtained net from campaign, antenatal or immunization visit",float64,7610,85.0
+hml22_2,"obtained net from campaign, antenatal or immunization visit",float64,5802,64.8
+hml22_3,"obtained net from campaign, antenatal or immunization visit",float64,3556,39.7
+hml22_4,"obtained net from campaign, antenatal or immunization visit",float64,1756,19.6
+hml22_5,"obtained net from campaign, antenatal or immunization visit",float64,800,8.9
+hml22_6,"obtained net from campaign, antenatal or immunization visit",float64,418,4.7
+hml22_7,"obtained net from campaign, antenatal or immunization visit",float64,192,2.1
+hml23_1,place where net was obtained,float64,469,5.2
+hml23_2,place where net was obtained,float64,271,3.0
+hml23_3,place where net was obtained,float64,152,1.7
+hml23_4,place where net was obtained,float64,85,0.9
+hml23_5,place where net was obtained,float64,59,0.7
+hml23_6,place where net was obtained,float64,37,0.4
+hml23_7,place where net was obtained,float64,17,0.2
+sh128aa_1,reason net was not used: too hot,float64,943,10.5
+sh128aa_2,reason net was not used: too hot,float64,1273,14.2
+sh128aa_3,reason net was not used: too hot,float64,1176,13.1
+sh128aa_4,reason net was not used: too hot,float64,764,8.5
+sh128aa_5,reason net was not used: too hot,float64,435,4.9
+sh128aa_6,reason net was not used: too hot,float64,273,3.0
+sh128aa_7,reason net was not used: too hot,float64,137,1.5
+sh128ab_1,reason net was not used: don't like smell,float64,943,10.5
+sh128ab_2,reason net was not used: don't like smell,float64,1273,14.2
+sh128ab_3,reason net was not used: don't like smell,float64,1176,13.1
+sh128ab_4,reason net was not used: don't like smell,float64,764,8.5
+sh128ab_5,reason net was not used: don't like smell,float64,435,4.9
+sh128ab_6,reason net was not used: don't like smell,float64,273,3.0
+sh128ab_7,reason net was not used: don't like smell,float64,137,1.5
+sh128ac_1,reason net was not used: no mosquitos,float64,943,10.5
+sh128ac_2,reason net was not used: no mosquitos,float64,1273,14.2
+sh128ac_3,reason net was not used: no mosquitos,float64,1176,13.1
+sh128ac_4,reason net was not used: no mosquitos,float64,764,8.5
+sh128ac_5,reason net was not used: no mosquitos,float64,435,4.9
+sh128ac_6,reason net was not used: no mosquitos,float64,273,3.0
+sh128ac_7,reason net was not used: no mosquitos,float64,137,1.5
+sh128ad_1,reason net was not used: net too old/many holes,float64,943,10.5
+sh128ad_2,reason net was not used: net too old/many holes,float64,1273,14.2
+sh128ad_3,reason net was not used: net too old/many holes,float64,1176,13.1
+sh128ad_4,reason net was not used: net too old/many holes,float64,764,8.5
+sh128ad_5,reason net was not used: net too old/many holes,float64,435,4.9
+sh128ad_6,reason net was not used: net too old/many holes,float64,273,3.0
+sh128ad_7,reason net was not used: net too old/many holes,float64,137,1.5
+sh128ae_1,reason net was not used: unable to hang,float64,943,10.5
+sh128ae_2,reason net was not used: unable to hang,float64,1273,14.2
+sh128ae_3,reason net was not used: unable to hang,float64,1176,13.1
+sh128ae_4,reason net was not used: unable to hang,float64,764,8.5
+sh128ae_5,reason net was not used: unable to hang,float64,435,4.9
+sh128ae_6,reason net was not used: unable to hang,float64,273,3.0
+sh128ae_7,reason net was not used: unable to hang,float64,137,1.5
+sh128af_1,reason net was not used: no place to hang,float64,943,10.5
+sh128af_2,reason net was not used: no place to hang,float64,1273,14.2
+sh128af_3,reason net was not used: no place to hang,float64,1176,13.1
+sh128af_4,reason net was not used: no place to hang,float64,764,8.5
+sh128af_5,reason net was not used: no place to hang,float64,435,4.9
+sh128af_6,reason net was not used: no place to hang,float64,273,3.0
+sh128af_7,reason net was not used: no place to hang,float64,137,1.5
+sh128ag_1,reason net was not used: chemicals in net not safe,float64,943,10.5
+sh128ag_2,reason net was not used: chemicals in net not safe,float64,1273,14.2
+sh128ag_3,reason net was not used: chemicals in net not safe,float64,1176,13.1
+sh128ag_4,reason net was not used: chemicals in net not safe,float64,764,8.5
+sh128ag_5,reason net was not used: chemicals in net not safe,float64,435,4.9
+sh128ag_6,reason net was not used: chemicals in net not safe,float64,273,3.0
+sh128ag_7,reason net was not used: chemicals in net not safe,float64,137,1.5
+sh128ah_1,reason net was not used: saving for rainy season,float64,943,10.5
+sh128ah_2,reason net was not used: saving for rainy season,float64,1273,14.2
+sh128ah_3,reason net was not used: saving for rainy season,float64,1176,13.1
+sh128ah_4,reason net was not used: saving for rainy season,float64,764,8.5
+sh128ah_5,reason net was not used: saving for rainy season,float64,435,4.9
+sh128ah_6,reason net was not used: saving for rainy season,float64,273,3.0
+sh128ah_7,reason net was not used: saving for rainy season,float64,137,1.5
+sh128ai_1,reason net was not used: saving to replace other net,float64,943,10.5
+sh128ai_2,reason net was not used: saving to replace other net,float64,1273,14.2
+sh128ai_3,reason net was not used: saving to replace other net,float64,1176,13.1
+sh128ai_4,reason net was not used: saving to replace other net,float64,764,8.5
+sh128ai_5,reason net was not used: saving to replace other net,float64,435,4.9
+sh128ai_6,reason net was not used: saving to replace other net,float64,273,3.0
+sh128ai_7,reason net was not used: saving to replace other net,float64,137,1.5
+sh128aj_1,reason net was not used: material too hard/rough,float64,943,10.5
+sh128aj_2,reason net was not used: material too hard/rough,float64,1273,14.2
+sh128aj_3,reason net was not used: material too hard/rough,float64,1176,13.1
+sh128aj_4,reason net was not used: material too hard/rough,float64,764,8.5
+sh128aj_5,reason net was not used: material too hard/rough,float64,435,4.9
+sh128aj_6,reason net was not used: material too hard/rough,float64,273,3.0
+sh128aj_7,reason net was not used: material too hard/rough,float64,137,1.5
+sh128ak_1,reason net was not used: usual user didn't sleep here,float64,943,10.5
+sh128ak_2,reason net was not used: usual user didn't sleep here,float64,1273,14.2
+sh128ak_3,reason net was not used: usual user didn't sleep here,float64,1176,13.1
+sh128ak_4,reason net was not used: usual user didn't sleep here,float64,764,8.5
+sh128ak_5,reason net was not used: usual user didn't sleep here,float64,435,4.9
+sh128ak_6,reason net was not used: usual user didn't sleep here,float64,273,3.0
+sh128ak_7,reason net was not used: usual user didn't sleep here,float64,137,1.5
+sh128ax_1,reason net was not used: other reason,float64,943,10.5
+sh128ax_2,reason net was not used: other reason,float64,1273,14.2
+sh128ax_3,reason net was not used: other reason,float64,1176,13.1
+sh128ax_4,reason net was not used: other reason,float64,764,8.5
+sh128ax_5,reason net was not used: other reason,float64,435,4.9
+sh128ax_6,reason net was not used: other reason,float64,273,3.0
+sh128ax_7,reason net was not used: other reason,float64,137,1.5
+sh128az_1,reason net was not used: don't know,float64,943,10.5
+sh128az_2,reason net was not used: don't know,float64,1273,14.2
+sh128az_3,reason net was not used: don't know,float64,1176,13.1
+sh128az_4,reason net was not used: don't know,float64,764,8.5
+sh128az_5,reason net was not used: don't know,float64,435,4.9
+sh128az_6,reason net was not used: don't know,float64,273,3.0
+sh128az_7,reason net was not used: don't know,float64,137,1.5
+hmhidx_01,index to household schedule,int8,8957,100.0
+hmhidx_02,index to household schedule,float64,7978,89.1
+hmhidx_03,index to household schedule,float64,7212,80.5
+hmhidx_04,index to household schedule,float64,6114,68.3
+hmhidx_05,index to household schedule,float64,4866,54.3
+hmhidx_06,index to household schedule,float64,3668,41.0
+hmhidx_07,index to household schedule,float64,2548,28.4
+hmhidx_08,index to household schedule,float64,1707,19.1
+hmhidx_09,index to household schedule,float64,1055,11.8
+hmhidx_10,index to household schedule,float64,637,7.1
+hmhidx_11,index to household schedule,float64,389,4.3
+hmhidx_12,index to household schedule,float64,235,2.6
+hmhidx_13,index to household schedule,float64,137,1.5
+hmhidx_14,index to household schedule,float64,84,0.9
+hmhidx_15,index to household schedule,float64,50,0.6
+hmhidx_16,index to household schedule,float64,41,0.5
+hmhidx_17,index to household schedule,float64,29,0.3
+hmhidx_18,index to household schedule,float64,22,0.2
+hmhidx_19,index to household schedule,float64,10,0.1
+hmhidx_20,index to household schedule,float64,8,0.1
+hmhidx_21,index to household schedule,float64,3,0.0
+hmhidx_22,index to household schedule,float64,3,0.0
+hmhidx_23,index to household schedule,float64,1,0.0
+hmhidx_24,index to household schedule,float64,1,0.0
+hmhidx_25,index to household schedule,float64,1,0.0
+hmhidx_26,index to household schedule,float64,1,0.0
+hmhidx_27,index to household schedule,float64,1,0.0
+hmhidx_28,index to household schedule,float64,1,0.0
+hmhidx_29,index to household schedule,float64,1,0.0
+hmhidx_30,index to household schedule,float64,1,0.0
+hmhidx_31,index to household schedule,float64,1,0.0
+hmhidx_32,index to household schedule,float64,1,0.0
+hmhidx_33,index to household schedule,float64,1,0.0
+hmhidx_34,index to household schedule,float64,1,0.0
+hmhidx_35,index to household schedule,float64,1,0.0
+hmhidx_36,index to household schedule,float64,1,0.0
+hml12_01,type of mosquito bed net(s) person slept under last night,int8,8957,100.0
+hml12_02,type of mosquito bed net(s) person slept under last night,float64,7978,89.1
+hml12_03,type of mosquito bed net(s) person slept under last night,float64,7212,80.5
+hml12_04,type of mosquito bed net(s) person slept under last night,float64,6114,68.3
+hml12_05,type of mosquito bed net(s) person slept under last night,float64,4866,54.3
+hml12_06,type of mosquito bed net(s) person slept under last night,float64,3668,41.0
+hml12_07,type of mosquito bed net(s) person slept under last night,float64,2548,28.4
+hml12_08,type of mosquito bed net(s) person slept under last night,float64,1707,19.1
+hml12_09,type of mosquito bed net(s) person slept under last night,float64,1055,11.8
+hml12_10,type of mosquito bed net(s) person slept under last night,float64,637,7.1
+hml12_11,type of mosquito bed net(s) person slept under last night,float64,389,4.3
+hml12_12,type of mosquito bed net(s) person slept under last night,float64,235,2.6
+hml12_13,type of mosquito bed net(s) person slept under last night,float64,137,1.5
+hml12_14,type of mosquito bed net(s) person slept under last night,float64,84,0.9
+hml12_15,type of mosquito bed net(s) person slept under last night,float64,50,0.6
+hml12_16,type of mosquito bed net(s) person slept under last night,float64,41,0.5
+hml12_17,type of mosquito bed net(s) person slept under last night,float64,29,0.3
+hml12_18,type of mosquito bed net(s) person slept under last night,float64,22,0.2
+hml12_19,type of mosquito bed net(s) person slept under last night,float64,10,0.1
+hml12_20,type of mosquito bed net(s) person slept under last night,float64,8,0.1
+hml12_21,type of mosquito bed net(s) person slept under last night,float64,3,0.0
+hml12_22,type of mosquito bed net(s) person slept under last night,float64,3,0.0
+hml12_23,type of mosquito bed net(s) person slept under last night,float64,1,0.0
+hml12_24,type of mosquito bed net(s) person slept under last night,float64,1,0.0
+hml12_25,type of mosquito bed net(s) person slept under last night,float64,1,0.0
+hml12_26,type of mosquito bed net(s) person slept under last night,float64,1,0.0
+hml12_27,type of mosquito bed net(s) person slept under last night,float64,1,0.0
+hml12_28,type of mosquito bed net(s) person slept under last night,float64,1,0.0
+hml12_29,type of mosquito bed net(s) person slept under last night,float64,1,0.0
+hml12_30,type of mosquito bed net(s) person slept under last night,float64,1,0.0
+hml12_31,type of mosquito bed net(s) person slept under last night,float64,1,0.0
+hml12_32,type of mosquito bed net(s) person slept under last night,float64,1,0.0
+hml12_33,type of mosquito bed net(s) person slept under last night,float64,1,0.0
+hml12_34,type of mosquito bed net(s) person slept under last night,float64,1,0.0
+hml12_35,type of mosquito bed net(s) person slept under last night,float64,1,0.0
+hml12_36,type of mosquito bed net(s) person slept under last night,float64,1,0.0
+hml13_01,net designation number (hmlidx) for 1st net person slept under last night,int8,8957,100.0
+hml13_02,net designation number (hmlidx) for 1st net person slept under last night,float64,7978,89.1
+hml13_03,net designation number (hmlidx) for 1st net person slept under last night,float64,7212,80.5
+hml13_04,net designation number (hmlidx) for 1st net person slept under last night,float64,6114,68.3
+hml13_05,net designation number (hmlidx) for 1st net person slept under last night,float64,4866,54.3
+hml13_06,net designation number (hmlidx) for 1st net person slept under last night,float64,3668,41.0
+hml13_07,net designation number (hmlidx) for 1st net person slept under last night,float64,2548,28.4
+hml13_08,net designation number (hmlidx) for 1st net person slept under last night,float64,1707,19.1
+hml13_09,net designation number (hmlidx) for 1st net person slept under last night,float64,1055,11.8
+hml13_10,net designation number (hmlidx) for 1st net person slept under last night,float64,637,7.1
+hml13_11,net designation number (hmlidx) for 1st net person slept under last night,float64,389,4.3
+hml13_12,net designation number (hmlidx) for 1st net person slept under last night,float64,235,2.6
+hml13_13,net designation number (hmlidx) for 1st net person slept under last night,float64,137,1.5
+hml13_14,net designation number (hmlidx) for 1st net person slept under last night,float64,84,0.9
+hml13_15,net designation number (hmlidx) for 1st net person slept under last night,float64,50,0.6
+hml13_16,net designation number (hmlidx) for 1st net person slept under last night,float64,41,0.5
+hml13_17,net designation number (hmlidx) for 1st net person slept under last night,float64,29,0.3
+hml13_18,net designation number (hmlidx) for 1st net person slept under last night,float64,22,0.2
+hml13_19,net designation number (hmlidx) for 1st net person slept under last night,float64,10,0.1
+hml13_20,net designation number (hmlidx) for 1st net person slept under last night,float64,8,0.1
+hml13_21,net designation number (hmlidx) for 1st net person slept under last night,float64,3,0.0
+hml13_22,net designation number (hmlidx) for 1st net person slept under last night,float64,3,0.0
+hml13_23,net designation number (hmlidx) for 1st net person slept under last night,float64,1,0.0
+hml13_24,net designation number (hmlidx) for 1st net person slept under last night,float64,1,0.0
+hml13_25,net designation number (hmlidx) for 1st net person slept under last night,float64,1,0.0
+hml13_26,net designation number (hmlidx) for 1st net person slept under last night,float64,1,0.0
+hml13_27,net designation number (hmlidx) for 1st net person slept under last night,float64,1,0.0
+hml13_28,net designation number (hmlidx) for 1st net person slept under last night,float64,1,0.0
+hml13_29,net designation number (hmlidx) for 1st net person slept under last night,float64,1,0.0
+hml13_30,net designation number (hmlidx) for 1st net person slept under last night,float64,1,0.0
+hml13_31,net designation number (hmlidx) for 1st net person slept under last night,float64,1,0.0
+hml13_32,net designation number (hmlidx) for 1st net person slept under last night,float64,1,0.0
+hml13_33,net designation number (hmlidx) for 1st net person slept under last night,float64,1,0.0
+hml13_34,net designation number (hmlidx) for 1st net person slept under last night,float64,1,0.0
+hml13_35,net designation number (hmlidx) for 1st net person slept under last night,float64,1,0.0
+hml13_36,net designation number (hmlidx) for 1st net person slept under last night,float64,1,0.0
+hml14_01,net designation number (hmlidx) for 2nd net person slept under last night,float64,1,0.0
+hml14_02,net designation number (hmlidx) for 2nd net person slept under last night,float64,1,0.0
+hml14_03,net designation number (hmlidx) for 2nd net person slept under last night,float64,4,0.0
+hml14_04,net designation number (hmlidx) for 2nd net person slept under last night,float64,0,0.0
+hml14_05,net designation number (hmlidx) for 2nd net person slept under last night,float64,2,0.0
+hml14_06,net designation number (hmlidx) for 2nd net person slept under last night,float64,1,0.0
+hml14_07,net designation number (hmlidx) for 2nd net person slept under last night,float64,2,0.0
+hml14_08,net designation number (hmlidx) for 2nd net person slept under last night,float64,0,0.0
+hml14_09,net designation number (hmlidx) for 2nd net person slept under last night,float64,0,0.0
+hml14_10,net designation number (hmlidx) for 2nd net person slept under last night,float64,0,0.0
+hml14_11,net designation number (hmlidx) for 2nd net person slept under last night,float64,0,0.0
+hml14_12,net designation number (hmlidx) for 2nd net person slept under last night,float64,0,0.0
+hml14_13,net designation number (hmlidx) for 2nd net person slept under last night,float64,0,0.0
+hml14_14,net designation number (hmlidx) for 2nd net person slept under last night,float64,0,0.0
+hml14_15,net designation number (hmlidx) for 2nd net person slept under last night,float64,0,0.0
+hml14_16,net designation number (hmlidx) for 2nd net person slept under last night,float64,0,0.0
+hml14_17,net designation number (hmlidx) for 2nd net person slept under last night,float64,0,0.0
+hml14_18,net designation number (hmlidx) for 2nd net person slept under last night,float64,0,0.0
+hml14_19,net designation number (hmlidx) for 2nd net person slept under last night,float64,0,0.0
+hml14_20,net designation number (hmlidx) for 2nd net person slept under last night,float64,0,0.0
+hml14_21,net designation number (hmlidx) for 2nd net person slept under last night,float64,0,0.0
+hml14_22,net designation number (hmlidx) for 2nd net person slept under last night,float64,0,0.0
+hml14_23,net designation number (hmlidx) for 2nd net person slept under last night,float64,0,0.0
+hml14_24,net designation number (hmlidx) for 2nd net person slept under last night,float64,0,0.0
+hml14_25,net designation number (hmlidx) for 2nd net person slept under last night,float64,0,0.0
+hml14_26,net designation number (hmlidx) for 2nd net person slept under last night,float64,0,0.0
+hml14_27,net designation number (hmlidx) for 2nd net person slept under last night,float64,0,0.0
+hml14_28,net designation number (hmlidx) for 2nd net person slept under last night,float64,0,0.0
+hml14_29,net designation number (hmlidx) for 2nd net person slept under last night,float64,0,0.0
+hml14_30,net designation number (hmlidx) for 2nd net person slept under last night,float64,0,0.0
+hml14_31,net designation number (hmlidx) for 2nd net person slept under last night,float64,0,0.0
+hml14_32,net designation number (hmlidx) for 2nd net person slept under last night,float64,0,0.0
+hml14_33,net designation number (hmlidx) for 2nd net person slept under last night,float64,0,0.0
+hml14_34,net designation number (hmlidx) for 2nd net person slept under last night,float64,0,0.0
+hml14_35,net designation number (hmlidx) for 2nd net person slept under last night,float64,0,0.0
+hml14_36,net designation number (hmlidx) for 2nd net person slept under last night,float64,0,0.0
+hml15_01,na - net designation number (hmlidx) for 3rd net person slept under last night,float64,0,0.0
+hml15_02,na - net designation number (hmlidx) for 3rd net person slept under last night,float64,0,0.0
+hml15_03,na - net designation number (hmlidx) for 3rd net person slept under last night,float64,0,0.0
+hml15_04,na - net designation number (hmlidx) for 3rd net person slept under last night,float64,0,0.0
+hml15_05,na - net designation number (hmlidx) for 3rd net person slept under last night,float64,0,0.0
+hml15_06,na - net designation number (hmlidx) for 3rd net person slept under last night,float64,0,0.0
+hml15_07,na - net designation number (hmlidx) for 3rd net person slept under last night,float64,0,0.0
+hml15_08,na - net designation number (hmlidx) for 3rd net person slept under last night,float64,0,0.0
+hml15_09,na - net designation number (hmlidx) for 3rd net person slept under last night,float64,0,0.0
+hml15_10,na - net designation number (hmlidx) for 3rd net person slept under last night,float64,0,0.0
+hml15_11,na - net designation number (hmlidx) for 3rd net person slept under last night,float64,0,0.0
+hml15_12,na - net designation number (hmlidx) for 3rd net person slept under last night,float64,0,0.0
+hml15_13,na - net designation number (hmlidx) for 3rd net person slept under last night,float64,0,0.0
+hml15_14,na - net designation number (hmlidx) for 3rd net person slept under last night,float64,0,0.0
+hml15_15,na - net designation number (hmlidx) for 3rd net person slept under last night,float64,0,0.0
+hml15_16,na - net designation number (hmlidx) for 3rd net person slept under last night,float64,0,0.0
+hml15_17,na - net designation number (hmlidx) for 3rd net person slept under last night,float64,0,0.0
+hml15_18,na - net designation number (hmlidx) for 3rd net person slept under last night,float64,0,0.0
+hml15_19,na - net designation number (hmlidx) for 3rd net person slept under last night,float64,0,0.0
+hml15_20,na - net designation number (hmlidx) for 3rd net person slept under last night,float64,0,0.0
+hml15_21,na - net designation number (hmlidx) for 3rd net person slept under last night,float64,0,0.0
+hml15_22,na - net designation number (hmlidx) for 3rd net person slept under last night,float64,0,0.0
+hml15_23,na - net designation number (hmlidx) for 3rd net person slept under last night,float64,0,0.0
+hml15_24,na - net designation number (hmlidx) for 3rd net person slept under last night,float64,0,0.0
+hml15_25,na - net designation number (hmlidx) for 3rd net person slept under last night,float64,0,0.0
+hml15_26,na - net designation number (hmlidx) for 3rd net person slept under last night,float64,0,0.0
+hml15_27,na - net designation number (hmlidx) for 3rd net person slept under last night,float64,0,0.0
+hml15_28,na - net designation number (hmlidx) for 3rd net person slept under last night,float64,0,0.0
+hml15_29,na - net designation number (hmlidx) for 3rd net person slept under last night,float64,0,0.0
+hml15_30,na - net designation number (hmlidx) for 3rd net person slept under last night,float64,0,0.0
+hml15_31,na - net designation number (hmlidx) for 3rd net person slept under last night,float64,0,0.0
+hml15_32,na - net designation number (hmlidx) for 3rd net person slept under last night,float64,0,0.0
+hml15_33,na - net designation number (hmlidx) for 3rd net person slept under last night,float64,0,0.0
+hml15_34,na - net designation number (hmlidx) for 3rd net person slept under last night,float64,0,0.0
+hml15_35,na - net designation number (hmlidx) for 3rd net person slept under last night,float64,0,0.0
+hml15_36,na - net designation number (hmlidx) for 3rd net person slept under last night,float64,0,0.0
+hml16_01,corrected age from individual file,int8,8957,100.0
+hml16_02,corrected age from individual file,float64,7978,89.1
+hml16_03,corrected age from individual file,float64,7212,80.5
+hml16_04,corrected age from individual file,float64,6114,68.3
+hml16_05,corrected age from individual file,float64,4866,54.3
+hml16_06,corrected age from individual file,float64,3668,41.0
+hml16_07,corrected age from individual file,float64,2548,28.4
+hml16_08,corrected age from individual file,float64,1707,19.1
+hml16_09,corrected age from individual file,float64,1055,11.8
+hml16_10,corrected age from individual file,float64,637,7.1
+hml16_11,corrected age from individual file,float64,389,4.3
+hml16_12,corrected age from individual file,float64,235,2.6
+hml16_13,corrected age from individual file,float64,137,1.5
+hml16_14,corrected age from individual file,float64,84,0.9
+hml16_15,corrected age from individual file,float64,50,0.6
+hml16_16,corrected age from individual file,float64,41,0.5
+hml16_17,corrected age from individual file,float64,29,0.3
+hml16_18,corrected age from individual file,float64,22,0.2
+hml16_19,corrected age from individual file,float64,10,0.1
+hml16_20,corrected age from individual file,float64,8,0.1
+hml16_21,corrected age from individual file,float64,3,0.0
+hml16_22,corrected age from individual file,float64,3,0.0
+hml16_23,corrected age from individual file,float64,1,0.0
+hml16_24,corrected age from individual file,float64,1,0.0
+hml16_25,corrected age from individual file,float64,1,0.0
+hml16_26,corrected age from individual file,float64,1,0.0
+hml16_27,corrected age from individual file,float64,1,0.0
+hml16_28,corrected age from individual file,float64,1,0.0
+hml16_29,corrected age from individual file,float64,1,0.0
+hml16_30,corrected age from individual file,float64,1,0.0
+hml16_31,corrected age from individual file,float64,1,0.0
+hml16_32,corrected age from individual file,float64,1,0.0
+hml16_33,corrected age from individual file,float64,1,0.0
+hml16_34,corrected age from individual file,float64,1,0.0
+hml16_35,corrected age from individual file,float64,1,0.0
+hml16_36,corrected age from individual file,float64,1,0.0
+hml16a_01,age in months (for children),float64,0,0.0
+hml16a_02,age in months (for children),float64,214,2.4
+hml16a_03,age in months (for children),float64,1269,14.2
+hml16a_04,age in months (for children),float64,1368,15.3
+hml16a_05,age in months (for children),float64,1244,13.9
+hml16a_06,age in months (for children),float64,1164,13.0
+hml16a_07,age in months (for children),float64,968,10.8
+hml16a_08,age in months (for children),float64,698,7.8
+hml16a_09,age in months (for children),float64,458,5.1
+hml16a_10,age in months (for children),float64,294,3.3
+hml16a_11,age in months (for children),float64,180,2.0
+hml16a_12,age in months (for children),float64,99,1.1
+hml16a_13,age in months (for children),float64,58,0.6
+hml16a_14,age in months (for children),float64,29,0.3
+hml16a_15,age in months (for children),float64,20,0.2
+hml16a_16,age in months (for children),float64,23,0.3
+hml16a_17,age in months (for children),float64,12,0.1
+hml16a_18,age in months (for children),float64,12,0.1
+hml16a_19,age in months (for children),float64,4,0.0
+hml16a_20,age in months (for children),float64,3,0.0
+hml16a_21,age in months (for children),float64,1,0.0
+hml16a_22,age in months (for children),float64,2,0.0
+hml16a_23,age in months (for children),float64,0,0.0
+hml16a_24,age in months (for children),float64,0,0.0
+hml16a_25,age in months (for children),float64,1,0.0
+hml16a_26,age in months (for children),float64,1,0.0
+hml16a_27,age in months (for children),float64,0,0.0
+hml16a_28,age in months (for children),float64,0,0.0
+hml16a_29,age in months (for children),float64,0,0.0
+hml16a_30,age in months (for children),float64,0,0.0
+hml16a_31,age in months (for children),float64,0,0.0
+hml16a_32,age in months (for children),float64,0,0.0
+hml16a_33,age in months (for children),float64,1,0.0
+hml16a_34,age in months (for children),float64,1,0.0
+hml16a_35,age in months (for children),float64,1,0.0
+hml16a_36,age in months (for children),float64,0,0.0
+hml17_01,flag for age from individual file,int8,8957,100.0
+hml17_02,flag for age from individual file,float64,7978,89.1
+hml17_03,flag for age from individual file,float64,7212,80.5
+hml17_04,flag for age from individual file,float64,6114,68.3
+hml17_05,flag for age from individual file,float64,4866,54.3
+hml17_06,flag for age from individual file,float64,3668,41.0
+hml17_07,flag for age from individual file,float64,2548,28.4
+hml17_08,flag for age from individual file,float64,1707,19.1
+hml17_09,flag for age from individual file,float64,1055,11.8
+hml17_10,flag for age from individual file,float64,637,7.1
+hml17_11,flag for age from individual file,float64,389,4.3
+hml17_12,flag for age from individual file,float64,235,2.6
+hml17_13,flag for age from individual file,float64,137,1.5
+hml17_14,flag for age from individual file,float64,84,0.9
+hml17_15,flag for age from individual file,float64,50,0.6
+hml17_16,flag for age from individual file,float64,41,0.5
+hml17_17,flag for age from individual file,float64,29,0.3
+hml17_18,flag for age from individual file,float64,22,0.2
+hml17_19,flag for age from individual file,float64,10,0.1
+hml17_20,flag for age from individual file,float64,8,0.1
+hml17_21,flag for age from individual file,float64,3,0.0
+hml17_22,flag for age from individual file,float64,3,0.0
+hml17_23,flag for age from individual file,float64,1,0.0
+hml17_24,flag for age from individual file,float64,1,0.0
+hml17_25,flag for age from individual file,float64,1,0.0
+hml17_26,flag for age from individual file,float64,1,0.0
+hml17_27,flag for age from individual file,float64,1,0.0
+hml17_28,flag for age from individual file,float64,1,0.0
+hml17_29,flag for age from individual file,float64,1,0.0
+hml17_30,flag for age from individual file,float64,1,0.0
+hml17_31,flag for age from individual file,float64,1,0.0
+hml17_32,flag for age from individual file,float64,1,0.0
+hml17_33,flag for age from individual file,float64,1,0.0
+hml17_34,flag for age from individual file,float64,1,0.0
+hml17_35,flag for age from individual file,float64,1,0.0
+hml17_36,flag for age from individual file,float64,1,0.0
+hml18_01,pregnancy status from individual file,float64,1563,17.5
+hml18_02,pregnancy status from individual file,float64,4722,52.7
+hml18_03,pregnancy status from individual file,float64,1112,12.4
+hml18_04,pregnancy status from individual file,float64,607,6.8
+hml18_05,pregnancy status from individual file,float64,351,3.9
+hml18_06,pregnancy status from individual file,float64,211,2.4
+hml18_07,pregnancy status from individual file,float64,107,1.2
+hml18_08,pregnancy status from individual file,float64,83,0.9
+hml18_09,pregnancy status from individual file,float64,57,0.6
+hml18_10,pregnancy status from individual file,float64,53,0.6
+hml18_11,pregnancy status from individual file,float64,34,0.4
+hml18_12,pregnancy status from individual file,float64,19,0.2
+hml18_13,pregnancy status from individual file,float64,14,0.2
+hml18_14,pregnancy status from individual file,float64,14,0.2
+hml18_15,pregnancy status from individual file,float64,6,0.1
+hml18_16,pregnancy status from individual file,float64,4,0.0
+hml18_17,pregnancy status from individual file,float64,3,0.0
+hml18_18,pregnancy status from individual file,float64,2,0.0
+hml18_19,pregnancy status from individual file,float64,1,0.0
+hml18_20,pregnancy status from individual file,float64,1,0.0
+hml18_21,pregnancy status from individual file,float64,1,0.0
+hml18_22,pregnancy status from individual file,float64,1,0.0
+hml18_23,pregnancy status from individual file,float64,0,0.0
+hml18_24,pregnancy status from individual file,float64,0,0.0
+hml18_25,pregnancy status from individual file,float64,0,0.0
+hml18_26,pregnancy status from individual file,float64,0,0.0
+hml18_27,pregnancy status from individual file,float64,1,0.0
+hml18_28,pregnancy status from individual file,float64,0,0.0
+hml18_29,pregnancy status from individual file,float64,0,0.0
+hml18_30,pregnancy status from individual file,float64,0,0.0
+hml18_31,pregnancy status from individual file,float64,1,0.0
+hml18_32,pregnancy status from individual file,float64,0,0.0
+hml18_33,pregnancy status from individual file,float64,0,0.0
+hml18_34,pregnancy status from individual file,float64,0,0.0
+hml18_35,pregnancy status from individual file,float64,0,0.0
+hml18_36,pregnancy status from individual file,float64,1,0.0
+hml19_01,person slept under an ever-treated net,int8,8957,100.0
+hml19_02,person slept under an ever-treated net,float64,7978,89.1
+hml19_03,person slept under an ever-treated net,float64,7212,80.5
+hml19_04,person slept under an ever-treated net,float64,6114,68.3
+hml19_05,person slept under an ever-treated net,float64,4866,54.3
+hml19_06,person slept under an ever-treated net,float64,3668,41.0
+hml19_07,person slept under an ever-treated net,float64,2548,28.4
+hml19_08,person slept under an ever-treated net,float64,1707,19.1
+hml19_09,person slept under an ever-treated net,float64,1055,11.8
+hml19_10,person slept under an ever-treated net,float64,637,7.1
+hml19_11,person slept under an ever-treated net,float64,389,4.3
+hml19_12,person slept under an ever-treated net,float64,235,2.6
+hml19_13,person slept under an ever-treated net,float64,137,1.5
+hml19_14,person slept under an ever-treated net,float64,84,0.9
+hml19_15,person slept under an ever-treated net,float64,50,0.6
+hml19_16,person slept under an ever-treated net,float64,41,0.5
+hml19_17,person slept under an ever-treated net,float64,29,0.3
+hml19_18,person slept under an ever-treated net,float64,22,0.2
+hml19_19,person slept under an ever-treated net,float64,10,0.1
+hml19_20,person slept under an ever-treated net,float64,8,0.1
+hml19_21,person slept under an ever-treated net,float64,3,0.0
+hml19_22,person slept under an ever-treated net,float64,3,0.0
+hml19_23,person slept under an ever-treated net,float64,1,0.0
+hml19_24,person slept under an ever-treated net,float64,1,0.0
+hml19_25,person slept under an ever-treated net,float64,1,0.0
+hml19_26,person slept under an ever-treated net,float64,1,0.0
+hml19_27,person slept under an ever-treated net,float64,1,0.0
+hml19_28,person slept under an ever-treated net,float64,1,0.0
+hml19_29,person slept under an ever-treated net,float64,1,0.0
+hml19_30,person slept under an ever-treated net,float64,1,0.0
+hml19_31,person slept under an ever-treated net,float64,1,0.0
+hml19_32,person slept under an ever-treated net,float64,1,0.0
+hml19_33,person slept under an ever-treated net,float64,1,0.0
+hml19_34,person slept under an ever-treated net,float64,1,0.0
+hml19_35,person slept under an ever-treated net,float64,1,0.0
+hml19_36,person slept under an ever-treated net,float64,1,0.0
+hml20_01,person slept under an llin net,int8,8957,100.0
+hml20_02,person slept under an llin net,float64,7978,89.1
+hml20_03,person slept under an llin net,float64,7212,80.5
+hml20_04,person slept under an llin net,float64,6114,68.3
+hml20_05,person slept under an llin net,float64,4866,54.3
+hml20_06,person slept under an llin net,float64,3668,41.0
+hml20_07,person slept under an llin net,float64,2548,28.4
+hml20_08,person slept under an llin net,float64,1707,19.1
+hml20_09,person slept under an llin net,float64,1055,11.8
+hml20_10,person slept under an llin net,float64,637,7.1
+hml20_11,person slept under an llin net,float64,389,4.3
+hml20_12,person slept under an llin net,float64,235,2.6
+hml20_13,person slept under an llin net,float64,137,1.5
+hml20_14,person slept under an llin net,float64,84,0.9
+hml20_15,person slept under an llin net,float64,50,0.6
+hml20_16,person slept under an llin net,float64,41,0.5
+hml20_17,person slept under an llin net,float64,29,0.3
+hml20_18,person slept under an llin net,float64,22,0.2
+hml20_19,person slept under an llin net,float64,10,0.1
+hml20_20,person slept under an llin net,float64,8,0.1
+hml20_21,person slept under an llin net,float64,3,0.0
+hml20_22,person slept under an llin net,float64,3,0.0
+hml20_23,person slept under an llin net,float64,1,0.0
+hml20_24,person slept under an llin net,float64,1,0.0
+hml20_25,person slept under an llin net,float64,1,0.0
+hml20_26,person slept under an llin net,float64,1,0.0
+hml20_27,person slept under an llin net,float64,1,0.0
+hml20_28,person slept under an llin net,float64,1,0.0
+hml20_29,person slept under an llin net,float64,1,0.0
+hml20_30,person slept under an llin net,float64,1,0.0
+hml20_31,person slept under an llin net,float64,1,0.0
+hml20_32,person slept under an llin net,float64,1,0.0
+hml20_33,person slept under an llin net,float64,1,0.0
+hml20_34,person slept under an llin net,float64,1,0.0
+hml20_35,person slept under an llin net,float64,1,0.0
+hml20_36,person slept under an llin net,float64,1,0.0
+hml30_01,line number of parent/caretaker (for malaria testing),float64,0,0.0
+hml30_02,line number of parent/caretaker (for malaria testing),float64,214,2.4
+hml30_03,line number of parent/caretaker (for malaria testing),float64,1269,14.2
+hml30_04,line number of parent/caretaker (for malaria testing),float64,1368,15.3
+hml30_05,line number of parent/caretaker (for malaria testing),float64,1244,13.9
+hml30_06,line number of parent/caretaker (for malaria testing),float64,1164,13.0
+hml30_07,line number of parent/caretaker (for malaria testing),float64,968,10.8
+hml30_08,line number of parent/caretaker (for malaria testing),float64,698,7.8
+hml30_09,line number of parent/caretaker (for malaria testing),float64,458,5.1
+hml30_10,line number of parent/caretaker (for malaria testing),float64,294,3.3
+hml30_11,line number of parent/caretaker (for malaria testing),float64,180,2.0
+hml30_12,line number of parent/caretaker (for malaria testing),float64,99,1.1
+hml30_13,line number of parent/caretaker (for malaria testing),float64,58,0.6
+hml30_14,line number of parent/caretaker (for malaria testing),float64,29,0.3
+hml30_15,line number of parent/caretaker (for malaria testing),float64,20,0.2
+hml30_16,line number of parent/caretaker (for malaria testing),float64,23,0.3
+hml30_17,line number of parent/caretaker (for malaria testing),float64,12,0.1
+hml30_18,line number of parent/caretaker (for malaria testing),float64,12,0.1
+hml30_19,line number of parent/caretaker (for malaria testing),float64,4,0.0
+hml30_20,line number of parent/caretaker (for malaria testing),float64,3,0.0
+hml30_21,line number of parent/caretaker (for malaria testing),float64,1,0.0
+hml30_22,line number of parent/caretaker (for malaria testing),float64,2,0.0
+hml30_23,line number of parent/caretaker (for malaria testing),float64,0,0.0
+hml30_24,line number of parent/caretaker (for malaria testing),float64,0,0.0
+hml30_25,line number of parent/caretaker (for malaria testing),float64,1,0.0
+hml30_26,line number of parent/caretaker (for malaria testing),float64,1,0.0
+hml30_27,line number of parent/caretaker (for malaria testing),float64,0,0.0
+hml30_28,line number of parent/caretaker (for malaria testing),float64,0,0.0
+hml30_29,line number of parent/caretaker (for malaria testing),float64,0,0.0
+hml30_30,line number of parent/caretaker (for malaria testing),float64,0,0.0
+hml30_31,line number of parent/caretaker (for malaria testing),float64,0,0.0
+hml30_32,line number of parent/caretaker (for malaria testing),float64,0,0.0
+hml30_33,line number of parent/caretaker (for malaria testing),float64,1,0.0
+hml30_34,line number of parent/caretaker (for malaria testing),float64,1,0.0
+hml30_35,line number of parent/caretaker (for malaria testing),float64,1,0.0
+hml30_36,line number of parent/caretaker (for malaria testing),float64,0,0.0
+hml31_01,read consent statement for malaria,float64,0,0.0
+hml31_02,read consent statement for malaria,float64,214,2.4
+hml31_03,read consent statement for malaria,float64,1269,14.2
+hml31_04,read consent statement for malaria,float64,1368,15.3
+hml31_05,read consent statement for malaria,float64,1244,13.9
+hml31_06,read consent statement for malaria,float64,1164,13.0
+hml31_07,read consent statement for malaria,float64,968,10.8
+hml31_08,read consent statement for malaria,float64,698,7.8
+hml31_09,read consent statement for malaria,float64,458,5.1
+hml31_10,read consent statement for malaria,float64,294,3.3
+hml31_11,read consent statement for malaria,float64,180,2.0
+hml31_12,read consent statement for malaria,float64,99,1.1
+hml31_13,read consent statement for malaria,float64,58,0.6
+hml31_14,read consent statement for malaria,float64,29,0.3
+hml31_15,read consent statement for malaria,float64,20,0.2
+hml31_16,read consent statement for malaria,float64,23,0.3
+hml31_17,read consent statement for malaria,float64,12,0.1
+hml31_18,read consent statement for malaria,float64,12,0.1
+hml31_19,read consent statement for malaria,float64,4,0.0
+hml31_20,read consent statement for malaria,float64,3,0.0
+hml31_21,read consent statement for malaria,float64,1,0.0
+hml31_22,read consent statement for malaria,float64,2,0.0
+hml31_23,read consent statement for malaria,float64,0,0.0
+hml31_24,read consent statement for malaria,float64,0,0.0
+hml31_25,read consent statement for malaria,float64,1,0.0
+hml31_26,read consent statement for malaria,float64,1,0.0
+hml31_27,read consent statement for malaria,float64,0,0.0
+hml31_28,read consent statement for malaria,float64,0,0.0
+hml31_29,read consent statement for malaria,float64,0,0.0
+hml31_30,read consent statement for malaria,float64,0,0.0
+hml31_31,read consent statement for malaria,float64,0,0.0
+hml31_32,read consent statement for malaria,float64,0,0.0
+hml31_33,read consent statement for malaria,float64,1,0.0
+hml31_34,read consent statement for malaria,float64,1,0.0
+hml31_35,read consent statement for malaria,float64,1,0.0
+hml31_36,read consent statement for malaria,float64,0,0.0
+hml32_01,final result of malaria from blood smear test,float64,0,0.0
+hml32_02,final result of malaria from blood smear test,float64,205,2.3
+hml32_03,final result of malaria from blood smear test,float64,1201,13.4
+hml32_04,final result of malaria from blood smear test,float64,1301,14.5
+hml32_05,final result of malaria from blood smear test,float64,1189,13.3
+hml32_06,final result of malaria from blood smear test,float64,1117,12.5
+hml32_07,final result of malaria from blood smear test,float64,936,10.4
+hml32_08,final result of malaria from blood smear test,float64,678,7.6
+hml32_09,final result of malaria from blood smear test,float64,442,4.9
+hml32_10,final result of malaria from blood smear test,float64,284,3.2
+hml32_11,final result of malaria from blood smear test,float64,170,1.9
+hml32_12,final result of malaria from blood smear test,float64,98,1.1
+hml32_13,final result of malaria from blood smear test,float64,58,0.6
+hml32_14,final result of malaria from blood smear test,float64,29,0.3
+hml32_15,final result of malaria from blood smear test,float64,19,0.2
+hml32_16,final result of malaria from blood smear test,float64,21,0.2
+hml32_17,final result of malaria from blood smear test,float64,12,0.1
+hml32_18,final result of malaria from blood smear test,float64,12,0.1
+hml32_19,final result of malaria from blood smear test,float64,4,0.0
+hml32_20,final result of malaria from blood smear test,float64,3,0.0
+hml32_21,final result of malaria from blood smear test,float64,1,0.0
+hml32_22,final result of malaria from blood smear test,float64,2,0.0
+hml32_23,final result of malaria from blood smear test,float64,0,0.0
+hml32_24,final result of malaria from blood smear test,float64,0,0.0
+hml32_25,final result of malaria from blood smear test,float64,1,0.0
+hml32_26,final result of malaria from blood smear test,float64,1,0.0
+hml32_27,final result of malaria from blood smear test,float64,0,0.0
+hml32_28,final result of malaria from blood smear test,float64,0,0.0
+hml32_29,final result of malaria from blood smear test,float64,0,0.0
+hml32_30,final result of malaria from blood smear test,float64,0,0.0
+hml32_31,final result of malaria from blood smear test,float64,0,0.0
+hml32_32,final result of malaria from blood smear test,float64,0,0.0
+hml32_33,final result of malaria from blood smear test,float64,1,0.0
+hml32_34,final result of malaria from blood smear test,float64,1,0.0
+hml32_35,final result of malaria from blood smear test,float64,1,0.0
+hml32_36,final result of malaria from blood smear test,float64,0,0.0
+hml32a_01,presence of species: falciparum (pf),float64,0,0.0
+hml32a_02,presence of species: falciparum (pf),float64,22,0.2
+hml32a_03,presence of species: falciparum (pf),float64,119,1.3
+hml32a_04,presence of species: falciparum (pf),float64,136,1.5
+hml32a_05,presence of species: falciparum (pf),float64,142,1.6
+hml32a_06,presence of species: falciparum (pf),float64,152,1.7
+hml32a_07,presence of species: falciparum (pf),float64,109,1.2
+hml32a_08,presence of species: falciparum (pf),float64,80,0.9
+hml32a_09,presence of species: falciparum (pf),float64,51,0.6
+hml32a_10,presence of species: falciparum (pf),float64,30,0.3
+hml32a_11,presence of species: falciparum (pf),float64,15,0.2
+hml32a_12,presence of species: falciparum (pf),float64,7,0.1
+hml32a_13,presence of species: falciparum (pf),float64,7,0.1
+hml32a_14,presence of species: falciparum (pf),float64,2,0.0
+hml32a_15,presence of species: falciparum (pf),float64,4,0.0
+hml32a_16,presence of species: falciparum (pf),float64,4,0.0
+hml32a_17,presence of species: falciparum (pf),float64,1,0.0
+hml32a_18,presence of species: falciparum (pf),float64,1,0.0
+hml32a_19,presence of species: falciparum (pf),float64,1,0.0
+hml32a_20,presence of species: falciparum (pf),float64,0,0.0
+hml32a_21,presence of species: falciparum (pf),float64,0,0.0
+hml32a_22,presence of species: falciparum (pf),float64,0,0.0
+hml32a_23,presence of species: falciparum (pf),float64,0,0.0
+hml32a_24,presence of species: falciparum (pf),float64,0,0.0
+hml32a_25,presence of species: falciparum (pf),float64,0,0.0
+hml32a_26,presence of species: falciparum (pf),float64,0,0.0
+hml32a_27,presence of species: falciparum (pf),float64,0,0.0
+hml32a_28,presence of species: falciparum (pf),float64,0,0.0
+hml32a_29,presence of species: falciparum (pf),float64,0,0.0
+hml32a_30,presence of species: falciparum (pf),float64,0,0.0
+hml32a_31,presence of species: falciparum (pf),float64,0,0.0
+hml32a_32,presence of species: falciparum (pf),float64,0,0.0
+hml32a_33,presence of species: falciparum (pf),float64,0,0.0
+hml32a_34,presence of species: falciparum (pf),float64,0,0.0
+hml32a_35,presence of species: falciparum (pf),float64,0,0.0
+hml32a_36,presence of species: falciparum (pf),float64,0,0.0
+hml32b_01,presence of species: malariae (pm),float64,0,0.0
+hml32b_02,presence of species: malariae (pm),float64,22,0.2
+hml32b_03,presence of species: malariae (pm),float64,119,1.3
+hml32b_04,presence of species: malariae (pm),float64,136,1.5
+hml32b_05,presence of species: malariae (pm),float64,142,1.6
+hml32b_06,presence of species: malariae (pm),float64,152,1.7
+hml32b_07,presence of species: malariae (pm),float64,109,1.2
+hml32b_08,presence of species: malariae (pm),float64,80,0.9
+hml32b_09,presence of species: malariae (pm),float64,51,0.6
+hml32b_10,presence of species: malariae (pm),float64,30,0.3
+hml32b_11,presence of species: malariae (pm),float64,15,0.2
+hml32b_12,presence of species: malariae (pm),float64,7,0.1
+hml32b_13,presence of species: malariae (pm),float64,7,0.1
+hml32b_14,presence of species: malariae (pm),float64,2,0.0
+hml32b_15,presence of species: malariae (pm),float64,4,0.0
+hml32b_16,presence of species: malariae (pm),float64,4,0.0
+hml32b_17,presence of species: malariae (pm),float64,1,0.0
+hml32b_18,presence of species: malariae (pm),float64,1,0.0
+hml32b_19,presence of species: malariae (pm),float64,1,0.0
+hml32b_20,presence of species: malariae (pm),float64,0,0.0
+hml32b_21,presence of species: malariae (pm),float64,0,0.0
+hml32b_22,presence of species: malariae (pm),float64,0,0.0
+hml32b_23,presence of species: malariae (pm),float64,0,0.0
+hml32b_24,presence of species: malariae (pm),float64,0,0.0
+hml32b_25,presence of species: malariae (pm),float64,0,0.0
+hml32b_26,presence of species: malariae (pm),float64,0,0.0
+hml32b_27,presence of species: malariae (pm),float64,0,0.0
+hml32b_28,presence of species: malariae (pm),float64,0,0.0
+hml32b_29,presence of species: malariae (pm),float64,0,0.0
+hml32b_30,presence of species: malariae (pm),float64,0,0.0
+hml32b_31,presence of species: malariae (pm),float64,0,0.0
+hml32b_32,presence of species: malariae (pm),float64,0,0.0
+hml32b_33,presence of species: malariae (pm),float64,0,0.0
+hml32b_34,presence of species: malariae (pm),float64,0,0.0
+hml32b_35,presence of species: malariae (pm),float64,0,0.0
+hml32b_36,presence of species: malariae (pm),float64,0,0.0
+hml32c_01,presence of species: ovale (po),float64,0,0.0
+hml32c_02,presence of species: ovale (po),float64,22,0.2
+hml32c_03,presence of species: ovale (po),float64,119,1.3
+hml32c_04,presence of species: ovale (po),float64,136,1.5
+hml32c_05,presence of species: ovale (po),float64,142,1.6
+hml32c_06,presence of species: ovale (po),float64,152,1.7
+hml32c_07,presence of species: ovale (po),float64,109,1.2
+hml32c_08,presence of species: ovale (po),float64,80,0.9
+hml32c_09,presence of species: ovale (po),float64,51,0.6
+hml32c_10,presence of species: ovale (po),float64,30,0.3
+hml32c_11,presence of species: ovale (po),float64,15,0.2
+hml32c_12,presence of species: ovale (po),float64,7,0.1
+hml32c_13,presence of species: ovale (po),float64,7,0.1
+hml32c_14,presence of species: ovale (po),float64,2,0.0
+hml32c_15,presence of species: ovale (po),float64,4,0.0
+hml32c_16,presence of species: ovale (po),float64,4,0.0
+hml32c_17,presence of species: ovale (po),float64,1,0.0
+hml32c_18,presence of species: ovale (po),float64,1,0.0
+hml32c_19,presence of species: ovale (po),float64,1,0.0
+hml32c_20,presence of species: ovale (po),float64,0,0.0
+hml32c_21,presence of species: ovale (po),float64,0,0.0
+hml32c_22,presence of species: ovale (po),float64,0,0.0
+hml32c_23,presence of species: ovale (po),float64,0,0.0
+hml32c_24,presence of species: ovale (po),float64,0,0.0
+hml32c_25,presence of species: ovale (po),float64,0,0.0
+hml32c_26,presence of species: ovale (po),float64,0,0.0
+hml32c_27,presence of species: ovale (po),float64,0,0.0
+hml32c_28,presence of species: ovale (po),float64,0,0.0
+hml32c_29,presence of species: ovale (po),float64,0,0.0
+hml32c_30,presence of species: ovale (po),float64,0,0.0
+hml32c_31,presence of species: ovale (po),float64,0,0.0
+hml32c_32,presence of species: ovale (po),float64,0,0.0
+hml32c_33,presence of species: ovale (po),float64,0,0.0
+hml32c_34,presence of species: ovale (po),float64,0,0.0
+hml32c_35,presence of species: ovale (po),float64,0,0.0
+hml32c_36,presence of species: ovale (po),float64,0,0.0
+hml32d_01,presence of species: vivax (pv),float64,0,0.0
+hml32d_02,presence of species: vivax (pv),float64,22,0.2
+hml32d_03,presence of species: vivax (pv),float64,119,1.3
+hml32d_04,presence of species: vivax (pv),float64,136,1.5
+hml32d_05,presence of species: vivax (pv),float64,142,1.6
+hml32d_06,presence of species: vivax (pv),float64,152,1.7
+hml32d_07,presence of species: vivax (pv),float64,109,1.2
+hml32d_08,presence of species: vivax (pv),float64,80,0.9
+hml32d_09,presence of species: vivax (pv),float64,51,0.6
+hml32d_10,presence of species: vivax (pv),float64,30,0.3
+hml32d_11,presence of species: vivax (pv),float64,15,0.2
+hml32d_12,presence of species: vivax (pv),float64,7,0.1
+hml32d_13,presence of species: vivax (pv),float64,7,0.1
+hml32d_14,presence of species: vivax (pv),float64,2,0.0
+hml32d_15,presence of species: vivax (pv),float64,4,0.0
+hml32d_16,presence of species: vivax (pv),float64,4,0.0
+hml32d_17,presence of species: vivax (pv),float64,1,0.0
+hml32d_18,presence of species: vivax (pv),float64,1,0.0
+hml32d_19,presence of species: vivax (pv),float64,1,0.0
+hml32d_20,presence of species: vivax (pv),float64,0,0.0
+hml32d_21,presence of species: vivax (pv),float64,0,0.0
+hml32d_22,presence of species: vivax (pv),float64,0,0.0
+hml32d_23,presence of species: vivax (pv),float64,0,0.0
+hml32d_24,presence of species: vivax (pv),float64,0,0.0
+hml32d_25,presence of species: vivax (pv),float64,0,0.0
+hml32d_26,presence of species: vivax (pv),float64,0,0.0
+hml32d_27,presence of species: vivax (pv),float64,0,0.0
+hml32d_28,presence of species: vivax (pv),float64,0,0.0
+hml32d_29,presence of species: vivax (pv),float64,0,0.0
+hml32d_30,presence of species: vivax (pv),float64,0,0.0
+hml32d_31,presence of species: vivax (pv),float64,0,0.0
+hml32d_32,presence of species: vivax (pv),float64,0,0.0
+hml32d_33,presence of species: vivax (pv),float64,0,0.0
+hml32d_34,presence of species: vivax (pv),float64,0,0.0
+hml32d_35,presence of species: vivax (pv),float64,0,0.0
+hml32d_36,presence of species: vivax (pv),float64,0,0.0
+hml32e_01,na - presence of species: cs,float64,0,0.0
+hml32e_02,na - presence of species: cs,float64,0,0.0
+hml32e_03,na - presence of species: cs,float64,0,0.0
+hml32e_04,na - presence of species: cs,float64,0,0.0
+hml32e_05,na - presence of species: cs,float64,0,0.0
+hml32e_06,na - presence of species: cs,float64,0,0.0
+hml32e_07,na - presence of species: cs,float64,0,0.0
+hml32e_08,na - presence of species: cs,float64,0,0.0
+hml32e_09,na - presence of species: cs,float64,0,0.0
+hml32e_10,na - presence of species: cs,float64,0,0.0
+hml32e_11,na - presence of species: cs,float64,0,0.0
+hml32e_12,na - presence of species: cs,float64,0,0.0
+hml32e_13,na - presence of species: cs,float64,0,0.0
+hml32e_14,na - presence of species: cs,float64,0,0.0
+hml32e_15,na - presence of species: cs,float64,0,0.0
+hml32e_16,na - presence of species: cs,float64,0,0.0
+hml32e_17,na - presence of species: cs,float64,0,0.0
+hml32e_18,na - presence of species: cs,float64,0,0.0
+hml32e_19,na - presence of species: cs,float64,0,0.0
+hml32e_20,na - presence of species: cs,float64,0,0.0
+hml32e_21,na - presence of species: cs,float64,0,0.0
+hml32e_22,na - presence of species: cs,float64,0,0.0
+hml32e_23,na - presence of species: cs,float64,0,0.0
+hml32e_24,na - presence of species: cs,float64,0,0.0
+hml32e_25,na - presence of species: cs,float64,0,0.0
+hml32e_26,na - presence of species: cs,float64,0,0.0
+hml32e_27,na - presence of species: cs,float64,0,0.0
+hml32e_28,na - presence of species: cs,float64,0,0.0
+hml32e_29,na - presence of species: cs,float64,0,0.0
+hml32e_30,na - presence of species: cs,float64,0,0.0
+hml32e_31,na - presence of species: cs,float64,0,0.0
+hml32e_32,na - presence of species: cs,float64,0,0.0
+hml32e_33,na - presence of species: cs,float64,0,0.0
+hml32e_34,na - presence of species: cs,float64,0,0.0
+hml32e_35,na - presence of species: cs,float64,0,0.0
+hml32e_36,na - presence of species: cs,float64,0,0.0
+hml32f_01,na - presence of species: cs,float64,0,0.0
+hml32f_02,na - presence of species: cs,float64,0,0.0
+hml32f_03,na - presence of species: cs,float64,0,0.0
+hml32f_04,na - presence of species: cs,float64,0,0.0
+hml32f_05,na - presence of species: cs,float64,0,0.0
+hml32f_06,na - presence of species: cs,float64,0,0.0
+hml32f_07,na - presence of species: cs,float64,0,0.0
+hml32f_08,na - presence of species: cs,float64,0,0.0
+hml32f_09,na - presence of species: cs,float64,0,0.0
+hml32f_10,na - presence of species: cs,float64,0,0.0
+hml32f_11,na - presence of species: cs,float64,0,0.0
+hml32f_12,na - presence of species: cs,float64,0,0.0
+hml32f_13,na - presence of species: cs,float64,0,0.0
+hml32f_14,na - presence of species: cs,float64,0,0.0
+hml32f_15,na - presence of species: cs,float64,0,0.0
+hml32f_16,na - presence of species: cs,float64,0,0.0
+hml32f_17,na - presence of species: cs,float64,0,0.0
+hml32f_18,na - presence of species: cs,float64,0,0.0
+hml32f_19,na - presence of species: cs,float64,0,0.0
+hml32f_20,na - presence of species: cs,float64,0,0.0
+hml32f_21,na - presence of species: cs,float64,0,0.0
+hml32f_22,na - presence of species: cs,float64,0,0.0
+hml32f_23,na - presence of species: cs,float64,0,0.0
+hml32f_24,na - presence of species: cs,float64,0,0.0
+hml32f_25,na - presence of species: cs,float64,0,0.0
+hml32f_26,na - presence of species: cs,float64,0,0.0
+hml32f_27,na - presence of species: cs,float64,0,0.0
+hml32f_28,na - presence of species: cs,float64,0,0.0
+hml32f_29,na - presence of species: cs,float64,0,0.0
+hml32f_30,na - presence of species: cs,float64,0,0.0
+hml32f_31,na - presence of species: cs,float64,0,0.0
+hml32f_32,na - presence of species: cs,float64,0,0.0
+hml32f_33,na - presence of species: cs,float64,0,0.0
+hml32f_34,na - presence of species: cs,float64,0,0.0
+hml32f_35,na - presence of species: cs,float64,0,0.0
+hml32f_36,na - presence of species: cs,float64,0,0.0
+hml32g_01,na - presence of species: cs,float64,0,0.0
+hml32g_02,na - presence of species: cs,float64,0,0.0
+hml32g_03,na - presence of species: cs,float64,0,0.0
+hml32g_04,na - presence of species: cs,float64,0,0.0
+hml32g_05,na - presence of species: cs,float64,0,0.0
+hml32g_06,na - presence of species: cs,float64,0,0.0
+hml32g_07,na - presence of species: cs,float64,0,0.0
+hml32g_08,na - presence of species: cs,float64,0,0.0
+hml32g_09,na - presence of species: cs,float64,0,0.0
+hml32g_10,na - presence of species: cs,float64,0,0.0
+hml32g_11,na - presence of species: cs,float64,0,0.0
+hml32g_12,na - presence of species: cs,float64,0,0.0
+hml32g_13,na - presence of species: cs,float64,0,0.0
+hml32g_14,na - presence of species: cs,float64,0,0.0
+hml32g_15,na - presence of species: cs,float64,0,0.0
+hml32g_16,na - presence of species: cs,float64,0,0.0
+hml32g_17,na - presence of species: cs,float64,0,0.0
+hml32g_18,na - presence of species: cs,float64,0,0.0
+hml32g_19,na - presence of species: cs,float64,0,0.0
+hml32g_20,na - presence of species: cs,float64,0,0.0
+hml32g_21,na - presence of species: cs,float64,0,0.0
+hml32g_22,na - presence of species: cs,float64,0,0.0
+hml32g_23,na - presence of species: cs,float64,0,0.0
+hml32g_24,na - presence of species: cs,float64,0,0.0
+hml32g_25,na - presence of species: cs,float64,0,0.0
+hml32g_26,na - presence of species: cs,float64,0,0.0
+hml32g_27,na - presence of species: cs,float64,0,0.0
+hml32g_28,na - presence of species: cs,float64,0,0.0
+hml32g_29,na - presence of species: cs,float64,0,0.0
+hml32g_30,na - presence of species: cs,float64,0,0.0
+hml32g_31,na - presence of species: cs,float64,0,0.0
+hml32g_32,na - presence of species: cs,float64,0,0.0
+hml32g_33,na - presence of species: cs,float64,0,0.0
+hml32g_34,na - presence of species: cs,float64,0,0.0
+hml32g_35,na - presence of species: cs,float64,0,0.0
+hml32g_36,na - presence of species: cs,float64,0,0.0
+hml33_01,result of malaria measurement,float64,0,0.0
+hml33_02,result of malaria measurement,float64,214,2.4
+hml33_03,result of malaria measurement,float64,1269,14.2
+hml33_04,result of malaria measurement,float64,1367,15.3
+hml33_05,result of malaria measurement,float64,1243,13.9
+hml33_06,result of malaria measurement,float64,1164,13.0
+hml33_07,result of malaria measurement,float64,968,10.8
+hml33_08,result of malaria measurement,float64,698,7.8
+hml33_09,result of malaria measurement,float64,457,5.1
+hml33_10,result of malaria measurement,float64,293,3.3
+hml33_11,result of malaria measurement,float64,179,2.0
+hml33_12,result of malaria measurement,float64,99,1.1
+hml33_13,result of malaria measurement,float64,58,0.6
+hml33_14,result of malaria measurement,float64,29,0.3
+hml33_15,result of malaria measurement,float64,20,0.2
+hml33_16,result of malaria measurement,float64,23,0.3
+hml33_17,result of malaria measurement,float64,12,0.1
+hml33_18,result of malaria measurement,float64,12,0.1
+hml33_19,result of malaria measurement,float64,4,0.0
+hml33_20,result of malaria measurement,float64,3,0.0
+hml33_21,result of malaria measurement,float64,1,0.0
+hml33_22,result of malaria measurement,float64,2,0.0
+hml33_23,result of malaria measurement,float64,0,0.0
+hml33_24,result of malaria measurement,float64,0,0.0
+hml33_25,result of malaria measurement,float64,1,0.0
+hml33_26,result of malaria measurement,float64,1,0.0
+hml33_27,result of malaria measurement,float64,0,0.0
+hml33_28,result of malaria measurement,float64,0,0.0
+hml33_29,result of malaria measurement,float64,0,0.0
+hml33_30,result of malaria measurement,float64,0,0.0
+hml33_31,result of malaria measurement,float64,0,0.0
+hml33_32,result of malaria measurement,float64,0,0.0
+hml33_33,result of malaria measurement,float64,1,0.0
+hml33_34,result of malaria measurement,float64,1,0.0
+hml33_35,result of malaria measurement,float64,1,0.0
+hml33_36,result of malaria measurement,float64,0,0.0
+hml34_01,bar code for blood smear sample,str,8957,100.0
+hml34_02,bar code for blood smear sample,str,8957,100.0
+hml34_03,bar code for blood smear sample,str,8957,100.0
+hml34_04,bar code for blood smear sample,str,8957,100.0
+hml34_05,bar code for blood smear sample,str,8957,100.0
+hml34_06,bar code for blood smear sample,str,8957,100.0
+hml34_07,bar code for blood smear sample,str,8957,100.0
+hml34_08,bar code for blood smear sample,str,8957,100.0
+hml34_09,bar code for blood smear sample,str,8957,100.0
+hml34_10,bar code for blood smear sample,str,8957,100.0
+hml34_11,bar code for blood smear sample,str,8957,100.0
+hml34_12,bar code for blood smear sample,str,8957,100.0
+hml34_13,bar code for blood smear sample,str,8957,100.0
+hml34_14,bar code for blood smear sample,str,8957,100.0
+hml34_15,bar code for blood smear sample,str,8957,100.0
+hml34_16,bar code for blood smear sample,str,8957,100.0
+hml34_17,bar code for blood smear sample,str,8957,100.0
+hml34_18,bar code for blood smear sample,str,8957,100.0
+hml34_19,bar code for blood smear sample,str,8957,100.0
+hml34_20,bar code for blood smear sample,str,8957,100.0
+hml34_21,bar code for blood smear sample,str,8957,100.0
+hml34_22,bar code for blood smear sample,str,8957,100.0
+hml34_23,bar code for blood smear sample,str,8957,100.0
+hml34_24,bar code for blood smear sample,str,8957,100.0
+hml34_25,bar code for blood smear sample,str,8957,100.0
+hml34_26,bar code for blood smear sample,str,8957,100.0
+hml34_27,bar code for blood smear sample,str,8957,100.0
+hml34_28,bar code for blood smear sample,str,8957,100.0
+hml34_29,bar code for blood smear sample,str,8957,100.0
+hml34_30,bar code for blood smear sample,str,8957,100.0
+hml34_31,bar code for blood smear sample,str,8957,100.0
+hml34_32,bar code for blood smear sample,str,8957,100.0
+hml34_33,bar code for blood smear sample,str,8957,100.0
+hml34_34,bar code for blood smear sample,str,8957,100.0
+hml34_35,bar code for blood smear sample,str,8957,100.0
+hml34_36,bar code for blood smear sample,str,8957,100.0
+hml35_01,result of malaria rapid test,float64,0,0.0
+hml35_02,result of malaria rapid test,float64,205,2.3
+hml35_03,result of malaria rapid test,float64,1201,13.4
+hml35_04,result of malaria rapid test,float64,1301,14.5
+hml35_05,result of malaria rapid test,float64,1189,13.3
+hml35_06,result of malaria rapid test,float64,1117,12.5
+hml35_07,result of malaria rapid test,float64,936,10.4
+hml35_08,result of malaria rapid test,float64,678,7.6
+hml35_09,result of malaria rapid test,float64,442,4.9
+hml35_10,result of malaria rapid test,float64,284,3.2
+hml35_11,result of malaria rapid test,float64,170,1.9
+hml35_12,result of malaria rapid test,float64,98,1.1
+hml35_13,result of malaria rapid test,float64,58,0.6
+hml35_14,result of malaria rapid test,float64,29,0.3
+hml35_15,result of malaria rapid test,float64,19,0.2
+hml35_16,result of malaria rapid test,float64,21,0.2
+hml35_17,result of malaria rapid test,float64,12,0.1
+hml35_18,result of malaria rapid test,float64,12,0.1
+hml35_19,result of malaria rapid test,float64,4,0.0
+hml35_20,result of malaria rapid test,float64,3,0.0
+hml35_21,result of malaria rapid test,float64,1,0.0
+hml35_22,result of malaria rapid test,float64,2,0.0
+hml35_23,result of malaria rapid test,float64,0,0.0
+hml35_24,result of malaria rapid test,float64,0,0.0
+hml35_25,result of malaria rapid test,float64,1,0.0
+hml35_26,result of malaria rapid test,float64,1,0.0
+hml35_27,result of malaria rapid test,float64,0,0.0
+hml35_28,result of malaria rapid test,float64,0,0.0
+hml35_29,result of malaria rapid test,float64,0,0.0
+hml35_30,result of malaria rapid test,float64,0,0.0
+hml35_31,result of malaria rapid test,float64,0,0.0
+hml35_32,result of malaria rapid test,float64,0,0.0
+hml35_33,result of malaria rapid test,float64,1,0.0
+hml35_34,result of malaria rapid test,float64,1,0.0
+hml35_35,result of malaria rapid test,float64,1,0.0
+hml35_36,result of malaria rapid test,float64,0,0.0
+hml36_01,fieldworker measurer code for malaria,float64,0,0.0
+hml36_02,fieldworker measurer code for malaria,float64,214,2.4
+hml36_03,fieldworker measurer code for malaria,float64,1269,14.2
+hml36_04,fieldworker measurer code for malaria,float64,1368,15.3
+hml36_05,fieldworker measurer code for malaria,float64,1244,13.9
+hml36_06,fieldworker measurer code for malaria,float64,1164,13.0
+hml36_07,fieldworker measurer code for malaria,float64,968,10.8
+hml36_08,fieldworker measurer code for malaria,float64,698,7.8
+hml36_09,fieldworker measurer code for malaria,float64,458,5.1
+hml36_10,fieldworker measurer code for malaria,float64,294,3.3
+hml36_11,fieldworker measurer code for malaria,float64,180,2.0
+hml36_12,fieldworker measurer code for malaria,float64,99,1.1
+hml36_13,fieldworker measurer code for malaria,float64,58,0.6
+hml36_14,fieldworker measurer code for malaria,float64,29,0.3
+hml36_15,fieldworker measurer code for malaria,float64,20,0.2
+hml36_16,fieldworker measurer code for malaria,float64,23,0.3
+hml36_17,fieldworker measurer code for malaria,float64,12,0.1
+hml36_18,fieldworker measurer code for malaria,float64,12,0.1
+hml36_19,fieldworker measurer code for malaria,float64,4,0.0
+hml36_20,fieldworker measurer code for malaria,float64,3,0.0
+hml36_21,fieldworker measurer code for malaria,float64,1,0.0
+hml36_22,fieldworker measurer code for malaria,float64,2,0.0
+hml36_23,fieldworker measurer code for malaria,float64,0,0.0
+hml36_24,fieldworker measurer code for malaria,float64,0,0.0
+hml36_25,fieldworker measurer code for malaria,float64,1,0.0
+hml36_26,fieldworker measurer code for malaria,float64,1,0.0
+hml36_27,fieldworker measurer code for malaria,float64,0,0.0
+hml36_28,fieldworker measurer code for malaria,float64,0,0.0
+hml36_29,fieldworker measurer code for malaria,float64,0,0.0
+hml36_30,fieldworker measurer code for malaria,float64,0,0.0
+hml36_31,fieldworker measurer code for malaria,float64,0,0.0
+hml36_32,fieldworker measurer code for malaria,float64,0,0.0
+hml36_33,fieldworker measurer code for malaria,float64,1,0.0
+hml36_34,fieldworker measurer code for malaria,float64,1,0.0
+hml36_35,fieldworker measurer code for malaria,float64,1,0.0
+hml36_36,fieldworker measurer code for malaria,float64,0,0.0

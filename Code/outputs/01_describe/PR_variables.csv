@@ -1,0 +1,237 @@
+variable,label,dtype,non_missing,pct_non_missing
+hhid,case identification,str,45767,100.0
+hvidx,line number,int8,45767,100.0
+hv000,country code and phase,str,45767,100.0
+hv001,cluster number,int16,45767,100.0
+hv002,household number,int16,45767,100.0
+hv003,respondent's line number (answering household questionnaire),int8,45767,100.0
+hv004,ultimate area unit,int16,45767,100.0
+hv005,household sample weight (6 decimals),int32,45767,100.0
+hv006,month of interview,int8,45767,100.0
+hv007,year of interview,int16,45767,100.0
+hv008,date of interview (cmc),int16,45767,100.0
+hv008a,date of interview century day code (cdc),int32,45767,100.0
+hv009,number of household members,int8,45767,100.0
+hv010,number of eligible women in household,int8,45767,100.0
+hv011,na - number of eligible men in household,float64,0,0.0
+hv012,number of de jure members,int8,45767,100.0
+hv013,number of de facto members,int8,45767,100.0
+hv014,number of children 5 and under (de jure),int8,45767,100.0
+hv015,result of household interview,int8,45767,100.0
+hv016,day of interview,int8,45767,100.0
+hv017,number of visits,int8,45767,100.0
+hv018,interviewer identification,int16,45767,100.0
+hv019,na - keyer identification,float64,0,0.0
+hv020,ever-married sample,int8,45767,100.0
+hv021,primary sampling unit,int16,45767,100.0
+hv022,sample strata for sampling errors,int8,45767,100.0
+hv023,stratification used in sample design,int8,45767,100.0
+hv024,region,int8,45767,100.0
+hv025,type of place of residence,int8,45767,100.0
+hv026,na - place of residence,float64,0,0.0
+hv027,household selected for male interview,int8,45767,100.0
+hv028,household weight for male subsample (6 decimals),int8,45767,100.0
+hv030,field supervisor,int16,45767,100.0
+hv031,na - field editor,float64,0,0.0
+hv032,na - office editor,float64,0,0.0
+hv035,number of eligible children for height and weight,int8,45767,100.0
+hv040,cluster altitude in meters,float64,45164,98.7
+hv041,total adults measured,int8,45767,100.0
+hv042,household selected for hemoglobin,int8,45767,100.0
+hv045a,language of questionnaire,int8,45767,100.0
+hv045b,language of interview,int8,45767,100.0
+hv045c,native language of respondent,int8,45767,100.0
+hv046,translator used,int8,45767,100.0
+hv801,time interview started (hhmm - 24 hour clock),int16,45767,100.0
+hv802,time interview ended (hhmm - 24 hour clock),int16,45767,100.0
+hv803,length of interview in minutes,int8,45767,100.0
+hv804,number of visits for biomarker,float64,34703,75.8
+hv807d,day of biomarker visit,float64,34703,75.8
+hv807m,month of biomarker visit,float64,34703,75.8
+hv807y,year of biomarker visit,float64,34703,75.8
+hv807c,date of biomarker (cmc),float64,34703,75.8
+hv807a,date of biomarker century day code (cdc),float64,34703,75.8
+hv201,source of drinking water,int8,45767,100.0
+hv202,source of non-drinking water,float64,80,0.2
+hv201a,na - water not available for at least a day last two weeks,float64,0,0.0
+hv204,time to get to water source (minutes),int16,45767,100.0
+hv205,type of toilet facility,int8,45767,100.0
+hv206,has electricity,int8,45767,100.0
+hv207,has radio,int8,45767,100.0
+hv208,has television,int8,45767,100.0
+hv209,has refrigerator,int8,45767,100.0
+hv210,has bicycle,int8,45767,100.0
+hv211,has motorcycle/scooter,int8,45767,100.0
+hv212,has car/truck,int8,45767,100.0
+hv213,main floor material,int8,45767,100.0
+hv214,main wall material,int8,45767,100.0
+hv215,main roof material,int8,45767,100.0
+hv216,number of rooms used for sleeping,int8,45767,100.0
+hv217,relationship structure,int8,45767,100.0
+hv218,line number of head of household,int8,45767,100.0
+hv219,sex of head of household,int8,45767,100.0
+hv220,age of head of household,int8,45767,100.0
+hv221,has telephone (land-line),int8,45767,100.0
+hv225,share toilet with other households,float64,42542,93.0
+hv226,type of cooking fuel,int8,45767,100.0
+hv227,has mosquito bed net for sleeping,int8,45767,100.0
+hv228,children under 5 slept under mosquito bed net last night,float64,32044,70.0
+hv235,location of source for water,float64,41764,91.3
+hv238,number of households sharing toilet,float64,12515,27.3
+hv243a,has mobile telephone,int8,45767,100.0
+hv243b,has watch,int8,45767,100.0
+hv243c,has animal-drawn cart,int8,45767,100.0
+hv243d,has boat with a motor,int8,45767,100.0
+hv243e,has a computer,int8,45767,100.0
+hv244,owns land usable for agriculture,int8,45767,100.0
+hv245,hectares of agricultural land (1 decimal),float64,30532,66.7
+hv246,"owns livestock, herds or farm animals",int8,45767,100.0
+hv246a,na - owns cattle,float64,0,0.0
+hv246b,na - owns cows/ bulls,float64,0,0.0
+hv246c,owns horses/ donkeys/ mules,int8,45767,100.0
+hv246d,owns goats,int8,45767,100.0
+hv246e,owns sheep,int8,45767,100.0
+hv246f,owns chickens/poultry,int8,45767,100.0
+hv246g,owns exotic/cross-breed cattle,int8,45767,100.0
+hv246h,owns local cattle,int8,45767,100.0
+hv246i,owns pigs,int8,45767,100.0
+hv246j,na - owns cs,float64,0,0.0
+hv246k,na - owns cs,float64,0,0.0
+hv247,has bank account,int8,45767,100.0
+hv253,has dwelling been sprayed against mosquitoes in last 12 months,int8,45767,100.0
+hv253a,dwelling sprayed by: government worker/program,int8,45767,100.0
+hv253b,dwelling sprayed by: private company,int8,45767,100.0
+hv253c,dwelling sprayed by: ngo,int8,45767,100.0
+hv253d,na - dwelling sprayed by: cs,float64,0,0.0
+hv253e,na - dwelling sprayed by: cs,float64,0,0.0
+hv253f,na - dwelling sprayed by: cs,float64,0,0.0
+hv253g,na - dwelling sprayed by: cs,float64,0,0.0
+hv253h,na - dwelling sprayed by: cs,float64,0,0.0
+hv253x,dwelling sprayed by: other,int8,45767,100.0
+hv253z,dwelling sprayed by: don't know,int8,45767,100.0
+hv270,wealth index combined,int8,45767,100.0
+hv271,wealth index factor score combined (5 decimals),int32,45767,100.0
+hv270a,wealth index for urban/rural,int8,45767,100.0
+hv271a,wealth index factor score for urban/rural (5 decimals),int32,45767,100.0
+hml1,number of mosquito bed nets,int8,45767,100.0
+hml1a,number of mosquito bed nets with specific information,int8,45767,100.0
+hml2,number of children under mosquito bed net previous night,int8,45767,100.0
+shdistrict,district,int16,45767,100.0
+shrefugee,refugee settlements,int8,45767,100.0
+sh114g,has cassette/cd/dvd player,int8,45767,100.0
+sh114h,has table,int8,45767,100.0
+sh114i,has chair,int8,45767,100.0
+sh114j,has sofa set,int8,45767,100.0
+sh114k,has bed,int8,45767,100.0
+sh114l,has cupboard,int8,45767,100.0
+sh114m,has clock,int8,45767,100.0
+sh115h,has boat without a motor,int8,45767,100.0
+sh117a,months ago dwelling was last sprayed,float64,6029,13.2
+sh117c,paid for dwelling to be sprayed,float64,6029,13.2
+sh118,chw/cmd/vht who distributes malaria medicine in community,int8,45767,100.0
+sh118a,chw currently has malaria medicine available,float64,27851,60.9
+hv101,relationship to head,int8,45767,100.0
+hv102,usual resident,int8,45767,100.0
+hv103,slept last night,int8,45767,100.0
+hv104,sex of household member,int8,45767,100.0
+hv105,age of household members,int8,45767,100.0
+hv117,eligibility for female interview,int8,45767,100.0
+hv120,children eligibility for height/weight and hemoglobin,int8,45767,100.0
+hc0,index to household schedule,float64,8125,17.8
+hc1,child's age in months,float64,8125,17.8
+hc1a,child's age in days,float64,8125,17.8
+hc16,day of birth,float64,8125,17.8
+hc17,date measured (day),float64,8125,17.8
+hc18,date measured (month),float64,8125,17.8
+hc19,date measured (year),float64,8125,17.8
+hc20,century day code (cdc) of measurement,float64,8125,17.8
+hc21,fieldworker measurer code,float64,8125,17.8
+hc27,sex,float64,8125,17.8
+hc30,month of birth,float64,8125,17.8
+hc31,year of birth,float64,8125,17.8
+hc32,date of birth (cmc),float64,8125,17.8
+hc32a,century day code (cdc) of birth,float64,8125,17.8
+hc33,completeness of hc32 information,float64,8125,17.8
+hc51,line number of parent/caretaker,float64,8125,17.8
+hc52,read consent statement - hemoglobin,float64,8125,17.8
+hc53,hemoglobin level (g/dl - 1 decimal),float64,8125,17.8
+hc55,result of measurement - hemoglobin,float64,8125,17.8
+hc56,hemoglobin level adjusted for altitude (g/dl - 1 decimal),float64,7789,17.0
+hc57,anemia level,float64,7789,17.0
+hc58,na - agrees to referral - anemia,float64,0,0.0
+hc60,mother's line number (woman's questionnaire),float64,8125,17.8
+hc61,mother's highest educational level,float64,6618,14.5
+hc62,mother's highest year of education,float64,5220,11.4
+hc63,preceding birth interval (months),float64,3066,6.7
+hc64,birth order number,float64,6618,14.5
+hc68,mother's highest educational level (for preliminary and final report),float64,6618,14.5
+hc70,height/age standard deviation (new who),float64,0,0.0
+hc71,weight/age standard deviation (new who),float64,0,0.0
+hc72,weight/height standard deviation (new who),float64,0,0.0
+hc73,bmi standard deviation (new who),float64,0,0.0
+sb118a,child has any symptoms: extreme weakness,float64,1627,3.6
+sb118b,child has any symptoms: heart problems,float64,1627,3.6
+sb118c,child has any symptoms: loss of consciousness,float64,1627,3.6
+sb118d,child has any symptoms: rapid or difficult breathing,float64,1627,3.6
+sb118e,child has any symptoms: seizures,float64,1627,3.6
+sb118f,child has any symptoms: abnormal bleeding,float64,1627,3.6
+sb118g,child has any symptoms: jaundice or yellow skin,float64,1627,3.6
+sb118h,child has any symptoms: dark urine,float64,1627,3.6
+sb121,child has been given malaria medication in past two weeks,float64,1392,3.0
+sb125,malaria medication accepted,float64,1026,2.2
+hmlidx,mosquito bed net designation number,float64,26926,58.8
+hml3,net observed by interviewer,float64,26926,58.8
+hml4,months ago net obtained,float64,26926,58.8
+hml5,na - net treated with insecticide when bought,float64,0,0.0
+hml6,na - net treatment status,float64,0,0.0
+hml7,brand of net,float64,26926,58.8
+hml8,net treated since received,float64,26239,57.3
+hml9,na - time since last re-treatment (months),float64,0,0.0
+hml10,insecticide-treated net (itn),float64,26926,58.8
+hml11,number of persons who slept under this net,float64,26926,58.8
+hml21,someone slept under this net last night,float64,26926,58.8
+hmla,line number of person who slept in this net,float64,26926,58.8
+hmlb,line number of person who slept in this net,float64,20646,45.1
+hmlc,line number of person who slept in this net,float64,8359,18.3
+hmld,line number of person who slept in this net,float64,1758,3.8
+hmle,na - line number of person who slept in this net,float64,0,0.0
+hml22,"obtained net from campaign, antenatal or immunization visit",float64,26926,58.8
+hml23,place where net was obtained,float64,1369,3.0
+sh128aa,reason net was not used: too hot,float64,0,0.0
+sh128ab,reason net was not used: don't like smell,float64,0,0.0
+sh128ac,reason net was not used: no mosquitos,float64,0,0.0
+sh128ad,reason net was not used: net too old/many holes,float64,0,0.0
+sh128ae,reason net was not used: unable to hang,float64,0,0.0
+sh128af,reason net was not used: no place to hang,float64,0,0.0
+sh128ag,reason net was not used: chemicals in net not safe,float64,0,0.0
+sh128ah,reason net was not used: saving for rainy season,float64,0,0.0
+sh128ai,reason net was not used: saving to replace other net,float64,0,0.0
+sh128aj,reason net was not used: material too hard/rough,float64,0,0.0
+sh128ak,reason net was not used: usual user didn't sleep here,float64,0,0.0
+sh128ax,reason net was not used: other reason,float64,0,0.0
+sh128az,reason net was not used: don't know,float64,0,0.0
+hmhidx,index to household schedule,int8,45767,100.0
+hml12,type of mosquito bed net(s) person slept under last night,int8,45767,100.0
+hml13,net designation number (hmlidx) for 1st net person slept under last night,int8,45767,100.0
+hml14,net designation number (hmlidx) for 2nd net person slept under last night,float64,11,0.0
+hml15,na - net designation number (hmlidx) for 3rd net person slept under last night,float64,0,0.0
+hml16,corrected age from individual file,int8,45767,100.0
+hml16a,age in months (for children),float64,8125,17.8
+hml17,flag for age from individual file,int8,45767,100.0
+hml18,pregnancy status from individual file,float64,8969,19.6
+hml19,person slept under an ever-treated net,int8,45767,100.0
+hml20,person slept under an llin net,int8,45767,100.0
+hml30,line number of parent/caretaker (for malaria testing),float64,8125,17.8
+hml31,read consent statement for malaria,float64,8125,17.8
+hml32,final result of malaria from blood smear test,float64,7787,17.0
+hml32a,presence of species: falciparum (pf),float64,883,1.9
+hml32b,presence of species: malariae (pm),float64,883,1.9
+hml32c,presence of species: ovale (po),float64,883,1.9
+hml32d,presence of species: vivax (pv),float64,883,1.9
+hml32e,na - presence of species: cs,float64,0,0.0
+hml32f,na - presence of species: cs,float64,0,0.0
+hml32g,na - presence of species: cs,float64,0,0.0
+hml33,result of malaria measurement,float64,8120,17.7
+hml34,bar code for blood smear sample,str,45767,100.0
+hml35,result of malaria rapid test,float64,7787,17.0
+hml36,fieldworker measurer code for malaria,float64,8125,17.8

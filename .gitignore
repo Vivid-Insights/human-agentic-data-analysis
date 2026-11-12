@@ -31,3 +31,16 @@ Sample Report/Code/outputs/*.csv
 # Literature PDFs: licensed material, not redistributable. Citations live in the
 # documents; the files stay local.
 Attachments/literature/
+
+# Uganda malaria analysis (project branch only, not template).
+# Uganda MIS 2018-19 microdata and GPS from the DHS Program are released to registered
+# users and are not redistributed; nor is anything row-level built from them or carrying
+# cluster coordinates. The region shapefile's terms are unknown. See Attachments/SOURCE.md.
+Attachments/*.DTA
+Attachments/UGGE7IFL/
+Attachments/UGGE7IFL.shp
+Attachments/*.csv
+Attachments/Region/
+Code/outputs/data/
+Code/outputs/01_describe/GE_clusters.csv
+Code/outputs/01_describe/describe.txt

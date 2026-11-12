@@ -1,0 +1,179 @@
+// 1. Import the uploaded CSV as a Feature Collection
+var table = ee.FeatureCollection("projects/my-malaria-research-project/assets/malaria_points_for_gee");
+
+// 2. Explicitly map the coordinates
+var points = table.map(function(feature){
+  var lon = ee.Number(feature.get('LONGNUM'));
+  var lat = ee.Number(feature.get('LATNUM'));
+  return ee.Feature(ee.Geometry.Point([lon, lat]), feature.toDictionary());
+});
+
+// 3. Load data Collections
+var rainfall = ee.ImageCollection("UCSB-CHG/CHIRPS/DAILY");
+var lst = ee.ImageCollection("MODIS/061/MOD11A1");
+var vegetation = ee.ImageCollection("MODIS/061/MOD13Q1");
+var soil = ee.ImageCollection("NASA/SMAP/SPL4SMGP/007");
+
+// 4. Integrated extraction function (Updated with Buffer)
+var addEnvironmentalData = function(feature) {
+  var surveyMonth = ee.Number(feature.get('month'));
+  var surveyYear = ee.Number(feature.get('year'));
+
+  // --- CREATE THE DHS DISPLACEMENT BUFFER ---
+  // A 2000 meter (2km) buffer. You can easily change this to 5000 for rural sensitivity analysis.
+  var bufferGeom = feature.geometry().buffer(2000);
+
+  // Define Date Windows
+  var surveyDate = ee.Date.fromYMD(surveyYear, surveyMonth, 1);
+  var lag1Start = surveyDate.advance(-1, 'month'); 
+  var lag2Start = surveyDate.advance(-2, 'month'); 
+
+  // --- RAINFALL (CHIRPS) ---
+  var p_lag1 = rainfall.filterDate(lag1Start, surveyDate).sum().rename('precip_lag1');
+  var p_lag2 = rainfall.filterDate(lag2Start, lag1Start).sum().rename('precip_lag2');
+
+  // --- TEMPERATURE (MODIS LST) ---
+  var lst_lag1 = lst.filterDate(lag1Start, surveyDate).mean().multiply(0.02).subtract(273.15);
+  var t_day_lag1 = lst_lag1.select('LST_Day_1km').rename('temp_day_lag1');
+  var t_night_lag1 = lst_lag1.select('LST_Night_1km').rename('temp_night_lag1');
+
+  var lst_lag2 = lst.filterDate(lag2Start, lag1Start).mean().multiply(0.02).subtract(273.15);
+  var t_day_lag2 = lst_lag2.select('LST_Day_1km').rename('temp_day_lag2');
+  var t_night_lag2 = lst_lag2.select('LST_Night_1km').rename('temp_night_lag2');
+
+  // --- VEGETATION (MODIS NDVI/EVI) ---
+  var veg_lag1 = vegetation.filterDate(lag1Start, surveyDate).mean().multiply(0.0001);
+  var ndvi_lag1 = veg_lag1.select('NDVI').rename('ndvi_lag1');
+  var evi_lag1 = veg_lag1.select('EVI').rename('evi_lag1');
+
+  // --- SOIL MOISTURE (SMAP) ---
+  var soil_lag1 = soil.filterDate(lag1Start, surveyDate).mean().select('sm_surface').rename('soil_moisture');
+
+  // --- COMBINE AND EXTRACT ---
+  var combinedImage = ee.Image([
+    p_lag1, p_lag2, 
+    t_day_lag1, t_night_lag1, 
+    t_day_lag2, t_night_lag2, 
+    ndvi_lag1, evi_lag1, 
+    soil_lag1
+  ]);
+
+  // Extract the values using the BUFFERED geometry
+  var extractedData = combinedImage.reduceRegion({
+    reducer: ee.Reducer.mean(),
+    geometry: bufferGeom, // <--- Using the 2km buffer here
+    scale: 1000, 
+    bestEffort: true
+  });
+
+  return feature.set(extractedData);
+};
+
+// 5. Apply, Print, and Export
+var final_data = points.map(addEnvironmentalData);
+
+// Print the first feature to verify the new properties exist
+print('Check first record (Rain & Temp):', final_data.first());
+
+// Export to Drive
+Export.table.toDrive({
+  collection: final_data,
+  description: 'Uganda_Malaria_Env_Full-new',
+  fileFormat: 'CSV'
+});
+
+
+
+// ================================================================================
+// ================================================================================
+// Kujega Project
+
+// // 1. Import your uploaded CSV as a FeatureCollection
+// var table = ee.FeatureCollection("projects/my-malaria-research-project/assets/malaria_points_for_gee");
+
+// // 2. Explicitly map the coordinates
+// var points = table.map(function(feature) {
+//   var lon = ee.Number(feature.get('LONGNUM'));
+//   var lat = ee.Number(feature.get('LATNUM'));
+//   return ee.Feature(ee.Geometry.Point([lon, lat]), feature.toDictionary());
+// });
+
+// // 3. Load Datasets
+// var rainfall = ee.ImageCollection("UCSB-CHG/CHIRPS/DAILY");
+// // MODIS Land Surface Temperature (Daytime)
+// var temp = ee.ImageCollection("MODIS/061/MOD11A1").select('LST_Day_1km');
+
+// // 4. Integrated Extraction Function (Rain + Temp)
+// var addEnvironmentalData = function(feature) {
+//   var surveyMonth = ee.Number(feature.get('month'));
+//   var surveyYear = ee.Number(feature.get('year'));
+  
+//   // Construct the date and a 2-month lag window
+//   var date = ee.Date.fromYMD(surveyYear, surveyMonth, 1);
+//   var lagStart = date.advance(-2, 'month');
+  
+//   // --- RAINFALL EXTRACTION ---
+//   var meanRain = rainfall.filterDate(lagStart, date).mean();
+//   var rainStats = meanRain.reduceRegion({
+//     reducer: ee.Reducer.mean(),
+//     geometry: feature.geometry(),
+//     scale: 5000,
+//     bestEffort: true
+//   });
+  
+//   var precip = rainStats.get('precipitation');
+
+//   // --- TEMPERATURE EXTRACTION ---
+//   var meanTemp = temp.filterDate(lagStart, date).mean();
+//   var tempStats = meanTemp.reduceRegion({
+//     reducer: ee.Reducer.mean(),
+//     geometry: feature.geometry(),
+//     scale: 1000,
+//     bestEffort: true
+//   });
+  
+//   var rawTemp = tempStats.get('LST_Day_1km');
+
+//   // 3. Logic: ONLY do the math if rawTemp is NOT null
+//   var tempC = ee.Algorithms.If(
+//     rawTemp, // If rawTemp exists...
+//     ee.Number(rawTemp).multiply(0.02).subtract(273.15), // ...do the math
+//     null // ...otherwise, return null
+//   );
+
+//   return feature.set({
+//     'precip_lag2': precip,
+//     'temp_lag2': tempC
+//   });
+// };
+  
+  
+// //   var meanTemp = temp.filterDate(lagStart, date).mean();
+// //   var tempStats = meanTemp.reduceRegion({
+// //     reducer: ee.Reducer.mean(),
+// //     geometry: feature.geometry(),
+// //     scale: 1000,
+// //     bestEffort: true
+// //   });
+
+// //   // Convert Kelvin to Celsius: (Value * 0.02) - 273.15
+// //   var tempC = ee.Number(tempStats.get('LST_Day_1km')).multiply(0.02).subtract(273.15);
+  
+// //   // Return the feature with BOTH new properties
+// //   return feature.set({
+// //     'precip_lag2': rainStats.get('precipitation'),
+// //     'temp_lag2': tempC
+// //   });
+// // };
+
+// // 5. Apply, Print, and Export
+// var final_data = points.map(addEnvironmentalData);
+
+// // Check the console to see BOTH values for the first child
+// print('Check first record (Rain & Temp):', final_data.first());
+
+// Export.table.toDrive({
+//   collection: final_data,
+//   description: 'Uganda_Malaria_Env_Full',
+//   fileFormat: 'CSV'
+// });

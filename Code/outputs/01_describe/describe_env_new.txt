@@ -1,0 +1,38 @@
+shape: 7,780 rows x 19 columns
+columns: ['system:index', 'LATNUM', 'LONGNUM', 'evi_lag1', 'hv001', 'hv002', 'hv008', 'hvidx', 'month', 'ndvi_lag1', 'precip_lag1', 'precip_lag2', 'soil_moisture', 'temp_day_lag1', 'temp_day_lag2', 'temp_night_lag1', 'temp_night_lag2', 'year', '.geo']
+duplicate keys: 0
+rows vs malaria_points_for_gee.csv: {'both': 7780, 'left_only': 0, 'right_only': 0}
+  LATNUM identical to the uploaded points: 7,780 of 7,780
+  LONGNUM identical to the uploaded points: 7,574 of 7,780
+  hv008 identical to the uploaded points: 7,780 of 7,780
+  year identical to the uploaded points: 7,780 of 7,780
+  month identical to the uploaded points: 7,780 of 7,780
+
+environmental columns: present, min, median, max
+                  count        min         50%         max
+precip_lag1      7053.0   7.380458   89.664214  205.214885
+precip_lag2      7053.0   7.247197  102.717508  215.435796
+temp_day_lag1    7053.0  18.488687   30.388288   41.005402
+temp_night_lag1  7053.0   9.618713   18.692390   22.155453
+temp_day_lag2    7053.0  18.272514   30.502606   42.544489
+temp_night_lag2  7053.0   9.284117   18.491747   21.897959
+ndvi_lag1        7053.0   0.289759    0.639525    0.861333
+evi_lag1         7053.0   0.152366    0.387792    0.614916
+soil_moisture    7053.0   0.074971    0.219653    0.381802
+
+rows in the 24 clusters at (0, 0): 727
+  precip_lag1      missing  727; of which in (0,0) clusters  727; missing elsewhere   0; present in (0,0) clusters 0
+  precip_lag2      missing  727; of which in (0,0) clusters  727; missing elsewhere   0; present in (0,0) clusters 0
+  temp_day_lag1    missing  727; of which in (0,0) clusters  727; missing elsewhere   0; present in (0,0) clusters 0
+  temp_night_lag1  missing  727; of which in (0,0) clusters  727; missing elsewhere   0; present in (0,0) clusters 0
+  temp_day_lag2    missing  727; of which in (0,0) clusters  727; missing elsewhere   0; present in (0,0) clusters 0
+  temp_night_lag2  missing  727; of which in (0,0) clusters  727; missing elsewhere   0; present in (0,0) clusters 0
+  ndvi_lag1        missing  727; of which in (0,0) clusters  727; missing elsewhere   0; present in (0,0) clusters 0
+  evi_lag1         missing  727; of which in (0,0) clusters  727; missing elsewhere   0; present in (0,0) clusters 0
+  soil_moisture    missing  727; of which in (0,0) clusters  727; missing elsewhere   0; present in (0,0) clusters 0
+
+cluster-month cells: 342; cells where any column takes >1 value: 0
+
+rainfall construction check over 318 cluster-months: new (lag1 + lag2) / old (mean x days)
+  median 1.000; 5th pct 0.949; 95th pct 1.081
+  days in window: [np.int64(61)]
