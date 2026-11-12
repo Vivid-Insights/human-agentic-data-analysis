@@ -63,6 +63,7 @@ uv add <package>                 # add a dependency, updating uv.lock
 | seaborn | 0.13.2 |
 | pyarrow | 25.0.1 |
 | openpyxl | 3.1.5 |
+| geopandas | 1.2.0 (with pyogrio 0.13.0, shapely 2.2.0, pyproj 3.8.0) — added for this analysis to read shapefiles |
 
 Plus `xlrd` for legacy `.xls`, `tabulate` for Markdown tables, and JupyterLab with `ipykernel`. Verified by `uv run python check_env.py` on 2026-09-01.
 
