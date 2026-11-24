@@ -2,7 +2,7 @@
 
 A folder for working through a data analysis with an agent, one step at a time, and coming out with a report you can defend.
 
-It is an Obsidian vault with [Claudian](https://github.com/YishenTu/claudian) installed, so the conversation happens beside the documents it is writing. The agent's working contract is [instructions.md](instructions.md), which it reads automatically.
+It is an Obsidian vault with [Claudian](https://github.com/YishenTu/claudian) installed, so the conversation happens beside the documents it is writing. The agent's working instructions are [instructions.md](instructions.md), which it reads automatically.
 
 ## What makes this different from just asking
 
@@ -40,8 +40,8 @@ The report also carries a standing disclaimer, between `Limitations` and `Append
 
 | Location | What it is |
 | --- | --- |
-| [CLAUDE.md](CLAUDE.md) | Imports the contract so the agent picks it up automatically. Nothing to edit here. |
-| [instructions.md](instructions.md) | The working contract. The agent reads this; you change it by prefixing a message with `FRAMEWORK`. |
+| [CLAUDE.md](CLAUDE.md) | Imports the instructions so the agent picks them up automatically. Nothing to edit here. |
+| [instructions.md](instructions.md) | The working instructions. The agent reads this; you change it by prefixing a message with `FRAMEWORK`. |
 | [Report.md](Report.md) | Empty template. Section headings, with a note under each saying which step fills it. |
 | [Appendix.md](Appendix.md) | Empty template. The running record: data, question, workings, log, code guide. |
 | `Attachments/` | Your data. Never modified. |
@@ -64,11 +64,11 @@ Two documents, two readers.
 
 It is the reference for a new analysis: its report sets the level of language and the format, its figures the locked figure style, and its scripts are copied and adapted for new variables (see "Starting a new analysis" in `instructions.md`). Its numbers, prose and conclusions are never copied. Blank documents to start from are in `Templates/`.
 
-## Changing the contract
+## Changing the instructions
 
 Prefix a message with `FRAMEWORK` and the agent treats it as a change to `instructions.md` rather than a request about the analysis. It applies the rule, applies it retrospectively to work already done, and commits it on its own so the rule can travel to another project without the analysis coming with it.
 
-That is how the current contract was built: twenty-one rules, each one written the moment the agent did something that was not wanted.
+That is how the current instructions were built: twenty-one rules, each one written the moment the agent did something that was not wanted.
 
 ## Version control
 
@@ -76,6 +76,6 @@ Commit as you go. The agent stages named files rather than everything, so an unf
 
 ## Licence
 
-This template — the contract, the documents, the code and the sample report — is licensed under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). See [LICENSE](LICENSE).
+This template — the instructions, the documents, the code and the sample report — is licensed under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). See [LICENSE](LICENSE).
 
 Third-party material is not covered: the data the sample analyses (World Bank, Quality of Government, V-Dem) and the articles it cites remain under their owners' terms. The large data files are not included in the repository, and nor are the articles, except the papers the method comes from that the author co-wrote (Ranganathan et al., 2013–2015; Spaiser et al., 2014), in `Attachments/literature/`.

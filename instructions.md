@@ -12,7 +12,7 @@ This repository, `Vivid-Insights/socioeconomic-dynamical-systems`, is for one ki
 | `Appendix.md` | The running record: `Data Summary`, `Research Question`, `Analysis` (the workings), `Analysis Log` (a numbered row per step), `Code Summary`, `References`. |
 | `Setup.md` | Installing and running the workspace. |
 | `Sample Report/` | The finished reference analysis: democracy and GDP per capita, 1981–2024 (`Democracy.md`, `Democracy Appendix.md`, its own `Code/` and `Attachments/`). It reproduces exactly when its scripts are re-run. It is the model for the writing, the figures and the code of every new analysis. Never edited as part of a new analysis. |
-| `Sample Report/Analysis Steps.md` | The walkthrough of how the sample and this contract were built, with the user's prompts quoted. For showing someone how the method works; not part of a new analysis. |
+| `Sample Report/Analysis Steps.md` | The walkthrough of how the sample and these instructions were built, with the user's prompts quoted. For showing someone how the method works; not part of a new analysis. |
 | `Templates/` | Blank `Report.md` and `Appendix.md` in this project's format, copied to the root to start a new analysis. |
 
 ## Working step by step
@@ -30,13 +30,13 @@ The work goes one step at a time, with the user directing each step.
 - **The `Disclaimer` is already written and stays.** It says the report was written with agentic AI at every stage. Never remove it, soften it or move it down. If the user rewrites it, keep their wording.
 - **No markers for work not done.** A dropped question, an abandoned test or a rejected method leaves the report completely. Record it in the `Analysis Log`.
 
-## Changing this contract
+## Changing these instructions
 
 A message beginning **FRAMEWORK** changes this document.
 
 - Apply the change here at once, in a commit of its own that touches no analysis content.
 - Apply it to the analysis in progress at the same time, retrospectively where it affects work already done.
-- If it conflicts with something already here, say so rather than leaving the contract contradicting itself.
+- If it conflicts with something already here, say so rather than leaving the instructions contradicting themselves.
 - **Everything stays in this repository.** It began as the `socio-dynamical-systems` branch of `Vivid-Insights/human-agentic-data-analysis`, the general data-analysis template, and is now a repository of its own. Nothing goes back to the original. One rule (scanning for missing-value codes) reached the original's `main` before this rule was made, and stays there. If a change looks useful for the general template, say so; carrying it across is the user's decision.
 
 ## Starting a new analysis
@@ -307,6 +307,7 @@ Plain, short, first person plural. Contractions are fine.
 - **Nothing bold in `Report.md`** except the figure label in captions.
 - **Keep reasoning about alternatives out of the report.** Cut the defence of the road not taken, and asides that no reported number rests on. Both go in `Appendix.md`. Refer back to `Methods` rather than repeating a caveat.
 - **A measurement is a choice,** not a definition: "one way of measuring democracy is …".
+- **Call this document "the instructions",** never "the contract" or another synonym, in every document and in conversation.
 - **Write each paragraph, list item and table row on one line.** No hard wrapping, and the same for Markdown written by scripts.
 
 A test for any sentence: could a reader disagree with it? If not, cut it.
