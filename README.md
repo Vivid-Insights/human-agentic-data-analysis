@@ -4,6 +4,15 @@ A folder for working through a data analysis with an agent, one step at a time, 
 
 It is an Obsidian vault with [Claudian](https://github.com/YishenTu/claudian) installed, so the conversation happens beside the documents it is writing. The agent's working contract is [instructions.md](instructions.md), which it reads automatically.
 
+## There is a course that teaches this folder
+
+A free eight-week course from the AI research group at Uppsala University, which works a whole analysis through this folder lesson by lesson, from a raw download to a finished report, and then adapts it to a field of your own.
+
+- **[Agentic AI for Statistics and Data Science](https://wordalisation.com/courses/agentic-ai-for-statistics-and-data-science/)** — the course this folder belongs to. Part 1 is the worked example; part 2 is building a framework for your own work.
+- **[Agentic AI for Research](https://wordalisation.com/courses/agentic-ai-for-research/)** — start here if you have not used Claude Code with Obsidian before.
+- **[The recordings](https://www.youtube.com/playlist?list=PLeyM1XzAGfsM)** — every lesson on YouTube, in teaching order.
+- **[wordalisation.com](https://wordalisation.com/)** — the rest of the courses.
+
 ## What makes this different from just asking
 
 Ask an agent to analyse a dataset and it will hand you a finished report in one pass: statistics run, charts drawn, conclusions written. It will look right. You will have no idea which choices were made on your behalf.
