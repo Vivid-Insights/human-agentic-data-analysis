@@ -20,7 +20,7 @@ The work happens on nested levels, like the dream levels in *Inception*. Every e
 | --- | --- | --- |
 | 1. The problem | The data and the question in front of us | Democracy and GDP per capita: finding the series, the −99 codes, the zeros, the rescaling |
 | 2. How the agent helps | What the agent does inside a step | Reading papers, searching archives, probing files, laying out options with a recommendation, catching errors (including its own) |
-| 3. How the framework is organised | The contract that governs the agent | `instructions.md`: the branch rules, `Statistical Framework`, `Report Format`, `The Standard Analysis`, the step rewrites, promotion to `main` |
+| 3. How the framework is organised | The instructions that governs the agent | `instructions.md`: the branch rules, `Statistical Framework`, `Report Format`, `The Standard Analysis`, the step rewrites, promotion to `main` |
 | 4. How you see the field | The stance on what good analysis is | Social change as a dynamical system; likelihood and Bayesian inference rather than significance tests; a specialised agent rather than a general one; new questions as the usual case and replication as a check |
 | 5. Keeping these notes | Watching and recording the other four, so the method can be explained | This document, written for a video |
 
@@ -37,8 +37,8 @@ The three threads sit on the levels like this. The replication problem lives on 
 
 The workspace is a template for data analysis done by a person and an AI agent together. It runs on two ideas.
 
-- **A written contract.** `instructions.md`, imported through `CLAUDE.md`, tells the agent how to work. It sets out eight steps (import data, frame the question, visualise, test, discuss, background and abstract, read-through, export), says which section of the report each step fills, and imposes working rules: one step per request, propose before doing, never undo the user's edits, record every decision with its reasoning.
-- **The contract can be changed in conversation.** A message starting with `FRAMEWORK` is an instruction to change the contract itself. The agent edits `instructions.md` immediately, in a commit of its own, and applies the change retrospectively to the analysis in progress. "A rule that only takes effect next time is not in force."
+- **A set of written instructions.** `instructions.md`, imported through `CLAUDE.md`, tells the agent how to work. It sets out eight steps (import data, frame the question, visualise, test, discuss, background and abstract, read-through, export), says which section of the report each step fills, and imposes working rules: one step per request, propose before doing, never undo the user's edits, record every decision with its reasoning.
+- **The instructions can be changed in conversation.** A message starting with `FRAMEWORK` is an instruction to change the instructions itself. The agent edits `instructions.md` immediately, in a commit of its own, and applies the change retrospectively to the analysis in progress. "A rule that only takes effect next time is not in force."
 
 The branch `main` holds the general template. Each analysis lives on a branch of its own. A worked example, a report on happiness and health (`Sample Report/Happiness.md`), shows what a finished report looks like.
 
@@ -53,7 +53,7 @@ How the entries sit on the levels in section 0. "→" marks a move between level
 | Entry | Level | Movement |
 | --- | --- | --- |
 | 2.1 Creating the branch | 3 | — |
-| 2.2 Declaring the specialisation | 4 → 3 | A view of the field ("only a well-defined set of methods") turns into a contract problem: this branch must differ from `main`. |
+| 2.2 Declaring the specialisation | 4 → 3 | A view of the field ("only a well-defined set of methods") turns into a problem for the instructions: this branch must differ from `main`. |
 | 2.3 Choosing (b), bringing in the papers | 3, 2 | The promotion rule is settled at level 3; the agent finds and files the papers at level 2. |
 | 2.4 Reading the 2013 paper | 2 → 1 | The agent's reading identifies the problem's open details. |
 | 2.5 Committing to the 2013 paper | 2 | The `bdsm` check: the agent finds the method must be rebuilt. |
@@ -67,7 +67,7 @@ How the entries sit on the levels in section 0. "→" marks a move between level
 | 2.13–2.15 Inverse terms in the papers | 2 → 1 | Reading the whole series settles a choice about this dataset. |
 | 2.16 Two decisions on zeros | 1 | The user's mind changes twice; the record keeps both. |
 | 2.17 Turning lessons into rules | 1 → 3 | The clearest upward move: every step-1 detour becomes a rule. |
-| 2.18 The central idea | 4 → 3 → 2 | "We always go for this dynamical system" reshapes the contract, which changes what the agent does. |
+| 2.18 The central idea | 4 → 3 → 2 | "We always go for this dynamical system" reshapes the instructions, which changes what the agent does. |
 | 2.19 What goes back to `main` | 3 | Which rules are general and which belong to this specialisation. |
 | 2.20 Closing step 1 | 2 | — |
 | 2.21 Replication is the exception | 4 → 3 | What the branch is for, in the usual case. |
@@ -89,7 +89,7 @@ How the entries sit on the levels in section 0. "→" marks a move between level
 | 2.37 One question, a locked model figure, no grid | 4 → 3 → 1 | The simpler shape becomes the rule. A rule about counts (one to four questions) replaces a fixed template (three sub-questions). |
 | 2.38 Does the uniform prior matter? | 4 → 1 | The user tests the one place our method departs from the paper. The answer differs by equation, and the agent hands back the decision. |
 | 2.39 The normal prior, fixed | 4 → 3 | A sensitivity the user did not want leads to a fixed rule, not a caveat in every report. |
-| 2.40 Tidying the contract | 4 → 3 | The specialised agent sheds its general inheritance. What is left is only what this kind of analysis needs. |
+| 2.40 Tidying the instructions | 4 → 3 | The specialised agent sheds its general inheritance. What is left is only what this kind of analysis needs. |
 | 2.41 Choices given reasons | 2 | The comparison with a finished example turns into two sentences that explain choices, not procedure. |
 | 2.42 Step 5: a discussion of growth | 4 → 1 | The user narrows the discussion to one theme. The agent writes it, then compares its shape with the finished example. |
 | 2.43 Step 6: background from checked sources | 1, 2, 4 | The one part of the report not from data. Every claim is traced to a source that was actually read, and the user trims numbers and coding detail as a matter of style. |
@@ -100,13 +100,13 @@ How the entries sit on the levels in section 0. "→" marks a move between level
 | 2.48 Headings that ask | 4 → 3 | Section headings carry the question in words, so a reader of the report never meets internal numbering. |
 | 2.49 Two worlds: before and after 2006 | 4 → 1 | The user brings in what political science knows about the period. The literature places its turning point exactly where our test begins. |
 | 2.50 The framing catches up with the work | 4 → 1 | The user reframes the paper as what it really is: replicate, change the data, test prediction. The agent changes the writing, not the analysis. |
-| 2.51 The user edits, the agent checks | 1, 3 | The user now writes directly in the report. The agent's job shifts to checking their edits and keeping the contract in step. |
+| 2.51 The user edits, the agent checks | 1, 3 | The user now writes directly in the report. The agent's job shifts to checking their edits and keeping the instructions in step. |
 | 2.52 Step 7: the read-through | 2 | Reading the whole report in order catches faults that no section-by-section check could: stale references, a missing index name, a caveat lost between edits. |
 | 2.53 Who followed the prediction? | 1, 2 | A question about countries is answered with a rule fixed before the countries are seen. |
 | 2.54 The user's eye corrects the rule | 1, 2 | A rule agreed in advance turns out to measure the wrong thing. The user's knowledge of particular countries exposes it, and the revision is recorded as a revision. |
 | 2.55 A hypothesis from a table, tested | 1, 2 | A pattern the user noticed in a list is turned into a test with a criterion fixed in advance, and it does not hold. |
 | 2.56 The brief, restated | 4 → 3 | The user restates what the project is: a fixed method, flexible questions. What the analysis actually did becomes the standard. |
-| 2.57 Making it reusable | 3 | The analysis becomes the template's sample, the contract gains a way in, and the code a map for adapting it. |
+| 2.57 Making it reusable | 3 | The analysis becomes the template's sample, the instructions gain a way in, and the code a map for adapting it. |
 | 2.58 A confusing table | 1 | Table A4's labels described the method; they now say whether each country followed and what it did. |
 | These notes | 5 | Watching all of the above. |
 
@@ -120,15 +120,15 @@ The agent created `socio-dynamical-systems` from `main`. Git branch names cannot
 
 > FRAMEWORK This branch is going to contain different instructions than the earlier branch. I am going to build agents specifically suited to reading in world bank data, building a dynamical system to describe change in this data and writing a short summarising report. We will keep a lot of the steps but we will only use a well-defined set of methods which we now set up
 
-The agent did not edit yet. It found a conflict in the contract: the promotion rules said every change to `instructions.md` must be copied to `main`, but the point of this branch was to differ from `main`. It offered two options, (a) never promote anything from this branch, or (b) keep framework-specific changes here but still promote general improvements, recommended (b), and asked what the method set should be rather than guessing.
+The agent did not edit yet. It found a conflict in the instructions: the promotion rules said every change to `instructions.md` must be copied to `main`, but the point of this branch was to differ from `main`. It offered two options, (a) never promote anything from this branch, or (b) keep framework-specific changes here but still promote general improvements, recommended (b), and asked what the method set should be rather than guessing.
 
-Point for the video: the agent's first move on a contract change was to check the change against the existing contract, and to raise the contradiction instead of resolving it silently.
+Point for the video: the agent's first move on a change to the instructions was to check the change against the existing instructions, and to raise the contradiction instead of resolving it silently.
 
 ### 2.3 Choosing (b), and bringing in the papers
 
 > FRAMEWORK 1, Lets do (b) although double check before you change main, this should mainly be a new Instruction set 2, In my Davids Vault folder, I have a series of papers I co-authored with Shyam Ranganathan about this question. Bring these across. We will start by replicating the first of these. Another relevant document is the Happiness report which serves as a template for how we would like to write up and present our work.
 
-- The agent wrote a new contract section, "The `socio-dynamical-systems` template branch": framework-specific changes stay on the branch, general ones are promoted to `main`, and the agent must ask before touching `main`. Commit `693af0d`.
+- The agent wrote a new section in the instructions, "The `socio-dynamical-systems` template branch": framework-specific changes stay on the branch, general ones are promoted to `main`, and the agent must ask before touching `main`. Commit `693af0d`.
 - It searched the user's other vault (`Davids-Vault`), found the papers under `Social dynamics research/Attachments`, read the first page of each to identify it, and copied six into `Attachments/literature/` with author–year names. This folder is gitignored because published PDFs are licensed material.
 - It left out a co-authored paper on school segregation as off-topic, and said so.
 - It noted the Happiness report was already on the branch as the sample.
@@ -196,7 +196,7 @@ The agent replaced the OWID rule rather than adding a second rule beside it. The
 
 It confirmed through the World Bank API that `NY.GDP.PCAP.KD` (GDP per capita, constant 2015 US$) exists and reaches back to 1980.
 
-Point for the video: the user changed their mind within minutes. Because each contract change is its own commit, the reversal is clean and visible in the history.
+Point for the video: the user changed their mind within minutes. Because each change to the instructions are its own commit, the reversal is clean and visible in the history.
 
 ### 2.9 Intervals and the Bayesian approach
 
@@ -209,21 +209,21 @@ The agent answered "partly". In the 2013 paper the Bayesian step only chooses th
 > Lets do 2. I want to build about the likelihood approach.
 > FRAMEWORK remember that a Bayesian and likelihood approach is to be kept here.
 
-New contract section, "Statistical Framework". Commit `b43d139`.
+New section in the instructions, "Statistical Framework". Commit `b43d139`.
 
 - Likelihood and Bayesian inference is fixed. Other frameworks (p-values as the basis of a claim, selection by information criteria alone, machine-learning fits) are not substituted, even as a "check", without explicit agreement.
 - Maximum likelihood within a model size; marginal likelihood across sizes; report the posterior probability of each size.
 - Uncertainty is the posterior credible interval; the prior and how the integral was computed are always stated.
 - Independence is checked, not assumed.
 
-The agent found that step 4's rule on clustered standard errors now contradicted this, and resolved it with a note rather than leaving the contract inconsistent.
+The agent found that step 4's rule on clustered standard errors now contradicted this, and resolved it with a note rather than leaving the instructions inconsistent.
 
 ### 2.11 Report format, and filling gaps from PLOS ONE
 
 > 3. Yes. We want a short article with a consistent format. This is also for FRAMEWORK.
 > 4. Yes. Take from PLOS One
 
-New contract section, "Report Format". Commit `f0678c9`.
+New section in the instructions, "Report Format". Commit `f0678c9`.
 
 - All eight steps kept; the report is what is short.
 - Fixed sections in the template order.
@@ -276,7 +276,7 @@ The agent recorded this: keep all data, and replace $D$ by $D+\tfrac12$ wherever
 
 > Actually, I decided to drop 1/D
 
-The agent recorded the new decision: keep all observations, remove the four inverse-$D$ terms, giving a 9-term library and 512 models per equation. The $D+\tfrac12$ decision stays in the record marked superseded, as the contract requires. It flagged its reading that "drop 1/D" means all four terms and asked to be told if only $1/D$ was meant, and it corrected the six-versus-four error openly. Commit `7dce731`.
+The agent recorded the new decision: keep all observations, remove the four inverse-$D$ terms, giving a 9-term library and 512 models per equation. The $D+\tfrac12$ decision stays in the record marked superseded, as the instructions require. It flagged its reading that "drop 1/D" means all four terms and asked to be told if only $1/D$ was meant, and it corrected the six-versus-four error openly. Commit `7dce731`.
 
 ### 2.17 Turning lessons into rules
 
@@ -305,7 +305,7 @@ Rules to drop or rewrite:
 
 > Looks good. The main thing is that we should be able to specify a question or variables and it suggests what model and method is used. This is the big difference. We always go for this dynamical system¨
 
-This is the defining change. New contract section, "The Standard Analysis". Commit `9252614`.
+This is the defining change. New section in the instructions, "The Standard Analysis". Commit `9252614`.
 
 - The user names a question or a set of variables. The agent proposes the analysis straight away, without asking which model to use. The model is always the same kind; only the variables and data decisions change.
 - The proposal has eight fixed parts: variables (with indicator codes and whether each is measured or constructed); transformations; the system of change equations; the term library minus inverse terms in variables that reach zero; the search; the normal prior with $\lambda$ stated; the checks; the figures.
@@ -333,7 +333,7 @@ The agent logged the closure (commit `660607a`), announced step 2, set out what 
 
 Commit `89d2254`.
 
-- The contract now says the usual analysis is new: how chosen variables drive each other's change. Replication is an occasional check of the method against a known result, and the replication rules apply only during one.
+- The instructions now say the usual analysis is new: how chosen variables drive each other's change. Replication is an occasional check of the method against a known result, and the replication rules apply only during one.
 - Default sub-questions for two variables $X$ and $Y$: how the change in $X$ depends on $X$ and $Y$; the same for $Y$; and what the two equations imply together (fixed points, directions of movement, convergence). Each states what would count as an answer either way.
 - The current replication was reframed as the method check, and it fits the three default sub-questions directly.
 
@@ -351,7 +351,7 @@ The agent wrote this document. Prompted by the picture, it reorganised it around
 
 > FRAMEWORK Lets not make any changes on main at all. Keep it all here.
 
-Commit `bec6a1d`. The contract now says every change stays on `socio-dynamical-systems`: nothing is promoted, and `main` is not touched at all, even for changes that would apply to a general analysis. If something here looks useful for `main`, the agent says so and leaves the decision to the user, outside this branch. This replaces option (b) from 2.3.
+Commit `bec6a1d`. The instructions now say every change stays on `socio-dynamical-systems`: nothing is promoted, and `main` is not touched at all, even for changes that would apply to a general analysis. If something here looks useful for `main`, the agent says so and leaves the decision to the user, outside this branch. This replaces option (b) from 2.3.
 
 The missing-code rule had already been committed to `main` and pushed in 2.19 (`f014007`). The agent did not revert it, because a revert would itself be a change to `main`, and asked the user instead.
 
@@ -363,7 +363,7 @@ So `f014007` stays on `main` as the only change this work made there.
 
 > Yes. Use the intro to frame a question
 
-This was the first run of the standard analysis. The agent did not ask which model to use: the contract now fixes it. It did four things. Commit `49ba4de`.
+This was the first run of the standard analysis. The agent did not ask which model to use: the instructions now fixes it. It did four things. Commit `49ba4de`.
 
 - **Framed the question from the 2013 paper's introduction:** static regression against dynamic modelling, and the 50-year debate over income and democracy. It quoted the works the paper cites as the paper cites them, marked them unread, and left reading them to step 6.
 - **Converted the paper's published equations to our scale.** With $G = \ln(\text{GDP})/12$, the paper's $\Delta D = 0.0003\,G_p^2 - 0.4031\,D/G_p$ becomes $\Delta D = 0.0432\,G^2 - 0.0336\,D/G$, and similarly for $\Delta G$. This uses only the paper's numbers, not our data, so it is allowed in step 2. It turns "same model?" into something checkable. It also confirmed that every term the paper selected is still in the 9-term library.
@@ -382,7 +382,7 @@ This splits the replication across the two documents. The report answers the sub
 
 > FRAMEWORK Yes. Put in discussion. I am not intrested in the report about the accuracy of replication because I want to use it more as a template when its done. So it shouldn't mention replication at all or it will confuse the way the agent works.
 
-The message starts by agreeing to put the comparison in the discussion, then says the report shouldn't mention replication at all. The agent took the stronger, later instruction and said so. Contract commit `e44c4df`; report commit `19e8ca4`.
+The message starts by agreeing to put the comparison in the discussion, then says the report shouldn't mention replication at all. The agent took the stronger, later instruction and said so. Instructions commit `e44c4df`; report commit `19e8ca4`.
 
 - **New rule:** the report of a replication never mentions replication. It is written exactly as a new analysis would be. The paper is cited only as the source of the method. The paper's equations, the reproduction criteria and the comparison all live in the appendix.
 - **The reason is about how the agent learns.** A finished report on this branch becomes an example the agent works from. A report full of "the paper found…" would teach it to frame every question as a replication.
@@ -404,7 +404,7 @@ The agent offered two readings: (A) each variable over time in its own panel, an
 
 > FRAMEWORK Lets keep these as relatively standard figures but we might have more for higher dimensions
 
-Contract commit `cb0119d`. The standard figures are now:
+Instructions commit `cb0119d`. The standard figures are now:
 
 1. trajectories over time
 2. trajectories in the plane
@@ -429,7 +429,7 @@ Commit `2e2e76c`.
 
 - **Two style guides met.** The user's personal graph-style skill (sizes in cm, 11 pt text, a six-colour palette, 300 dpi) and the workspace's `viz_style.py` (light and dark themes, opaque backgrounds) both apply. The agent combined them: the user's sizes and palette inside the workspace themes. The palette has exactly six colours, one per representative country, fixed in a shared module so a country keeps its colour in every figure.
 - **A panel script before any figure.** It applies every step 1 decision in one place and writes the counts the captions use. It reproduced the step 1 overlap exactly (3,679 country-years, 184 countries). It also turned up one new fact: 33 of the 141 democracy zeros fall in country-years with no World Bank GDP, so only 108 enter the model.
-- **The agent looked at its own figures before showing them.** In Figure 2 the legend covered data, so it was moved outside the axes. "GDP per capita" on the axis hid that $G$ is log GDP divided by 12, so the label now says so. It also checked that the saved images were the sizes requested, as the contract requires.
+- **The agent looked at its own figures before showing them.** In Figure 2 the legend covered data, so it was moved outside the axes. "GDP per capita" on the axis hid that $G$ is log GDP divided by 12, so the label now says so. It also checked that the saved images were the sizes requested, as the instructions require.
 - **Into the report without asking,** as step 3 requires. A short paragraph says how to read the figures: what a line is, what moving up or right means. The captions say what is shown, not what it means.
 
 ### 2.29 Seeing it in money
@@ -438,7 +438,7 @@ Commit `2e2e76c`.
 >
 > So we see it in money
 
-Contract commit `1446a69`; figures and text `4870ccc`.
+Instructions commit `1446a69`; figures and text `4870ccc`.
 
 - **The rule.** Every variable is shown in units a reader can interpret. A log or a rescaling is a convenience for fitting, not a unit.
   - Logged GDP goes on a logarithmic axis labelled in constant dollars, never "log GDP ÷ 12".
@@ -457,7 +457,7 @@ This is the levels in miniature. A detail the 2013 paper skipped (level 1) becam
 >
 > FRAMEWORK Lock this format in. Always use units when available
 
-Contract commit `d342dea`; figures and text `bc37ace`.
+Instructions commit `d342dea`; figures and text `bc37ace`.
 
 - **The mean went.** The mean line had replaced a whole figure in 2.27; now it was dropped as well. What remains is six countries, their paths, and the 2006 cross-section.
 - **The format is locked.** Figures 1 and 2 and their scripts are now the reference for every later figure on the branch:
@@ -491,10 +491,10 @@ Commit `6895d1d`. The user asked for the figure to be made, not proposed, so the
 
 - **The first draft failed on inspection.** At 5 years the arrows ran through neighbouring cells, and cells with only 5 changes gave erratic averages. The long legend label had narrowed the axes until the \$50k and \$100k ticks collided.
 - **The fix came from the data's own scale, not taste.** The agent measured the cell-average changes (median 0.013 in democracy, 90th percentile 0.044). It chose 2 years, so a large arrow is about one cell high, and at least 10 changes per cell, which keeps 83 cells and 3,289 of the 3,423 changes. Both drafts are in the appendix, with the first marked superseded.
-- **A consistency fix spread back.** Figures 2 and 3 now share one fixed GDP range, so they can be laid over each other. This is the same "change one, re-check the others" discipline as the contract's `When Something Changes` section.
+- **A consistency fix spread back.** Figures 2 and 3 now share one fixed GDP range, so they can be laid over each other. This is the same "change one, re-check the others" discipline as the instructions' `When Something Changes` section.
 - **The user asked for longer arrows with a cap** ("so we can better see the direction"). Commit `a6d6d7f`. Arrows are now drawn at 5 years, and any arrow longer than about one cell is shortened, by one factor on both components, so its direction is exactly as observed. The cap is measured in centimetres on the page, after layout. A side effect showed why the agent checks every render: a longer legend label narrowed the axes, which both re-collided the ticks and changed how many arrows hit the cap. A two-line label fixed both.
-- **"Two thirds of length and it is perfect. Put this in FRAMEWORK."** Contract commit `f63c469`; figure and text `3aa572b`. The length and the cap were both scaled by 2/3 (3⅓ years, 0.47 cm), so the same arrows stay capped. The whole arrow recipe is now locked, and it covers the model phase portrait to come: cells, minimum count, length, cap, ink, faint country paths, two-line legend, shared axes, and what the caption must state. The tuning took four renders (2 years; 5 years; 5 years capped; two thirds of that). Locking it means no later analysis repeats them.
-- **Then the contract's step 3 check.** Before asking whether step 3 was done, the agent read the sample report's figures and captions and compared their shape with ours, not their content.
+- **"Two thirds of length and it is perfect. Put this in FRAMEWORK."** Instructions commit `f63c469`; figure and text `3aa572b`. The length and the cap were both scaled by 2/3 (3⅓ years, 0.47 cm), so the same arrows stay capped. The whole arrow recipe is now locked, and it covers the model phase portrait to come: cells, minimum count, length, cap, ink, faint country paths, two-line legend, shared axes, and what the caption must state. The tuning took four renders (2 years; 5 years; 5 years capped; two thirds of that). Locking it means no later analysis repeats them.
+- **Then the instructions' step 3 check.** Before asking whether step 3 was done, the agent read the sample report's figures and captions and compared their shape with ours, not their content.
 
 ### 2.32 Step 4: the first fit
 
@@ -525,7 +525,7 @@ Commits `addfae0` and the re-derivation that follows it.
 - **The checks found a different problem from sub-question 1.**
   - Residuals are positively correlated within countries (+0.26): GDP growth is persistent. This is exactly the failure of independence that the `Statistical Framework` says must be checked, not assumed. The country resampling absorbs it, so that is what the report cites.
   - Selection among the GDP terms is unstable (the exact pair in 54 of 500 resamples), as warned before fitting. Democracy's presence is not (492 of 500).
-- **A check that changed nothing stayed out of the report.** Errors between the two equations are uncorrelated (+0.011), and seemingly unrelated regressions moved no coefficient by more than 0.1%. It is recorded in the appendix only, as the contract requires.
+- **A check that changed nothing stayed out of the report.** Errors between the two equations are uncorrelated (+0.011), and seemingly unrelated regressions moved no coefficient by more than 0.1%. It is recorded in the appendix only, as the instructions require.
 - **The replication thread.** The paper's democracy coefficient for GDP growth is reproduced almost exactly (0.00194 against a converted 0.00205), and its whole model trails ours by a log Bayes factor of only 1.8. The difference lies in which of the interchangeable GDP terms is chosen. This is in the appendix only.
 
 ### 2.34 Sub-question 3: the two equations together
@@ -563,7 +563,7 @@ Commit `1d47850`.
 - The three `Results` sections became one, "The fitted model and its dynamics": the two equations, their intervals and sample, then what they imply together.
 - **Simplified.** Detail that does not change the reading moved out of the report into the appendix: the share of variance explained, which terms the runner-up sizes had, and per-term resampling counts. `Results` went from about 790 words to about 620.
 - **What stayed is what the format requires:** the equations, credible intervals, the posterior probability of the chosen size against its rival, the sample, democracy's place in the GDP equation, the nullcline in dollars, and convergence as numbers.
-- **A conflict raised, not resolved silently.** The contract's `Report Format` still says one `Results` sub-heading per sub-question, and the `Introduction` still lists three sub-questions. The agent asked whether this simpler shape should become the standard (a `FRAMEWORK` change) and whether the three questions should be merged too.
+- **A conflict raised, not resolved silently.** The instructions' `Report Format` still says one `Results` sub-heading per sub-question, and the `Introduction` still lists three sub-questions. The agent asked whether this simpler shape should become the standard (a `FRAMEWORK` change) and whether the three questions should be merged too.
 
 ### 2.37 One question, a locked model figure, no grid
 
@@ -571,7 +571,7 @@ Commit `1d47850`.
 >
 > FRAMEWORK Lock this figure although rmove the grid in the background on all figures.
 
-Contract commit `0ca0507`; report and figures `7970a0d`.
+Instructions commit `0ca0507`; report and figures `7970a0d`.
 
 - **Questions.** The fixed three sub-questions became "one to four questions about the variables", with one as the default: *what model best describes the yearly changes in X and Y, and what dynamics does it imply?* `Results` has one section per question.
   - The agent did not rewrite every inherited "sub-question" in the general rules. It added one terminology sentence saying what the word means on this branch, and fixed the one rule (the `Introduction`'s numbered list) that assumed several.
@@ -590,20 +590,20 @@ Commit `bf740c2`.
 - **The answer differs by equation.**
   - GDP: the same two terms under every prior.
   - Democracy: the same four terms at the matched and 10× widths. At 100× it switches to the runner-up three-term model, which lacks the $1/G^2$ term. That would make zero democracy a resting state: a country with none would gain none.
-- **Handed back, not decided.** Because the result can change the answer, the contract says it may belong in the report. The agent recorded it in full in the appendix and asked the user how to report it, and whether to compute the alternative model's dynamics, without editing the report.
+- **Handed back, not decided.** Because the result can change the answer, the instructions say it may belong in the report. The agent recorded it in full in the appendix and asked the user how to report it, and whether to compute the alternative model's dynamics, without editing the report.
 
 ### 2.39 The normal prior, fixed
 
 > OK go back to Normal prior and FRAMEWORK use the normal prior throughout.
 
-Contract commit `006fa5f`.
+Instructions commit `006fa5f`.
 
 - **The report did not change**, since it already used the normal prior. The uniform-prior check stays in the appendix, and the alternative model's dynamics were not computed.
-- **The contract now pins the whole prior down,** not just "normal with $\lambda$ stated": terms rescaled by their root mean square, $\lambda$ and $\sigma$ both equal to the spread of the observed changes, closed-form evidence, and the tenfold sensitivity recorded in the appendix.
-- **It also says why.** With a uniform prior the evidence depends on an arbitrary range, and here it changed the democracy model at the widest range. A reader of the contract can see the rule came from a test, not from habit.
+- **The instructions now pins the whole prior down,** not just "normal with $\lambda$ stated": terms rescaled by their root mean square, $\lambda$ and $\sigma$ both equal to the spread of the observed changes, closed-form evidence, and the tenfold sensitivity recorded in the appendix.
+- **It also says why.** With a uniform prior the evidence depends on an arbitrary range, and here it changed the democracy model at the widest range. A reader of the instructions can see the rule came from a test, not from habit.
 - **A pattern worth naming for the video.** A check that exposed a sensitivity did not end up as a caveat repeated in every future report. It ended up as a fixed choice, with the evidence for the choice kept where it can be found.
 
-### 2.40 Tidying the contract
+### 2.40 Tidying the instructions
 
 > FRAMEWORK I want you to tidy through the instructions and take away anything too general. This is very specifically about dynamical systems fixed to social data
 
@@ -621,7 +621,7 @@ Commit `b045975`.
 - **Rewritten specifically.** The eight steps became steps about this work, for example "Step 3: Figures of the data" and "Step 4: Fit the model and compute the dynamics". The data rules from step 1 are kept, and the writing and citation rules condensed.
 - **The result is about 4,500 words,** less than a third of the original.
 - **`CLAUDE.md`** now describes the workspace as a template for dynamical systems on social data. The README still describes the general workspace, which the agent left for the user to decide.
-- **For the video.** This is the end of the specialisation arc. The agent began as a general data-analysis contract with a specialisation bolted on. It ends as a contract that is only the specialisation, with the general rules kept where the specialisation needs them.
+- **For the video.** This is the end of the specialisation arc. The agent began as a set of general data-analysis instructions with a specialisation bolted on. It ends as a set of instructions that is only the specialisation, with the general rules kept where the specialisation needs them.
 
 ### 2.41 Choices given reasons
 
@@ -644,7 +644,7 @@ Commit `e02f4bb`.
 
 Commit `c19e367`.
 
-- **Structure agreed before prose,** as the contract requires. The agent proposed three discussion themes and four limitations. The user dropped the theme of democracy settling towards an income-set level and narrowed the discussion to the relationships in growth.
+- **Structure agreed before prose,** as the instructions require. The agent proposed three discussion themes and four limitations. The user dropped the theme of democracy settling towards an income-set level and narrowed the discussion to the relationships in growth.
 - **The `Discussion`, two paragraphs.**
   - Democracy is associated with faster GDP growth (about 2.2% a year from 0 to 1), and poorer countries grow faster. The combined range runs from about 4.1% a year in poor, democratic countries to 0.3% in rich ones with no democracy, all in units.
   - The qualifications: association, not cause; about 1% of yearly variance explained; growth persists within countries; democracy's presence in the equation is stable, but the form of the income term is not.
@@ -674,7 +674,7 @@ Commit `29b8429`.
   - `Methods` › `Data` lost its coding details: the indicator code, the −99 rule, and the range and worked example of the scale conversion.
 
   The detail went to the appendix and the reference list, where it identifies the series. The report now stands at about 2,020 words, before the abstract.
-- **A conflict that resolved itself.** `Report format` still asked for indicator codes in `Data`, and the agent raised whether the cut should become the rule. The user decided the cut had been a mistake ("add it back in parenthesis"). The code went back as "(2026; indicator NY.GDP.PCAP.KD)", the contract stayed as it was, and the reversal is in the log. Raising a conflict instead of silently rewriting the contract gave the user the chance to catch their own over-correction.
+- **A conflict that resolved itself.** `Report format` still asked for indicator codes in `Data`, and the agent raised whether the cut should become the rule. The user decided the cut had been a mistake ("add it back in parenthesis"). The code went back as "(2026; indicator NY.GDP.PCAP.KD)", the instructions stayed as they were, and the reversal is in the log. Raising a conflict instead of silently rewriting the instructions gave the user the chance to catch their own over-correction.
 
 ### 2.44 The abstract
 
@@ -682,7 +682,7 @@ Commit `29b8429`.
 
 Commit `d7cc238`.
 
-- **Written in the contract's order:** the field, the question and what is disputed, the data and method, the results in words, a limitation attached to the result it qualifies, and a closing sentence. It is 180 words, with no numbers beyond the period of the data.
+- **Written in the instructions' order:** the field, the question and what is disputed, the data and method, the results in words, a limitation attached to the result it qualifies, and a closing sentence. It is 180 words, with no numbers beyond the period of the data.
 - **Checked claim by claim against the body.** One phrase failed: "the model explains only a small part of the variation in either variable". The report states that only for growth; democracy's share is in the appendix. The phrase was narrowed to "in growth". An abstract may not say anything the report does not.
 - **Titles are offered, not chosen.** The title is the user's most visible choice, so the agent offered three plain options: method-first, question-first and findings-first. It recommended question-first, because it makes no claim the reader has not yet seen supported. The user chose it: *How democracy and national income change together*.
 
@@ -720,21 +720,21 @@ Commit `4e12ff3`.
   - the baseline is the *overall* average change, not each country's
   - "survives resampling best" overstated one term against another
   - "clearly" graded the evidence.
-- **A format rule now conflicts with the user's wish.** The contract's `Report format` requires intervals, posterior probabilities and counts in `Results`. The agent raised whether the "say it in words" approach should replace that rule.
+- **A format rule now conflicts with the user's wish.** The instructions' `Report format` requires intervals, posterior probabilities and counts in `Results`. The agent raised whether the "say it in words" approach should replace that rule.
 - **It became the rule.**
 
   > FRAMEWORK. Good idea. Put details in an appendix and explain what model says in text. This is a new approach for this directory
 
-  Contract commit `7fc25c1`. `Results` explains in words what the model says; the numbers go in compact tables in the report's *own* `Appendix` section. The agent pointed out that `Appendix.md` does not travel with an exported report, so a reader of the Word or PDF file would otherwise never see the details. Three tables: the selected models, what they imply, and the prediction scores. The length target dropped from about 2,000 words to about 1,300. This is the most significant change to the report format: the branch's articles now read as explanations, with the evidence one section away.
+  Instructions commit `7fc25c1`. `Results` explains in words what the model says; the numbers go in compact tables in the report's *own* `Appendix` section. The agent pointed out that `Appendix.md` does not travel with an exported report, so a reader of the Word or PDF file would otherwise never see the details. Three tables: the selected models, what they imply, and the prediction scores. The length target dropped from about 2,000 words to about 1,300. This is the most significant change to the report format: the branch's articles now read as explanations, with the evidence one section away.
 
 ### 2.47 One visual convention across figures
 
 > In figure 4 the predition lines should be dashed to match figure 5.
 
-Contract commit `60d6278`; figure and text `66fbb13`.
+Instructions commit `60d6278`; figure and text `66fbb13`.
 
 - Figure 4's simulated paths and their legend lines are now dashed, as the predicted paths in Figure 5 are. The figure was redrawn and checked; its size and arrow counts are unchanged.
-- **One request, one rule.** The locked format had said simulated paths were solid. Since only the user changes the locked format, their request was written into the contract as a convention for every figure: observed paths solid, model paths dashed. The caption and reading sentence were updated to say "dashed".
+- **One request, one rule.** The locked format had said simulated paths were solid. Since only the user changes the locked format, their request was written into the instructions as a convention for every figure: observed paths solid, model paths dashed. The caption and reading sentence were updated to say "dashed".
 
 ### 2.48 Headings that ask
 
@@ -763,11 +763,11 @@ Contract commit `60d6278`; figure and text `66fbb13`.
 >
 > Yes. The data is V-Dem But don't do more replication stuff. Essentially I was just describing what is done. I just want the writing to reflect this
 
-- **A contract conflict was raised before any writing.** The rule "the report of a replication never mentions replication" was the user's own. The agent asked whether this was a one-off or a framework change. It also asked what "collected data" meant, rather than guessing.
+- **A conflict with the instructions was raised before any writing.** The rule "the report of a replication never mentions replication" was the user's own. The agent asked whether this was a one-off or a framework change. It also asked what "collected data" meant, rather than guessing.
 - **The user cut the agent's plan back.** The agent had proposed moving the comparison with the paper's equations into the report, and listing every departure from the paper. The user said: just describe what was done. So the writing changed and the analysis did not. One sentence in `Results` says the refit gives the original picture, though the equations differ in form.
 - **The paper now tells its real story:** the original description; refit to the same data; a different measure; prediction from 2006. There are three questions, and three headings that ask them.
-- **The contract keeps its rule** for new analyses, with this report noted as the exception.
-- **A slip, owned.** A later scripted edit failed its own check and changed nothing, but the agent's commit still went ahead and swept in an uncommitted rewrite of the abstract by the user. The agent showed exactly what the commit contained (only the user's text). It then checked that text, as the contract requires, and reported one inaccuracy without changing it: "the original model" was not the model tested on 2007–2024. Afterwards it made the requested edit, citing Diamond in the `Introduction`.
+- **The instructions keep its rule** for new analyses, with this report noted as the exception.
+- **A slip, owned.** A later scripted edit failed its own check and changed nothing, but the agent's commit still went ahead and swept in an uncommitted rewrite of the abstract by the user. The agent showed exactly what the commit contained (only the user's text). It then checked that text, as the instructions require, and reported one inaccuracy without changing it: "the original model" was not the model tested on 2007–2024. Afterwards it made the requested edit, citing Diamond in the `Introduction`.
 - **For the video.** The specialisation was built by replicating a paper, then hiding the replication so the report could serve as a template. At the end the user decided the replication *is* the story. The framework bent once, explicitly, without being rewritten.
 
 ### 2.51 The user edits, the agent checks
@@ -776,16 +776,16 @@ Contract commit `60d6278`; figure and text `66fbb13`.
 >
 > FRAMEWORK drop the listed three questions
 
-- **By now the user was editing `Report.md` directly,** in parallel with the agent. Each time, the agent found the uncommitted edit, showed it, checked it against the results and the contract, and committed it with a log entry.
+- **By now the user was editing `Report.md` directly,** in parallel with the agent. Each time, the agent found the uncommitted edit, showed it, checked it against the results and the instructions, and committed it with a log entry.
   - The user's rewritten `Abstract` called the tested model "the original model". The agent reported this, because the tested model was the V-Dem refit, and left the change to the user.
-  - The user's removal of "The questions are about association, not cause." conflicted with the contract's `Introduction` rule. The agent reported the conflict and kept the user's text.
-- **The contract followed.** The numbered list of questions is gone: the framing prose states the questions, and the `Results` headings ask them.
+  - The user's removal of "The questions are about association, not cause." conflicted with the instructions' `Introduction` rule. The agent reported the conflict and kept the user's text.
+- **The instructions followed.** The numbered list of questions is gone: the framing prose states the questions, and the `Results` headings ask them.
 - **The title** became the user's choice: *Did the rise of democracy predict its future?*
 - **Then one more link in the chain.**
 
   > FRAMEWORK the results should refer to the appendix
 
-  Each `Results` section now names the `Appendix` table holding its numbers, (Table A1), (Table A2) or (Table A3), so the text in words and the evidence in tables are one step apart. It is written into the contract as a rule.
+  Each `Results` section now names the `Appendix` table holding its numbers, (Table A1), (Table A2) or (Table A3), so the text in words and the evidence in tables are one step apart. It is written into the instructions as a rule.
 
 ### 2.52 Step 7: the read-through
 
@@ -859,9 +859,9 @@ Commits `6a8ec8a` (the list) and the fixes after it.
 >
 > The writeup as it stands is good for now. This is what we should aim for in terms of non-technical langauge with full models in appendix. Write this in to your instructions
 
-Contract commit `baef5d5`.
+Instructions commit `baef5d5`.
 
-- **Fixed core, flexible questions.** The contract now says plainly that the project is always about fitting dynamical systems to socioeconomic variables, and that the questions and discussion may vary.
+- **Fixed core, flexible questions.** The instructions now say plainly that the project is always about fitting dynamical systems to socioeconomic variables, and that the questions and discussion may vary.
 - **What the analysis improvised became method.** These are now valid question types, each written in with its method:
   - refitting a published model
   - comparing two measures of one variable
@@ -870,7 +870,7 @@ Contract commit `baef5d5`.
   - post-hoc looks, kept in the appendix with a criterion fixed in advance.
 - **A rule retired, not bent.** "The report never mentions replication" is marked superseded. The finished report now says plainly that it refits the original model.
 - **The report becomes the reference.** *Did the rise of democracy predict its future?* is named as the standard for the level of language: non-technical text, equations once, few numbers and in units, full models in the `Appendix` tables, `Results` pointing to them. The length target moved from 1,300 to about 1,800 words to match.
-- **For the video.** The specialised agent began with a method set and a replication target. Over the session the user found, by doing, what the reports should look like and what questions are worth asking. The last framework change writes that experience back into the contract, so the next analysis starts where this one ended.
+- **For the video.** The specialised agent began with a method set and a replication target. Over the session the user found, by doing, what the reports should look like and what questions are worth asking. The last framework change writes that experience back into the instructions, so the next analysis starts where this one ended.
 
 ### 2.57 Making it reusable
 
@@ -878,20 +878,20 @@ Contract commit `baef5d5`.
 >
 > Also, replace Happiness report with this one as the sample.
 
-Commits `c5a36b8` (sample and templates) and `a8e75d3` (contract and README).
+Commits `c5a36b8` (sample and templates) and `a8e75d3` (instructions and README).
 
-- **The gaps a newcomer would hit.** The agent read the contract top to bottom as a new user would, and named six:
+- **The gaps a newcomer would hit.** The agent read the instructions top to bottom as a new user would, and named six:
   1. no way in for a new analysis
   2. code written for democracy and GDP with no guide to adapting it
   3. references to "the first analysis" that would go stale
   4. a sample comparison still pointing at the Happiness report
   5. no general rule for grids, axes or countries with other variables
   6. the prediction figure and appendix tables not described as standard.
-- **The sample replaced, and proven self-contained.** The analysis was copied into `Sample Report/` and every script re-run from there. All outputs, figures included, came out identical. One apparent failure turned out to be the shell (zsh does not split a variable into words), not the code, and that became a line in the contract.
+- **The sample replaced, and proven self-contained.** The analysis was copied into `Sample Report/` and every script re-run from there. All outputs, figures included, came out identical. One apparent failure turned out to be the shell (zsh does not split a variable into words), not the code, and that became a line in the instructions.
 - **Nothing lost.** The Happiness sample stays in git history. Its uncommitted data was moved out of the vault to a backup folder, not deleted.
 - **A way in.** A new "Starting a new analysis" section covers branching from the template, starting from blank documents in `Templates/`, and copying the sample's scripts. A table says, script by script, what to change for new variables. It also flags where the code relies on something specific: the exact nullcline root needs the change to be quadratic in that variable.
 - **General rules where there had been democracy-specific ones:** a grid of about 14 by 10 cells over the observed range; log axes in original units for money, linear for indices; the sample's six countries as the default for comparability; the prediction figure and Tables A1–A4 as standard pieces.
-- **For the video.** This is the step that turns one good analysis into a tool. The specialised agent's knowledge now lives in three places a newcomer can use: the contract (what to do), the templates (where to write it) and the sample (what good looks like, and code to start from).
+- **For the video.** This is the step that turns one good analysis into a tool. The specialised agent's knowledge now lives in three places a newcomer can use: the instructions (what to do), the templates (where to write it) and the sample (what good looks like, and code to start from).
 
 ### 2.58 A confusing table, and the plan for the end
 
@@ -899,9 +899,9 @@ Commits `c5a36b8` (sample and templates) and `a8e75d3` (contract and README).
 >
 > Much less and much more than predicted class is a bit confusing in the table for countries following or not following the model
 
-Commits `bcaa5da` (contract) and `a882613` (content).
+Commits `bcaa5da` (instructions) and `a882613` (content).
 
-- **The two yeses.** After export, the root documents and code go back to the blank templates, so the branch is ready for a new analysis with the finished one kept in `Sample Report/`. These notes are copied into `Sample Report/Analysis Steps.md` as the sample's walkthrough, and the contract's workspace table now lists it.
+- **The two yeses.** After export, the root documents and code go back to the blank templates, so the branch is ready for a new analysis with the finished one kept in `Sample Report/`. These notes are copied into `Sample Report/Analysis Steps.md` as the sample's walkthrough, and the instructions' workspace table now lists it.
 - **The table problem.** Labels such as "much less than predicted" describe a ratio, but they don't tell a reader whether the country followed the model, or which way it moved. Table A4 now has a first column, "Followed the model?", and each row says in words what happened: "Rose, but by less than half the predicted rise"; "Fell, where the model predicted a rise". The "much more" row hid two different things, so it was split into the 4 countries that rose more than twice as much as predicted and the 3 that fell more than twice as much.
 - **Nothing in the analysis moved.** The rule and the counts are the same, so only wording changed. The caption's new sentence about the empty cases (no country rose where the model predicted little change or a fall, and none fell by less than half a predicted fall) was checked against the data before it went in.
 - **The user's own edit.** An uncommitted change to the abstract was found on disk. It was checked, found correct, kept, and committed with this change, and the commit message says so.
@@ -944,7 +944,7 @@ This is the third thread item by item. Each row starts from something the replic
 
 | What the replication ran into | Decided for this analysis | Rule it became | Where it lives |
 | --- | --- | --- | --- |
-| The paper's R package `bdsm` is gone; the name now belongs to an unrelated package | Rebuild the method in Python, with the papers as the only specification | The method is written out in full in the contract instead of relying on a package | `The Standard Analysis`, `Statistical Framework` |
+| The paper's R package `bdsm` is gone; the name now belongs to an unrelated package | Rebuild the method in Python, with the papers as the only specification | The method is written out in full in the instructions instead of relying on a package | `The Standard Analysis`, `Statistical Framework` |
 | The 2013 paper leaves the prior, noise variance and fitting details unstated | Fill gaps from the PLOS ONE paper (2014) and its sister papers | Name the source paper and its fallback for unstated details | `Statistical Framework` |
 | The democracy index is not World Bank data; Our World in Data lacks it; the current QoG release has dropped it | World Bank for GDP, archived QoG 2015 release for democracy | World Bank is the standard source; elsewhere only for variables it lacks; archived copies allowed; a replication may need the paper's vintage | Step 1 |
 | The paper reports point estimates only | Posterior credible intervals, plus a check of the independence assumption | Likelihood and Bayesian inference only; uncertainty is the posterior interval; independence within countries is checked | `Statistical Framework` |
@@ -974,10 +974,10 @@ This is the third thread item by item. Each row starts from something the replic
 
 ### Level 3: how the framework is organised
 
-- **The contract is the agent.** The specialisation lives in a plain document the user can read and edit. Nothing about the agent's behaviour is hidden in a prompt the user cannot see.
-- **Specialise by branching.** The general template stays on `main`. The specialised agent is a branch with a rewritten contract. At first, general improvements were to flow back to `main` after asking. In the end the user cut the branch loose: everything stays on it, and `main` is not touched.
+- **The instructions are the agent.** The specialisation lives in a plain document the user can read and edit. Nothing about the agent's behaviour is hidden in a prompt the user cannot see.
+- **Specialise by branching.** The general template stays on `main`. The specialised agent is a branch with a rewritten set of instructions. At first, general improvements were to flow back to `main` after asking. In the end the user cut the branch loose: everything stays on it, and `main` is not touched.
 - **Change the rules in conversation.** `FRAMEWORK` turns a remark into a rule. Each rule is its own commit, applied retrospectively, so reversing a decision (OWID, then the World Bank) is clean and visible.
-- **Keep the contract consistent.** Each new rule was checked against the old ones, and contradictions were raised, not left in place.
+- **Keep the instructions consistent.** Each new rule was checked against the old ones, and contradictions were raised, not left in place.
 
 ### Level 2: how the agent helps
 
@@ -1000,7 +1000,7 @@ This is the third thread item by item. Each row starts from something the replic
 
 | Item | Location |
 | --- | --- |
-| The contract | `instructions.md` |
+| The instructions | `instructions.md` |
 | The analysis record | `Appendix.md`: Data Summary, Analysis Log, Code Summary, References |
 | Source data | `Attachments/worldbank/` (committed); `Attachments/qog_std_ts_jan15.csv` (gitignored; see `Attachments/SOURCE.md`) |
 | Papers | `Attachments/literature/` (gitignored) |
