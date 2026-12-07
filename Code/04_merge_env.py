@@ -1,5 +1,5 @@
 """Step 1, merge 3 of the analysis dataset: add the Earth Engine environmental columns and
-flag the children without a location. Produces the analysis dataset.
+drop the children without a location. Produces the analysis dataset.
 
 Run with:  cd Code && uv run python 04_merge_env.py   (after 03_merge_gps.py)
 
@@ -11,10 +11,10 @@ Writes  outputs/data/analysis.parquet  - the analysis dataset
 
 Choices (agreed with the user, recorded in Appendix.md > Data Summary):
 - All nine environmental columns, joined one-to-one on hv001, hv002, hvidx.
-- All 7,780 children kept. has_location = 1 if the cluster has coordinates (and so
-  environmental values), 0 for the 727 children in clusters DHS withheld (refugee
-  settlements) or could not verify. Analyses that need environmental values use
-  has_location == 1. (Supersedes an earlier version that dropped the 727.)
+- Children in clusters without coordinates are dropped: those DHS withheld (refugee
+  settlements, SOURCE = WTH) and those it could not verify (SOURCE = MIS). They are exactly
+  the children without environmental values, so every analysis uses one sample.
+  (History: first dropped; then kept with a has_location flag; dropped again 2026-12-07.)
 - Altitude: ALT_DEM only. ALT_GPS is not carried into the analysis dataset.
 """
 
@@ -57,20 +57,23 @@ def main() -> None:
     no_loc = m["LATNUM"].isna()
     no_env = m[ENV].isna().any(axis=1)
     assert (no_loc == no_env).all(), "children without coordinates differ from those without environmental values"
-    m["has_location"] = (~no_loc).astype("int64")
-    print(f"\nhas_location: 1 = {m['has_location'].sum():,}; 0 = {(m['has_location'] == 0).sum():,} "
-          f"(by SOURCE {m.loc[no_loc, 'SOURCE'].value_counts().to_dict()}; "
-          f"{m.loc[no_loc, 'hv001'].nunique()} clusters)")
+    dropped = m[no_loc]
+    print(f"\ndropped (no location): {len(dropped):,} children, "
+          f"{dropped[['hv001','hv002']].drop_duplicates().shape[0]:,} households, {dropped['hv001'].nunique()} clusters; "
+          f"by SOURCE {dropped['SOURCE'].value_counts().to_dict()}; "
+          f"by hv025 (1 urban, 2 rural, 3 refugee) {dropped['hv025'].value_counts().sort_index().to_dict()}")
+    print("dropped children by region hv024:", dropped["hv024"].value_counts().sort_index().to_dict())
 
-    print(f"\nanalysis dataset: {m.shape[0]:,} rows x {m.shape[1]} columns; "
-          f"{m[['hv001','hv002']].drop_duplicates().shape[0]:,} households; {m['hv001'].nunique()} clusters")
-    print("hml32 (outcome):", m["hml32"].value_counts().sort_index().to_dict())
-    print("\nmissing values, all 7,780 children:\n" + missing(m))
-    sub = m[m["has_location"] == 1]
-    print(f"\nmissing values, the {len(sub):,} children with has_location == 1:\n" + missing(sub))
+    a = m[~no_loc].reset_index(drop=True)
+    print(f"\nanalysis dataset: {a.shape[0]:,} rows x {a.shape[1]} columns; "
+          f"{a[['hv001','hv002']].drop_duplicates().shape[0]:,} households; {a['hv001'].nunique()} clusters")
+    print("hv025 (1 urban, 2 rural):", a["hv025"].value_counts().sort_index().to_dict())
+    print(f"strata hv022 present: {a['hv022'].nunique()}")
+    print("hml32 (outcome):", a["hml32"].value_counts().sort_index().to_dict())
+    print("\nmissing values:\n" + missing(a))
 
-    m.to_parquet(DATA / "analysis.parquet", index=False)
-    m.to_csv(DATA / "analysis.csv", index=False)
+    a.to_parquet(DATA / "analysis.parquet", index=False)
+    a.to_csv(DATA / "analysis.csv", index=False)
 
 
 if __name__ == "__main__":

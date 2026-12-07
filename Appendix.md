@@ -4,7 +4,7 @@
 
 ## Data Summary
 
-*Status: scope decisions taken; the analysis dataset is built (`Code/outputs/data/analysis.parquet`, 7,780 children, of whom 7,053 have a location). The description of the old two-column environmental export has been reduced to a note, since it is not used. PR and HR variables that were not selected are named once and not described. Step 1 closed on 2026-11-12. All counts are unweighted, from `Code/01_describe_sources.py` (full output in `Code/outputs/01_describe/describe.txt`) and the build scripts' logs.*
+*Status: scope decisions taken; the analysis dataset is built (`Code/outputs/data/analysis.parquet`, 7,053 children). The description of the old two-column environmental export has been reduced to a note, since it is not used. PR and HR variables that were not selected are named once and not described. Step 1 closed on 2026-11-12. On 2026-12-07, during step 2, the scope was changed to drop the children without a location (see Building the analysis dataset). All counts are unweighted, from `Code/01_describe_sources.py` (full output in `Code/outputs/01_describe/describe.txt`) and the build scripts' logs.*
 
 ### Provenance
 
@@ -64,7 +64,7 @@ The selected variables, as carried in the analysis dataset. Codes are DHS codes.
 | `hv270` | HR | wealth index quintile | 1 poorest … 5 richest. DHS builds the index as a principal-components score from asset and housing items, so it is a constructed score, not a measurement. |
 | `hv213`, `hv214`, `hv215` | HR | main floor, wall and roof material | DHS categorical codes (e.g. roof: thatch 2,986, iron sheets 5,737 households in HR) |
 | `hv005`, `hv022`, `hv001` | PR | sample weight (÷ 1,000,000), stratum, cluster (= PSU) | survey design |
-| `hv008`, `hv024`, `hv025` | PR | interview month (CMC), region, urban/rural/refugee | as described under Structure and linkage |
+| `hv008`, `hv024`, `hv025` | PR | interview month (CMC), region, place of residence | as described under Structure and linkage; in the analysis dataset `hv025` is 1 urban or 2 rural only, since the refugee children were dropped |
 
 `hv253` records whether the dwelling was sprayed in the 12 months before the interview, not when relative to the malaria test.
 
@@ -161,22 +161,11 @@ After cleaning, located clusters span latitude −1.364 to 3.569 and longitude 2
 
 **Merge 3: + environmental columns** — `Code/04_merge_env.py`. All nine columns of `Uganda_Malaria_Env_Full-new.csv` (decision taken by the user), left-joined on `hv001`, `hv002`, `hvidx`; one-to-one, every child matched.
 
-**Decision (scope, current): all 7,780 children kept, with a flag `has_location`.** Taken by the user, reversing the decision below. `has_location` = 1 for the 7,053 children whose cluster has coordinates, and therefore environmental values. It is 0 for the 727 without: 674 in 22 refugee-settlement clusters withheld by DHS, and 53 in clusters 172 and 208, whose location DHS could not verify. Reason: the 727 children have a test result, every child and household variable, and a region (`hv024`) and stratum (`hv022`). Regional prevalence and its weights cover them, and dropping them would leave West Nile's figure describing only its host communities. Analyses that need environmental values use `has_location` = 1. The two samples, 7,780 and 7,053, are to be stated wherever each is used.
+**Decision (scope, current): children without a location are dropped from the whole analysis.** Taken by the user on 2026-12-07, "for clean work". This is the third version of this decision; the history is below. The 727 children without coordinates are exactly the 727 without environmental values. They are:
+- 674 in 22 refugee-settlement clusters, whose locations DHS withheld;
+- 53 in clusters 172 (Lango) and 208 (Acholi), whose locations DHS could not verify.
 
-Analysis dataset (`Code/outputs/data/analysis.parquet`): 7,780 children, 4,991 households, 340 clusters, 32 columns. Outcome `hml32`: negative 6,897, positive 883.
-
-| Missing values | All 7,780 | `has_location` = 1 (7,053) |
-| --- | --- | --- |
-| `hv253` (IRS; "don't know" set to missing) | 41 | 41 |
-| `LATNUM`, `LONGNUM` and all nine environmental columns | 727 each | 0 |
-| `ALT_DEM` | 120 | 0 |
-| every other column | 0 | 0 |
-
-**Missing data: left missing, nothing imputed.** Taken by the user. The gaps are systematic, not random. The 727 are exactly the clusters DHS withheld or could not verify, and filling them would invent a location. The 41 are the children whose household did not know whether it was sprayed. For a model on the 7,053 children with a location, the only missing values are those 41 `hv253` values. How a model handles them (drop the 41, a separate "don't know" category, or an estimator that accepts missing values) is a modelling choice, left to the step that fits the model.
-
-*Superseded: the decision below was reversed by the user in favour of the flag above.*
-
-**Decision (scope, superseded): children without a location are dropped.** Taken by the user. The 727 children without coordinates are exactly the 727 without environmental values. They are dropped, leaving the analysis dataset.
+All 727 are dropped, so every analysis uses the same children.
 
 | | Children | Households | Clusters |
 | --- | --- | --- | --- |
@@ -186,19 +175,107 @@ Analysis dataset (`Code/outputs/data/analysis.parquet`): 7,780 children, 4,991 h
 | Dropped, total | 727 | 417 | 24 |
 | **Analysis dataset** | **7,053** | **4,574** | **316** |
 
-What this costs. The analysis dataset contains no refugee-settlement children: `hv025` is now urban 1,482 and rural 5,571, and the "refugee" category is empty. Inferences cannot extend to the refugee population, which DHS sampled as its own stratum. The dropped children are not spread evenly across regions (`hv024`): West Nile 435, Tooro 104, Ankole 79, Acholi 48, Lango 35, Bunyoro 26, and none elsewhere. West Nile loses the most, 435 children, all from refugee-settlement clusters (the two unverified clusters are in Lango and Acholi). The DHS sample weights were designed for the full sample including refugee settlements. Any weighted figure from the analysis dataset describes the non-refugee population of the 316 located clusters.
+What this costs:
+- The analysis dataset contains no refugee-settlement children. `hv025` is now urban 1,482 and rural 5,571; the "refugee" category and stratum 16 of `hv022` are empty, leaving 15 strata. Inferences cannot extend to the refugee population, which DHS sampled as its own stratum.
+- The dropped children are not spread evenly across regions (`hv024`): West Nile 435, Tooro 104, Ankole 79, Acholi 48, Lango 35, Bunyoro 26, and none elsewhere. West Nile loses 435 children, all from refugee-settlement clusters, so its regional prevalence describes host communities only. The two unverified clusters are in Lango and Acholi.
+- The DHS weights were designed for the full sample. Any weighted figure from this dataset describes the non-refugee population of the 316 located clusters. Whether regional prevalence is computed on the subset directly, or as a subpopulation within the full design, is a step 4 method choice.
 
-The superseded version of the dataset had 7,053 children × 31 columns (no `has_location`, `ALT_GPS` still present): outcome negative 6,269, positive 784; missing `hv253` 41 and `ALT_GPS` 968.
+Analysis dataset (`Code/outputs/data/analysis.parquet`): 7,053 children, 4,574 households, 316 clusters, 31 columns. `has_location` is no longer needed and is not carried. Outcome `hml32`: negative 6,269, positive 784. The only missing values are `hv253` (41, IRS "don't know"). `ALT_DEM`, the coordinates and all nine environmental columns are complete.
+
+**Missing data: left missing, nothing imputed.** Taken by the user. The 41 missing `hv253` values are the children whose household did not know whether it was sprayed. How the model handles them is a modelling choice, left to step 4: drop the 41, keep a separate "don't know" category, or use an estimator that accepts missing values.
+
+Scope history, all decided by the user. Versions 1 and 2 are superseded.
+
+1. *Superseded (2026-11-12):* children without a location dropped, giving 7,053 children × 31 columns (with `ALT_GPS`, without `hv022`).
+2. *Superseded (2026-11-12, reversing 1):* all 7,780 kept with a `has_location` flag. Refugee children were to enter regional prevalence but not the factor analysis. Reason given then: regional prevalence and its weights cover them, and dropping them leaves West Nile describing only its host communities. Dataset: 7,780 × 32.
+3. *Current (2026-12-07, reversing 2):* dropped from the whole analysis, so that every result uses one sample. Before → after: 7,780 × 32 → 7,053 × 31; outcome positives 883 → 784.
 
 ### Decisions
 
-Taken: survey round (2018–19 only); spatial unit (region; no district file); outcome (`hml32`); net variable (`hml19`); age variable (`hml16a`; `hv105` dropped); survey design variables (`hv005`, `hv022`; `hv001` as PSU); IRS "don't know" set to missing; GPS placeholders set to missing; altitude (`ALT_DEM` only); environmental data (all nine columns of the nine-column export); all 7,780 children kept with `has_location`; missing values left missing; old two-column export to trash; region shapefile publisher accepted as unknown; stray `UGGE7IFL.shp` copy kept. Superseded: "the environmental export of record is the two-column `Uganda_Malaria_Env_Full-new.csv`" (that file was overwritten); "children without a location are dropped" (reversed).
+Taken: survey round (2018–19 only); spatial unit (region; no district file); outcome (`hml32`); net variable (`hml19`); age variable (`hml16a`; `hv105` dropped); survey design variables (`hv005`, `hv022`; `hv001` as PSU); IRS "don't know" set to missing; GPS placeholders set to missing; altitude (`ALT_DEM` only); environmental data (all nine columns of the nine-column export); children without a location dropped from the whole analysis (727); missing values left missing; old two-column export to trash; region shapefile publisher accepted as unknown; stray `UGGE7IFL.shp` copy kept. Superseded: "the environmental export of record is the two-column `Uganda_Malaria_Env_Full-new.csv`" (that file was overwritten); "all 7,780 children kept with `has_location`" (reversed on 2026-12-07).
 
 Outstanding housekeeping (no bearing on the data used): the old two-column export is still to be moved to trash. The Obsidian CLI is not enabled in this vault, so the file was not moved by script, and no script reads it.
 
 ## Research Question
 
-*Written in step 2, before anything is tested. Three parts: `Discussion` — how the question was arrived at and what was ruled out; `Question` — the single main thing being asked; `Sub-questions` — the separately answerable parts, each naming its variables and what would count as an answer either way.*
+*Written in step 2, on 2026-11-12, before anything was tested. No statistic, plot or relationship between variables was computed in arriving at it.*
+
+### Discussion
+
+**Where it came from.** The project brief set three objectives: build a machine learning model to identify malaria risk factors, forecast malaria outbreaks across Uganda, and analyse spatio-temporal transmission patterns. Asked for a research question, the user described the plan in their own words:
+
+> I have a dataset (Malaria dataset) that has variables that were collected that some how are associated with malaria. So i want to use ML techniques (I want to compare like 3 ML models: Logistic Regression as a baseline, Random forest, and XGBoost) identify which on is the best performing model, then identify what features are most influenctial, then select like the top 4 features from the best performing model, and use them as a basis to do the malaria disease modeling models and compute compartmental models, then visualize what regions in Uganda had a high prevalence or risk.
+
+Three simpler candidate questions were proposed first: factors linked to malaria, regional prevalence, and "what if" transmission scenarios. The user's plan covers all three, and the framing below followed the plan's order. The plan was later narrowed to two sub-questions, the factors and regional prevalence, as recorded below.
+
+**What was considered and ruled out, or narrowed:**
+
+- **Compartmental model (former sub-question 3): dropped.** Decision by the user, 2026-12-07. Claude had recommended accepting the model's reliance on published mosquito and transmission parameters, with four safeguards; the user found the recommendations good but dropped the sub-question. The safeguards were: a small Ross–Macdonald model; parameter ranges, not single values; one parameter per region fitted to observed prevalence; results described as scenarios. The project now has no transmission model and no "what if" scenarios. The bullets below on the human–mosquito model, odds ratios feeding it, and the rule for entering it are superseded with it and kept as the record. The top-4 selection existed to feed that model, so sub-question 1 now reports every factor's ranking and odds ratio, with no cut-off.
+- **Forecasting outbreaks: ruled out.** The data is one survey, with fieldwork in December 2018 and January 2019, so it holds no change over time to forecast from. The compartmental model was first adopted for "what if" scenarios in its place, and has since been dropped (above).
+- **"Influential" means most strongly associated, not causal.** A factor ranks highly when its adjusted association with infection is strong, not when it causes infection. For example, net use may rank highly partly because nets are distributed where malaria is already common. The questions use "associated with".
+- **Logistic regression only.** Decision by the user. It supersedes the plan, recorded first, to compare logistic regression, random forest and XGBoost and rank factors with the best of them; that plan is kept below, marked superseded. One model now both ranks the factors and gives their odds ratios, so the ranking and the effect sizes cannot disagree.
+  - Cost: logistic regression finds a non-linear pattern only if it is written into the model by hand. An example would be malaria peaking at moderate rainfall. There is no comparison with tree-based methods.
+  - The measure used to rank factors is a step 4 decision, fixed before fitting. Candidates include the size of the odds ratio on a common scale, and how much the model's fit worsens when a factor is removed.
+- **Features excluded from the logistic regression:** `hml35` (the RDT result, a second test of the same infection, which would leak the answer); identifiers and survey design (`hv001`, `hv002`, `hvidx`, `hv005`, `hv008`, `hv022`); region `hv024`; and coordinates `LATNUM`, `LONGNUM`. Region and coordinates are excluded so that the later regional comparison does not rest on a model that has learnt "which region" directly. Urban/rural `hv025` is kept, as an established risk factor whose inclusion is not circular in the same way.
+- *Superseded with the compartmental model:* **A people-only SEIR model: ruled out in favour of a human–mosquito model.** A people-only model treats malaria as passing directly between people, so nets, housing and climate could only act through one transmission rate. The chosen model has human compartments (susceptible, exposed, infectious, recovered) and mosquito compartments (susceptible, exposed, infectious). Each factor then has a natural place: nets and housing change biting, rainfall changes mosquito numbers, and temperature changes mosquito survival and parasite development. This is the Ross–Macdonald family of models; Olasupo et al. (2026, preprint) is a recent example calibrated to DHS/MIS prevalence.
+- *Superseded with the compartmental model:* **Odds ratios, not importance scores, feed the compartmental model.** A feature importance score is not an effect size. The size of each selected factor's association is its adjusted odds ratio from the logistic regression; adjusted means estimated with the other features in the model. How odds ratios become compartmental-model parameters is a step 4 method decision. The working plan is to adjust the relevant rate (biting, mosquito density) in each region until the model reproduces the observed odds ratio, with base parameters taken from the literature.
+- *Superseded with the compartmental model:* **Rule for which factors enter the compartmental model (agreed before any result).** Of the top 4 features in the logistic regression's ranking, a feature enters only if:
+  1. the literature gives it a route into a transmission parameter; and
+  2. its adjusted odds ratio is statistically significant, with a 95% confidence interval excluding 1 and standard errors that allow for clustering by survey cluster.
+
+  Features failing either test are dropped, not replaced by lower-ranked ones, so fewer than 4 may enter.
+  - Established routes: net use (Le Menach et al., 2007), rainfall and temperature (Parham & Michael, 2010), and housing through mosquito house entry. Tusting et al. (2015, 2017) state the house-entry mechanism and give survey-based effect sizes. No checked source was found for a transmission model with a house-entry parameter.
+  - No route found in the sources read: age (acts through immunity, needs an age-structured model), sex, wealth index (acts through housing, nets and treatment), altitude (acts through temperature), NDVI, EVI and soil moisture. Indoor residual spraying plausibly acts on indoor mosquito survival, but no modelling source has yet been opened for it.
+- **The map:** the observed weighted prevalence by region (sub-question 2). Superseded: prevalence shown beside the compartmental model's regional result as "risk". With the model dropped, the main question now asks about prevalence only, not "prevalence and risk".
+
+**Prior work found.** The searches found no study that ranks risk factors with machine learning and then carries them into a compartmental model. Ashaolu et al. (2025) compared logistic regression (as baseline), decision tree, random forest and gradient boosting for malaria in 693 children under five in Nigerian displacement camps. They ranked predictors by importance, with no transmission model. Onimisi (2025, preprint) combined DHS/MIS data with rainfall and vegetation indices for machine learning in Nigeria, also with no transmission model. Olasupo et al. (2026, preprint) calibrated a human–mosquito compartmental model to DHS/MIS prevalence, entering bed-net use as a reduction in biting and mosquito survival, with no machine learning. A limited search cannot show that the combination has never been done.
+
+**What the data can support:**
+
+- **Both sub-questions** use the same 7,053 children: those in the 316 clusters with a location. The 727 without one were dropped from the whole analysis ("for clean work", user, 2026-12-07); 674 of them are in refugee settlements. The results therefore describe the non-refugee population of Uganda.
+- **Sub-question 1.** Every feature is complete except `hv253` (41 missing). The outcome `hml32` is a microscopy measurement. Children in one cluster share their environmental values and are not independent. The confidence intervals therefore have to allow for clustering, or they will be too narrow.
+- **Sub-question 2** uses the weight `hv005`, strata `hv022` and clusters `hv001`. The survey was designed to give regional estimates; about 20 clusters per region limits how precisely each region is estimated. West Nile lost 435 children from refugee-settlement clusters, so its figure describes host communities only.
+- *Superseded:* sub-question 3 would have drawn most of its parameters from the literature, with the data supplying regional prevalence and odds ratios. Before the scope change, sub-question 2 would have used all 7,780 children, and the factors in sub-question 1 only the 7,053.
+
+### Question
+
+Which factors are most strongly associated with malaria infection in children under five in Uganda, and which regions have the highest malaria prevalence?
+
+*Superseded wordings, in order:*
+- *"Which child, household and environmental factors best predict malaria infection…" (before the switch to logistic regression only);*
+- *"Which child, household and environmental factors are most strongly associated…" (shortened to "factors" at the user's request);*
+- *"…which regions carry the highest prevalence and risk, and how might that risk change if those factors changed?" (before the compartmental model was dropped).*
+
+*The factors considered are unchanged and listed under sub-question 1.*
+
+### Sub-questions
+
+1. **Which factors are most strongly associated with malaria infection, and how large is each association?**
+   - Model: logistic regression.
+   - Outcome: `hml32` (microscopy, 0/1).
+   - Features: `hml16a` (age), `hv104` (sex), `hml19` (slept under a treated net), `hv253` (IRS), `hv270` (wealth quintile), `hv213`, `hv214`, `hv215` (floor, wall, roof), `hv025` (urban/rural), `ALT_DEM` (altitude), `precip_lag1`, `precip_lag2`, `temp_day_lag1`, `temp_day_lag2`, `temp_night_lag1`, `temp_night_lag2`, `ndvi_lag1`, `evi_lag1`, `soil_moisture`.
+   - Sample: the 7,053 children in the analysis dataset.
+   - Answer: each feature's adjusted odds ratio with a 95% confidence interval allowing for clustering, and the features ranked by a measure fixed in step 4 before fitting. Either some factors have intervals excluding 1, or none do.
+2. **How does malaria prevalence among children under five differ across Uganda's regions?**
+   - Variables: `hml32`, `hv024`, with `hv005`, `hv022`, `hv001` for the survey design.
+   - Sample: the same 7,053 children.
+   - Answer: the weighted prevalence of each of the 15 regions, with a 95% confidence interval, mapped. Either some regions differ beyond their intervals, or none do.
+
+*Superseded (2026-12-07): a third sub-question, "In a human–mosquito compartmental model calibrated to each region's prevalence, how would malaria change under 'what if' changes to the selected factors?", dropped by the user. Sub-question 1 then also took the top 4 factors to feed that model.*
+
+*Superseded: the first framing had four sub-questions. Sub-question 1 asked which of logistic regression (baseline), random forest and XGBoost best predicts infection on children from clusters not used in training, with logistic regression taken as best if the three could not be told apart. Sub-question 2 asked which features are most influential in the best model, with odds ratios from logistic regression. The user replaced both with the single logistic regression sub-question above.*
+
+### Hypotheses
+
+One null/alternative pair per sub-question, adopted by the user on 2026-12-07 before anything was tested. They were drafted by Claude for the summary PDF.
+
+1. H<sub>0</sub>: None of the factors is associated with malaria infection in children under five (every adjusted odds ratio equals 1).
+   H<sub>1</sub>: At least one factor is associated with malaria infection in children under five (at least one adjusted odds ratio differs from 1).
+2. H<sub>0</sub>: Malaria prevalence among children under five is the same in every region of Uganda.
+   H<sub>1</sub>: Malaria prevalence among children under five differs between at least two regions of Uganda.
+Both are statistical hypotheses, tested on the survey data.
+
+*Superseded (2026-12-07), with sub-question 3: a third pair. H<sub>0</sub>: changing the selected factors in the transmission model changes modelled prevalence by the same amount in every region. H<sub>1</sub>: it changes it by different amounts in different regions.*
 
 ## Analysis
 
@@ -220,6 +297,13 @@ Outstanding housekeeping (no bearing on the data used): the old two-column expor
 | 8 | The user decided on: all nine environmental columns; dropping children without a location; the old export to trash; keeping the stray `.shp` copy; region shapefile publisher unknown. Built merge 3 (environmental columns, all matched, 7,780 × 31) and dropped the 727 children without coordinates or environmental values: 674 refugee-settlement, 53 unverified-location. Before → after: 7,780 → 7,053 children, 4,991 → 4,574 households, 340 → 316 clusters; outcome positives 883 → 784. Reduced the old export's description in `Data Summary` to a note. The move to trash was blocked: the Obsidian CLI is not enabled, and the file was not moved by shell. Made `01_describe_sources.py` and `01b_describe_env_new.py` skip the old file once it is gone. Re-ran merges 1–3 in order. | `Code/04_merge_env.py`; `Code/outputs/data/analysis.*` |
 | 9 | Explained to the user what the 727 dropped children were and how survey weights bear on each stage of their plan. Checked that `hv021` (PSU) equals `hv001` for every person, and the cluster weight range (0.08–15.50). The user then decided to: reverse the drop and keep all 7,780 children with a `has_location` flag; add the stratum `hv022`; use `ALT_DEM` for altitude and not carry `ALT_GPS`; leave missing values missing. Rebuilt merges 1–3. Before → after: analysis dataset 7,053 × 31 → 7,780 × 32 (4,574 → 4,991 households, 316 → 340 clusters, outcome positives 784 → 883). Merge 1 went 17 → 18 columns and merge 2 22 → 23. With `has_location` = 1, the only missing values are `hv253` (41). The earlier drop is kept in `Data Summary`, marked superseded. | `Code/02_merge_pr_hr.py`, `Code/04_merge_env.py`; `Code/outputs/data/analysis.*` |
 | 10 | Step 1 closed by the user. With the variable set settled, removed from `Data Summary` the descriptions of PR and HR variables not in the analysis dataset, leaving a one-line list of their names. The descriptions of the selected variables were rewritten to match the analysis dataset. Never discussed and left as they are: no further variables from the brief were added. | `Appendix.md` |
+| 11 | Step 2. Framed the research question from the user's plan: model comparison → feature ranking with adjusted odds ratios → regional prevalence → human–mosquito compartmental model with "what if" scenarios. Agreed with the user:<br>• forecasting dropped for scenarios;<br>• "influential" read as predictive;<br>• features exclude `hml35`, IDs, design variables, region and coordinates, and keep `hv025`;<br>• a human–mosquito model, not people-only;<br>• odds ratios from logistic regression as effect sizes;<br>• a factor enters the compartmental model only with a literature route and a significant odds ratio, with fewer than 4 allowed;<br>• the map shows observed prevalence beside the model result.<br>Added by Claude and flagged for confirmation: if the three models cannot be told apart, logistic regression is taken as best.<br>Literature, searched through Europe PMC because PubMed Central and Springer blocked scripted access:<br>• read in full text, in part: Ashaolu et al. (2025), Tusting et al. (2015);<br>• read as abstract only: Tusting et al. (2017), Le Menach et al. (2007), Parham & Michael (2010);<br>• read mostly in full by a fetch agent: Olasupo et al. (2026, preprint), Onimisi (2025, preprint).<br>Not opened and not cited: Jatta et al. on house design and mosquito entry; the Zambian thatch/metal-roof study; Mordecai et al. (2013).<br>All reference links checked to resolve. The research questions were written into the `Introduction` of `Report.md`, with the background placeholder first. Nothing was tested. | `Appendix.md` → Research Question, References; `Report.md` → Introduction |
+| 12 | At the user's request, produced a one-page project summary PDF in the format they specified. Contents: title, name, introduction, research question, objectives, hypotheses, data summary table. Title chosen by the user: "Predicting Malaria in Children Under Five in Uganda and Simulating Regional Transmission". It is a working title only; `Report.md` keeps its placeholder until step 6. The four hypotheses were drafted by Claude for the summary and have not been agreed into `Research Question`. The objectives restate the agreed sub-questions, replacing the brief's "forecast malaria outbreaks". Added `reportlab` 5.1.0. Nothing was computed from the data. | `Code/05_project_summary_pdf.py`; `Code/outputs/summary/Project_Summary.pdf` |
+| 13 | The user clarified that the intended design is logistic regression only, not a comparison of three models. Superseded in `Research Question`: sub-question 1 (logistic regression vs random forest vs XGBoost, with Claude's tie-break rule) and sub-question 2 (ranking within the best model). Both are replaced by one sub-question: which factors are most strongly associated with infection in a logistic regression, and how large each association is. The ranking measure is to be fixed in step 4 before fitting. Sub-questions renumbered 4 → 3. The main question now reads "most strongly associated with" in place of "best predict"; the old wording is kept, marked superseded. In `Report.md`, the `Introduction` was rewritten for one model and the list renumbered, with no note of the change. The summary PDF was regenerated with three specific objectives and three hypotheses. The working title still begins "Predicting". | `Appendix.md` → Research Question; `Report.md` → Introduction; `Code/outputs/summary/Project_Summary.pdf` |
+| 14 | Summary PDF edited at the user's request. Specific objective 1 now reads "To identify factors most strongly associated with malaria infection…", without "child, household and environmental". The three hypotheses are now null/alternative pairs: (1) every adjusted odds ratio equals 1 vs at least one differs; (2) prevalence is equal in every region vs differs between at least two; (3) the modelled change under the scenarios is the same in every region vs differs. The pairs were drafted by Claude and are not yet in `Research Question`. | `Code/05_project_summary_pdf.py`; `Code/outputs/summary/Project_Summary.pdf` |
+| 15 | At the user's request, "child, household and environmental factors" shortened to "factors" in the research question, hypothesis 1 and the introduction. The introduction's first sentence now reads "…a child's risk is linked to many factors". Applied to the summary PDF, and, so that the documents agree, to the main question and sub-question 1 in `Research Question` and sub-question 1 in the `Report.md` `Introduction`. The old wording is kept in `Research Question`, marked superseded. The factors considered are unchanged. Left as they are: the `Report.md` `Introduction` paragraph listing the child, household and surroundings characteristics, which describes the data rather than using the phrase; and the PDF's data-group labels (Child, Household, Environmental). A text check of the PDF confirms the phrase is gone. | `Code/05_project_summary_pdf.py`; `Code/outputs/summary/Project_Summary.pdf`; `Appendix.md`; `Report.md` |
+| 16 | The user returned briefly to step 1 for a summary of what it covered; nothing in step 1 was changed. Back in step 2, the user adopted the three null/alternative hypothesis pairs into `Research Question`, worded as in the summary PDF. A note was added that hypothesis 3 concerns a deterministic model and is judged across parameter values, not tested with a p-value. | `Appendix.md` → Research Question → Hypotheses |
+| 17 | Three changes by the user on 2026-12-07.<br>(1) Sub-question 3 dropped: the human–mosquito compartmental model and its "what if" scenarios. The user found Claude's four safeguards for relying on published parameters good, but chose to drop the sub-question. Superseded with it, and kept in `Research Question`: the model's design bullets, the entry rule, hypothesis 3, and the top-4 cut-off in sub-question 1. Main question before → after: "…which regions carry the highest prevalence and risk, and how might that risk change if those factors changed?" → "…and which regions have the highest malaria prevalence?".<br>(2) Step 1 scope changed: all 727 children without a location (674 refugee-settlement, 53 in unverified clusters 172 and 208) dropped from the whole analysis, "for clean work". This reverses the 2026-11-12 decision to keep them with a `has_location` flag; the history is kept in `Data Summary`. Rebuilt merges 1–3. Analysis dataset before → after: 7,780 × 32 → 7,053 × 31 (4,991 → 4,574 households, 340 → 316 clusters, 16 → 15 strata). Outcome positives 883 → 784. Remaining missing: `hv253` 41. Sub-question 2 now uses the same 7,053 children, so West Nile's prevalence covers host communities only.<br>(3) Summary PDF retitled "Risk Factors and Regional Prevalence of Malaria in Children Under Five in Uganda" (chosen by the user). Regenerated with two objectives and two hypotheses; still one page.<br>In `Report.md`, the `Introduction` lost its transmission-model text and third question, with no note of the change. | `Code/04_merge_env.py`; `Code/outputs/data/analysis.*`; `Appendix.md` → Data Summary, Research Question; `Report.md` → Introduction; `Code/05_project_summary_pdf.py`; `Code/outputs/summary/Project_Summary.pdf` |
 
 ## Code Summary
 
@@ -229,12 +313,25 @@ Outstanding housekeeping (no bearing on the data used): the old two-column expor
 | `Code/01b_describe_env_new.py` | Step 1 description of the nine-column Earth Engine export: structure, keys and coordinates against the uploaded points, ranges, which rows are missing, constancy within cluster-month, and a check that its monthly rainfall totals match the old file's two-month daily mean × 61 days. Run with `cd Code && uv run python 01b_describe_env_new.py`. No parameters or seeds. | `Attachments/Uganda_Malaria_Env_Full-new.csv`, `Uganda_Malaria_Env_Full.csv`, `malaria_points_for_gee.csv`, `UGGE7IFL/UGGE7IFL.shp` | `Code/outputs/01_describe/describe_env_new.txt` |
 | `Code/02_merge_pr_hr.py` | Merge 1 of the analysis dataset. Keeps PR children with `hml32` ∈ {0, 1}, selects the agreed PR and HR columns, and left-joins HR on `hv001`, `hv002` (validated many-to-one, asserts every child matches). Keeps DHS numeric codes, except `hv253` = 8 → missing. Run with `cd Code && uv run python 02_merge_pr_hr.py`. No parameters or seeds. | `Attachments/UGPR7IFL.DTA`, `UGHR7IFL.DTA` | `Code/outputs/data/01_pr_hr.parquet` (used by the next merge), `01_pr_hr.csv` (same, for inspection), `01_pr_hr_log.txt` (row counts) |
 | `Code/03_merge_gps.py` | Merge 2. Left-joins the GPS cluster table on `hv001` = `DHSCLUST` (validated many-to-one, asserts every child matches). Adds `LATNUM`, `LONGNUM`, `ALT_GPS`, `ALT_DEM`, `SOURCE`. Sets (0, 0) coordinates and 9999 altitudes to missing at cluster level before joining. Run with `cd Code && uv run python 03_merge_gps.py`, after `02_merge_pr_hr.py`. No parameters or seeds. | `Code/outputs/data/01_pr_hr.parquet`, `Attachments/UGGE7IFL/UGGE7IFL.shp` | `Code/outputs/data/02_pr_hr_ge.parquet`, `02_pr_hr_ge.csv`, `02_pr_hr_ge_log.txt` |
-| `Code/04_merge_env.py` | Merge 3. Left-joins all nine environmental columns on `hv001`, `hv002`, `hvidx` (validated one-to-one, asserts every child matches). Drops `ALT_GPS`. Adds `has_location` (1 = cluster has coordinates), after asserting that the children without coordinates are exactly those without environmental values. Keeps all 7,780 children. Logs missing values for all children and for `has_location` = 1. Run with `cd Code && uv run python 04_merge_env.py`, after `03_merge_gps.py`. No parameters or seeds. | `Code/outputs/data/02_pr_hr_ge.parquet`, `Attachments/Uganda_Malaria_Env_Full-new.csv` | `Code/outputs/data/analysis.parquet` (the analysis dataset), `analysis.csv`, `analysis_log.txt` |
+| `Code/04_merge_env.py` | Merge 3. Left-joins all nine environmental columns on `hv001`, `hv002`, `hvidx` (validated one-to-one, asserts every child matches). Drops `ALT_GPS`. Asserts that the children without coordinates are exactly those without environmental values, then drops them (727), leaving 7,053. Logs what was dropped by source, residence and region, and the missing values that remain. Run with `cd Code && uv run python 04_merge_env.py`, after `03_merge_gps.py`. No parameters or seeds. | `Code/outputs/data/02_pr_hr_ge.parquet`, `Attachments/Uganda_Malaria_Env_Full-new.csv` | `Code/outputs/data/analysis.parquet` (the analysis dataset), `analysis.csv`, `analysis_log.txt` |
+| `Code/05_project_summary_pdf.py` | One-page project summary PDF, requested by the user: title, name, brief introduction, research question, objectives, hypotheses, data summary table. Text is set in the script and follows `Research Question`; it reads no data. Fails if the PDF is not exactly one page. Run with `cd Code && uv run python 05_project_summary_pdf.py`. | none | `Code/outputs/summary/Project_Summary.pdf` |
 
 Full rebuild, in order: `cd Code && uv run python 02_merge_pr_hr.py && uv run python 03_merge_gps.py && uv run python 04_merge_env.py`. The DHS files and every row-level output are kept out of version control (see `Attachments/SOURCE.md`), so a fresh clone needs the source files placed in `Attachments/` first.
 
-Packages beyond the template: `geopandas` 1.2.0 (reads the shapefiles; brings `pyogrio` 0.13.0, `shapely` 2.2.0, `pyproj` 3.8.0). Interpreter: Python 3.12.16.
+Packages beyond the template: `geopandas` 1.2.0 (reads the shapefiles; brings `pyogrio` 0.13.0, `shapely` 2.2.0, `pyproj` 3.8.0); `reportlab` 5.1.0 (writes the summary PDF, `05_project_summary_pdf.py`). Interpreter: Python 3.12.16.
 
 ## References
 
-*Added as sources are cited. Always the last section.*
+Ashaolu, J.O., Akanji, T.S., Ayansola, V.I., Olawale-Succes, O.O., Sunday, A.J. and Some, S.Y.M. (2025). [From risk factors to predictive modelling: applying machine learning to childhood malaria surveillance in resource-limited settings](https://doi.org/10.1186/s12879-025-12116-6). *BMC Infectious Diseases*, 25, 1693.
+
+Le Menach, A., Takala, S., McKenzie, F.E., Perisse, A., Harris, A., Flahault, A. and Smith, D.L. (2007). [An elaborated feeding cycle model for reductions in vectorial capacity of night-biting mosquitoes by insecticide-treated nets](https://doi.org/10.1186/1475-2875-6-10). *Malaria Journal*, 6, 10.
+
+Olasupo, I.I., Bakare, E.A. and Salaudeen, L.O. (2026). [Modelling the role of human and vector behavioural patterns on the persistent transmission of *Plasmodium falciparum* malaria in Nigeria](https://www.medrxiv.org/content/10.64898/2026.02.13.26346196v1). *medRxiv* preprint, not peer-reviewed. doi:10.64898/2026.02.13.26346196.
+
+Onimisi, D. (2025). [Integrating DHS/MIS biomarkers with 34 years of CHIRPS-NDVI climate data for malaria risk prediction in Nigeria: a machine learning and spatial mapping approach](https://www.medrxiv.org/content/10.64898/2025.12.14.25342244v1). *medRxiv* preprint, not peer-reviewed. doi:10.64898/2025.12.14.25342244.
+
+Parham, P.E. and Michael, E. (2010). [Modeling the effects of weather and climate change on malaria transmission](https://doi.org/10.1289/ehp.0901256). *Environmental Health Perspectives*, 118(5), 620–626.
+
+Tusting, L.S., Ippolito, M.M., Willey, B.A., Kleinschmidt, I., Dorsey, G., Gosling, R.D. and Lindsay, S.W. (2015). [The evidence for improving housing to reduce malaria: a systematic review and meta-analysis](https://doi.org/10.1186/s12936-015-0724-1). *Malaria Journal*, 14, 209.
+
+Tusting, L.S., Bottomley, C., Gibson, H., Kleinschmidt, I., Tatem, A.J., Lindsay, S.W. and Gething, P.W. (2017). [Housing improvements and malaria risk in sub-Saharan Africa: a multi-country analysis of survey data](https://doi.org/10.1371/journal.pmed.1002234). *PLOS Medicine*, 14(2), e1002234.

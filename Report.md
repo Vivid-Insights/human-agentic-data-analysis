@@ -8,7 +8,14 @@
 
 ## Introduction
 
-*Background written in step 6; the research questions go in at the end of step 2, before anything is tested.*
+*Background and prior literature to be added later.*
+
+We look at malaria infection in children under five in Uganda, as found by microscopy of a blood smear in the 2018–19 Uganda Malaria Indicator Survey. Each tested child is linked to three sets of characteristics. For the child: age, sex, and whether they slept under an insecticide-treated net. For the household: wealth, the materials of the floor, walls and roof, whether the dwelling had been sprayed against mosquitoes, and urban or rural residence. For the surroundings of the survey cluster: rainfall, day and night land surface temperature, vegetation, soil moisture and altitude. The environmental measures come from satellite products for the one or two months before the interview.
+
+The questions we look at here are of association rather than cause. We fit a logistic regression of infection on all of these characteristics together. This gives each factor's odds ratio adjusted for the others, and we rank the factors by the strength of their association. We also estimate malaria prevalence in each of Uganda's 15 regions, using the survey's sampling weights, and map it.
+
+1. Which factors are most strongly associated with malaria infection in children under five, and how large is each association?
+2. How does malaria prevalence among children under five differ across Uganda's regions?
 
 ## Methods
 
