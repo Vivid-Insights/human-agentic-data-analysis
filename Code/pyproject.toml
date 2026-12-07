@@ -31,6 +31,7 @@ dependencies = [
     # Reads an exported PDF back so step 8 can check it; see 16_export_report.py
     "pypdf>=6.19.0",
     "geopandas>=1.2.0",
+    "reportlab>=5.1.0",
 ]
 
 [tool.uv]
