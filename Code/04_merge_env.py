@@ -16,6 +16,9 @@ Choices (agreed with the user, recorded in Appendix.md > Data Summary):
   the children without environmental values, so every analysis uses one sample.
   (History: first dropped; then kept with a has_location flag; dropped again 2026-12-07.)
 - Altitude: ALT_DEM only. ALT_GPS is not carried into the analysis dataset.
+- Housing grouped (user, 2026-12-07): floor_finished, wall_finished, roof_finished = 1 if the
+  DHS code is in the 30s ("finished"), 0 if in the 10s or 20s ("natural" or "rudimentary"),
+  missing if 96 ("other"). The original codes hv213, hv214, hv215 are kept alongside.
 """
 
 from __future__ import annotations
@@ -34,6 +37,7 @@ DATA = CODE / "outputs" / "data"
 KEY = ["hv001", "hv002", "hvidx"]
 ENV = ["precip_lag1", "precip_lag2", "temp_day_lag1", "temp_night_lag1", "temp_day_lag2",
        "temp_night_lag2", "ndvi_lag1", "evi_lag1", "soil_moisture"]
+HOUSING = {"hv213": "floor_finished", "hv214": "wall_finished", "hv215": "roof_finished"}
 
 
 def missing(df: pd.DataFrame) -> str:
@@ -65,6 +69,21 @@ def main() -> None:
     print("dropped children by region hv024:", dropped["hv024"].value_counts().sort_index().to_dict())
 
     a = m[~no_loc].reset_index(drop=True)
+
+    # Housing: DHS first digit 1 natural, 2 rudimentary, 3 finished; 96 other -> missing
+    print("\nhousing grouping (children in the analysis dataset):")
+    for src, new in HOUSING.items():
+        code = a[src]
+        unexpected = sorted(set(code.dropna().astype(int)) - set(range(10, 40)) - {96})
+        assert not unexpected, f"{src} has codes outside 10-39 and 96: {unexpected}"
+        grouped = pd.Series(pd.NA, index=a.index, dtype="Int64")
+        grouped[code.between(10, 29)] = 0
+        grouped[code.between(30, 39)] = 1
+        a[new] = grouped
+        cls = pd.cut(code, [9, 19, 29, 39, 99], labels=["natural", "rudimentary", "finished", "other (96)"])
+        print(f"  {src} -> {new}: by DHS class {cls.value_counts().reindex(cls.cat.categories).to_dict()}; "
+              f"{new} = {a[new].value_counts(dropna=False).sort_index().to_dict()}")
+
     print(f"\nanalysis dataset: {a.shape[0]:,} rows x {a.shape[1]} columns; "
           f"{a[['hv001','hv002']].drop_duplicates().shape[0]:,} households; {a['hv001'].nunique()} clusters")
     print("hv025 (1 urban, 2 rural):", a["hv025"].value_counts().sort_index().to_dict())
