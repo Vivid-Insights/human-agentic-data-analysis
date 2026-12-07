@@ -1,0 +1,12 @@
+# Binary files: never convert line endings or diff as text.
+# Some PDF writers (e.g. reportlab) emit plain-ASCII PDFs that git's heuristic
+# takes for text; with core.autocrlf=true a checkout then rewrites LF as CRLF
+# and corrupts the file's byte offsets. Mark them binary explicitly.
+*.pdf     binary
+*.png     binary
+*.jpg     binary
+*.jpeg    binary
+*.docx    binary
+*.xlsx    binary
+*.xls     binary
+*.parquet binary
