@@ -1,0 +1,47 @@
+analysis dataset: 7,053 rows x 34 columns
+
+hv001            range 1 .. 320               missing    0  clean
+hv002            range 1 .. 623               missing    0  clean
+hvidx            range 2 .. 35                missing    0  clean
+hv005            range 83719 .. 15500835      missing    0  clean
+hv008            range 1428 .. 1429           missing    0  clean
+hv022            range 1 .. 15                missing    0  clean
+hv104            range 1 .. 2                 missing    0  clean
+hv024            range 1 .. 15                missing    0  clean
+hv025            range 1 .. 2                 missing    0  clean
+hml32            range 0 .. 1                 missing    0  clean
+hml35            range 0 .. 1                 missing    0  clean
+hml16a           range 0 .. 59                missing    0  clean
+hml19            range 0 .. 1                 missing    0  clean
+hv270            range 1 .. 5                 missing    0  clean
+hv213            range 11 .. 37               missing    0  clean
+hv214            range 12 .. 96               missing    0  codes labelled as non-answers {np.int64(96): 'other'} counts {np.int64(96): 4}
+hv215            range 11 .. 36               missing    0  clean
+hv253            range 0 .. 1                 missing   41  clean
+LATNUM           range -1.364224 .. 3.569457  missing    0  clean
+LONGNUM          range 29.623101 .. 34.922291 missing    0  clean
+ALT_DEM          range 619.0 .. 2282.0        missing    0  clean
+SOURCE           non-numeric (str); values: ['GPS']
+evi_lag1         range 0.1523661142676768 .. 0.6149156457215031 missing    0  clean
+ndvi_lag1        range 0.2897592843631778 .. 0.8613329129886509 missing    0  clean
+precip_lag1      range 7.380457639694214 .. 205.21488479762536 missing    0  clean
+precip_lag2      range 7.247196972069496 .. 215.43579553724535 missing    0  clean
+soil_moisture    range 0.0749706862356048 .. 0.3818018980623611 missing    0  clean
+temp_day_lag1    range 18.488687283054624 .. 41.00540154018631 missing    0  clean
+temp_day_lag2    range 18.27251382883968 .. 42.544489457442985 missing    0  clean
+temp_night_lag1  range 9.618712729821906 .. 22.155453022033967 missing    0  clean
+temp_night_lag2  range 9.2841167560745 .. 21.8979585732278 missing    0  clean
+floor_finished   range 0 .. 1                 missing    0  clean
+wall_finished    range 0 .. 1                 missing    4  clean
+roof_finished    range 0 .. 1                 missing    0  clean
+
+columns with a finding: 1
+
+label sets checked (code: label) for the coded predictors:
+  hv104  'sex of household member': {np.int32(1): 'male', np.int32(2): 'female'}
+  hml19  'person slept under an ever-treated net': {np.int32(0): 'no', np.int32(1): 'yes'}
+  hv253  'has dwelling been sprayed against mosquitoes in last 12 months': {np.int32(0): 'no', np.int32(1): 'yes', np.int32(8): "don't know"}
+  hv270  'wealth index combined': {np.int32(1): 'poorest', np.int32(2): 'poorer', np.int32(3): 'middle', np.int32(4): 'richer', np.int32(5): 'richest'}
+  hv025  'type of place of residence': {np.int32(1): 'urban', np.int32(2): 'rural', np.int32(3): 'refugee'}
+  hml32  'final result of malaria from blood smear test': {np.int32(0): 'negative', np.int32(1): 'positive', np.int32(6): 'test undetermined', np.int32(7): 'sample not found in lab database'}
+  hml35  'result of malaria rapid test': {np.int32(0): 'negative', np.int32(1): 'positive'}

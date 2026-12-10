@@ -1,0 +1,25 @@
+factor,column,code,category,group,children,positive,pct_positive
+Age (months),age_band,0,0–11,child,1408,62,4.403409090909091
+Age (months),age_band,1,12–23,child,1352,109,8.062130177514792
+Age (months),age_band,2,24–35,child,1396,184,13.18051575931232
+Age (months),age_band,3,36–47,child,1451,202,13.921433494141972
+Age (months),age_band,4,48–59,child,1446,227,15.6984785615491
+Sex,hv104,1,Male,child,3603,392,10.879822370247016
+Sex,hv104,2,Female,child,3450,392,11.36231884057971
+Slept under a treated net,hml19,0,No,child,2769,412,14.879017695919107
+Slept under a treated net,hml19,1,Yes,child,4284,372,8.683473389355742
+Dwelling sprayed (IRS),hv253,0,No,household,5998,736,12.270756918972992
+Dwelling sprayed (IRS),hv253,1,Yes,household,1014,45,4.437869822485207
+Wealth quintile,hv270,1,Poorest,household,2213,444,20.063262539539085
+Wealth quintile,hv270,2,Poorer,household,1575,167,10.603174603174603
+Wealth quintile,hv270,3,Middle,household,1219,110,9.023789991796555
+Wealth quintile,hv270,4,Richer,household,1063,53,4.985888993414863
+Wealth quintile,hv270,5,Richest,household,983,10,1.017293997965412
+Residence,hv025,1,Urban,household,1482,63,4.251012145748987
+Residence,hv025,2,Rural,household,5571,721,12.942021181116495
+Floor,floor_finished,0,Not finished,household,5173,709,13.705780011598687
+Floor,floor_finished,1,Finished,household,1880,75,3.9893617021276597
+Wall,wall_finished,0,Not finished,household,4876,660,13.535684987694832
+Wall,wall_finished,1,Finished,household,2173,124,5.706396686608375
+Roof,roof_finished,0,Not finished,household,2632,536,20.364741641337385
+Roof,roof_finished,1,Finished,household,4421,248,5.609590590364171

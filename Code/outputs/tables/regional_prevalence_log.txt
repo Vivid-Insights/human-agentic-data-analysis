@@ -1,0 +1,19 @@
+ hv024        region  children  clusters  positive  pct_unweighted  pct_weighted
+     8      Karamoja       511        18       164           32.09         34.44
+    11     West Nile       500        20       113           22.60         22.00
+     4        Busoga       439        17        94           21.41         21.21
+     9         Lango       497        24        79           15.90         12.33
+    10        Acholi       644        26        89           13.82         12.30
+    12       Bunyoro       639        25        66           10.33          9.18
+     3 North Buganda       413        21        47           11.38          8.80
+     7          Teso       516        19        46            8.91          8.23
+     6        Bugisu       400        19        22            5.50          4.84
+    13         Tooro       573        26        34            5.93          4.73
+     5        Bukedi       424        19        14            3.30          3.32
+    14        Ankole       326        18         9            2.76          2.58
+     2 South Buganda       520        27         5            0.96          0.56
+    15        Kigezi       380        18         1            0.26          0.27
+     1       Kampala       271        19         1            0.37          0.20
+
+all regions: 7,053 children, 316 clusters; weighted prevalence 9.08%, unweighted 11.12%
+weighted prevalence range across regions: 0.20% to 34.44%

@@ -203,6 +203,13 @@ Analysis dataset (`Code/outputs/data/analysis.parquet`): 7,053 children, 4,574 h
 
 **Missing data: left missing, nothing imputed.** Taken by the user. The 41 missing `hv253` values are the children whose household did not know whether it was sprayed. The 4 missing `wall_finished` values are walls of an unclassified material. How the model handles them is a modelling choice, left to step 4: drop the 41, keep a separate "don't know" category, or use an estimator that accepts missing values.
 
+**Scan for missing-value codes (2026-12-07).** Run under the contract rule added on `main` (commit `f014007`), retrospectively, on all 34 columns of the analysis dataset (`Code/01c_scan_missing_codes.py`; output in `Code/outputs/01_describe/missing_code_scan.txt`). It checked three things:
+- sentinel values (−9, −99, −999, −9999, 9999, 99999);
+- codes in the DHS-labelled variables whose label reads as a non-answer ("don't know", "missing", "other", "not applicable", "inconsistent"), and codes with no label at all;
+- values outside the documented or physical range of the unlabelled variables: age 0–59 months, coordinates inside Uganda's bounding box, altitude 0–5,200 m, vegetation indices −1 to 1, soil moisture 0–0.9 m³/m³, non-negative rainfall, and plausible land surface temperatures.
+
+Result: one finding, already handled. `hv214` holds code 96 ("other") for 4 children; these are the 4 already set to missing in `wall_finished`, and the raw `hv214` is kept only as its source. Nothing else was found. The sentinels handled earlier are confirmed absent from the dataset: `hv253` = 8, altitude 9999, and the (0, 0) coordinates. The data cover one survey, so the count "by year" in the rule does not apply. No value was changed by the scan.
+
 Scope history, all decided by the user. Versions 1 and 2 are superseded.
 
 1. *Superseded (2026-11-12):* children without a location dropped, giving 7,053 children × 31 columns (with `ALT_GPS`, without `hv022`).
@@ -298,7 +305,100 @@ Both are statistical hypotheses, tested on the survey data.
 
 ## Analysis
 
-*The workings, one sub-heading per sub-question, added as steps 3 and 4 proceed. Diagnostics, alternative specifications, checks that changed nothing, and anything computed but not reported.*
+### Sub-question 1: factors associated with malaria infection
+
+**Step 3, Figures 1 and 2 (in the report).** Agreed with the user before they were drawn. Both are unweighted and use the 7,053 children of the analysis dataset; the numbers plotted are in `Code/outputs/tables/`.
+- Figure 1 (`fig1_positivity_by_factor.csv`): share positive by category of each child and household factor. Overall 784 of 7,053 positive (11.1%).
+- Figure 2 (`fig2_binned_positivity.csv`): share positive by cluster against each environmental factor, with the binned line.
+  - The unit is the cluster-month: 318 cells from 316 clusters, since two clusters were interviewed in both December and January.
+  - An assertion confirms that the environmental values do not vary within a cell.
+  - Children per cell: 1–50, median 22. Cells with no positive child: 164. Highest cell positivity: 66.7%.
+  - The binned line puts each tenth of the cells in order along the factor, then divides the tenth's positives by its children.
+
+Colours are fixed by factor group in every figure: child factors take the first palette colour, household factors the second, environmental factors the third. A light and a dark version of each figure are in `Code/outputs/figures/` and `Code/outputs/figures/dark/`. The documents embed the light version.
+
+**Full descriptive numbers behind Figures 1 and 2.** The report gives only the main patterns; every group and every binned value is kept here, from `fig1_positivity_by_factor.csv` and `fig2_binned_positivity.csv`. All values are unweighted % positive.
+
+| Factor (Figure 1) | Groups: % positive (children) |
+| --- | --- |
+| Age, months | 0–11: 4.4 (1,408); 12–23: 8.1 (1,352); 24–35: 13.2 (1,396); 36–47: 13.9 (1,451); 48–59: 15.7 (1,446) |
+| Sex | Male: 10.9 (3,603); Female: 11.4 (3,450) |
+| Slept under a treated net | No: 14.9 (2,769); Yes: 8.7 (4,284) |
+| Dwelling sprayed (IRS) | No: 12.3 (5,998); Yes: 4.4 (1,014); 41 "don't know" excluded |
+| Wealth quintile | Poorest: 20.1 (2,213); Poorer: 10.6 (1,575); Middle: 9.0 (1,219); Richer: 5.0 (1,063); Richest: 1.0 (983) |
+| Residence | Urban: 4.3 (1,482); Rural: 12.9 (5,571) |
+| Floor | Not finished: 13.7 (5,173); Finished: 4.0 (1,880) |
+| Wall | Not finished: 13.5 (4,876); Finished: 5.7 (2,173); 4 "other" excluded |
+| Roof | Not finished: 20.4 (2,632); Finished: 5.6 (4,421) |
+
+| Factor (Figure 2) | % positive in each tenth of cluster-months, lowest to highest value of the factor |
+| --- | --- |
+| Rainfall, month before | 23.6, 14.8, 9.6, 4.8, 7.6, 13.3, 12.7, 7.9, 9.4, 0.7 |
+| Rainfall, two months before | 24.8, 3.5, 7.0, 7.4, 13.0, 8.7, 6.9, 7.7, 12.8, 16.2 |
+| Soil moisture | 19.3, 14.1, 8.1, 11.6, 14.2, 18.4, 7.6, 2.3, 1.8, 7.4 |
+| Day temperature, month before | 2.9, 3.4, 7.4, 13.6, 18.9, 15.2, 11.5, 6.8, 8.9, 21.1 |
+| Day temperature, two months before | 2.6, 7.1, 9.1, 15.9, 14.2, 14.2, 15.7, 8.7, 11.8, 11.4 |
+| Night temperature, month before | 1.6, 3.8, 11.5, 15.2, 17.8, 15.8, 12.3, 9.5, 10.2, 11.7 |
+| Night temperature, two months before | 0.3, 4.1, 11.3, 18.7, 17.2, 12.5, 14.1, 13.0, 6.8, 10.4 |
+| NDVI | 9.3, 20.0, 5.3, 8.9, 13.3, 13.9, 14.4, 8.8, 9.8, 7.2 |
+| EVI | 11.9, 14.8, 10.4, 10.3, 14.5, 14.8, 8.0, 12.1, 5.2, 8.7 |
+| Altitude | 17.6, 14.1, 14.4, 11.1, 9.3, 10.6, 12.4, 7.9, 7.4, 3.9 |
+
+**Figure A1. How strongly the candidate factors move together.** Agreed with the user as an appendix-only figure. It feeds the step 4 decision on factors that overlap, and is not a result.
+
+![Figure A1](Code/outputs/figures/figA1_predictor_correlation.png)
+
+<small><b>Figure A1.</b> Spearman rank correlation between each pair of the 19 candidate factors, over the 7,053 children, each pair using the children with both values. Orange cells are positive correlations, blue negative, and the shade deepens with strength. The diagonal is each factor with itself. Sex is coded 1 = female and residence 1 = rural. The outcome is not included. Unweighted.</small>
+
+How to read it: each cell is the rank correlation of the factor in its row with the factor in its column, from −1 (as one rises the other falls, in perfect step) through 0 (no monotonic relation) to +1 (they rise together in perfect step). The matrix is symmetric. Pairs with an absolute correlation of 0.7 or more, from `Code/outputs/tables/figA1_predictor_correlation.csv`:
+
+| Pair | Spearman ρ |
+| --- | --- |
+| NDVI – EVI | +0.96 |
+| Day temperature, month before – two months before | +0.92 |
+| Night temperature, month before – two months before | +0.91 |
+| Day temperature, month before – EVI | −0.76 |
+| Day temperature, month before – NDVI | −0.73 |
+| Wealth quintile – finished roof | +0.73 |
+| Day – night temperature, month before | +0.72 |
+| Wealth quintile – finished floor | +0.71 |
+| Day temperature, two months before – night temperature, month before | +0.70 |
+| Finished floor – finished wall | +0.70 |
+
+Age, sex and treated-net use correlate with every other factor at 0.09 or less in absolute value. These pairs bear on step 4: two factors that move almost in step cannot both be given a stable adjusted odds ratio. Which to keep, combine or drop is a method decision for that step.
+
+### Sub-question 2: malaria prevalence by region
+
+**Step 3, Figures 3 and 4 (in the report).** Agreed with the user before they were drawn; the optional map of cluster points was dropped by the user.
+- The numbers come from `Code/09_regional_prevalence.py`, written to `Code/outputs/tables/regional_prevalence.csv`.
+- Each region's prevalence is Σ(weight × positive) / Σ(weight), with weight = `hv005` / 1,000,000, over the 7,053 children in located clusters.
+- Computing it on this subset gives the same point estimate as treating the subset as a subpopulation of the full design; the two differ only in the standard error. That choice is left to step 4, so no interval is drawn.
+- National weighted prevalence: 9.08% (unweighted 11.12%). Regional range: 0.20% (Kampala) to 34.44% (Karamoja).
+
+| Region | Children | Clusters | Positive | Unweighted % | Weighted % |
+| --- | --- | --- | --- | --- | --- |
+| Karamoja | 511 | 18 | 164 | 32.09 | 34.44 |
+| West Nile | 500 | 20 | 113 | 22.60 | 22.00 |
+| Busoga | 439 | 17 | 94 | 21.41 | 21.21 |
+| Lango | 497 | 24 | 79 | 15.90 | 12.33 |
+| Acholi | 644 | 26 | 89 | 13.82 | 12.30 |
+| Bunyoro | 639 | 25 | 66 | 10.33 | 9.18 |
+| North Buganda | 413 | 21 | 47 | 11.38 | 8.80 |
+| Teso | 516 | 19 | 46 | 8.91 | 8.23 |
+| Bugisu | 400 | 19 | 22 | 5.50 | 4.84 |
+| Tooro | 573 | 26 | 34 | 5.93 | 4.73 |
+| Bukedi | 424 | 19 | 14 | 3.30 | 3.32 |
+| Ankole | 326 | 18 | 9 | 2.76 | 2.58 |
+| South Buganda | 520 | 27 | 5 | 0.96 | 0.56 |
+| Kigezi | 380 | 18 | 1 | 0.26 | 0.27 |
+| Kampala | 271 | 19 | 1 | 0.37 | 0.20 |
+
+Map construction (`Code/10_fig3_region_map.py`):
+- Shapefile names were matched to the DHS names, with "South Central" → South Buganda and "North Central" → North Buganda. The duplicate Bukedi polygon was dropped. The script fails if any region is unmatched, and all 15 matched.
+- Labels sit at each region's pole of inaccessibility (shapely `polylabel`). The first version used `representative_point()`, which put the North Buganda and Kigezi labels on region edges.
+- Kampala is labelled outside with a leader line.
+- The outcome (prevalence) has its own colour, plum, used in both Figures 3 and 4 and kept distinct from the three factor-group colours.
+- Kigezi, Kampala and South Buganda each rest on 1 to 5 positive children. Their percentages are correspondingly sensitive to single cases, which matters when intervals are added in step 4.
 
 ## Analysis Log
 
@@ -325,16 +425,30 @@ Both are statistical hypotheses, tested on the survey data.
 | 17 | Three changes by the user on 2026-12-07.<br>(1) Sub-question 3 dropped: the human–mosquito compartmental model and its "what if" scenarios. The user found Claude's four safeguards for relying on published parameters good, but chose to drop the sub-question. Superseded with it, and kept in `Research Question`: the model's design bullets, the entry rule, hypothesis 3, and the top-4 cut-off in sub-question 1. Main question before → after: "…which regions carry the highest prevalence and risk, and how might that risk change if those factors changed?" → "…and which regions have the highest malaria prevalence?".<br>(2) Step 1 scope changed: all 727 children without a location (674 refugee-settlement, 53 in unverified clusters 172 and 208) dropped from the whole analysis, "for clean work". This reverses the 2026-11-12 decision to keep them with a `has_location` flag; the history is kept in `Data Summary`. Rebuilt merges 1–3. Analysis dataset before → after: 7,780 × 32 → 7,053 × 31 (4,991 → 4,574 households, 340 → 316 clusters, 16 → 15 strata). Outcome positives 883 → 784. Remaining missing: `hv253` 41. Sub-question 2 now uses the same 7,053 children, so West Nile's prevalence covers host communities only.<br>(3) Summary PDF retitled "Risk Factors and Regional Prevalence of Malaria in Children Under Five in Uganda" (chosen by the user). Regenerated with two objectives and two hypotheses; still one page.<br>In `Report.md`, the `Introduction` lost its transmission-model text and third question, with no note of the change. | `Code/04_merge_env.py`; `Code/outputs/data/analysis.*`; `Appendix.md` → Data Summary, Research Question; `Report.md` → Introduction; `Code/05_project_summary_pdf.py`; `Code/outputs/summary/Project_Summary.pdf` |
 | 18 | Housing categories, a step 1 cleaning decision raised during step 2. Claude set out three options and recommended A; the user chose A, with "other" set to missing. Added `floor_finished`, `wall_finished`, `roof_finished` (1 = finished, DHS 3x; 0 = natural or rudimentary, 1x–2x; missing = 96), keeping the original codes. Counts among the 7,053 children (0 / 1): floor 5,173 / 1,880; wall 4,876 / 2,173 with 4 missing; roof 2,632 / 4,421. Sub-question 1's feature list now uses the three grouped variables. Before → after: 31 → 34 columns; missing values `hv253` 41 → `hv253` 41 plus `wall_finished` 4. Flagged for step 4: the wealth index is built partly from these same housing materials. | `Code/04_merge_env.py`; `Code/outputs/data/analysis.*`; `Appendix.md` → Data Summary, Research Question |
 | 19 | Step 2 closed by the user on 2026-12-07. At close: one main question, two sub-questions (factors by logistic regression; regional prevalence), two hypothesis pairs, the feature list, and the sample of 7,053 children. Left for step 4: how factors are ranked, how the overlap between wealth and housing is handled, and how regional prevalence uses the survey design. Nothing was tested during step 2. Separately, git was treating PDFs as text, which could corrupt them on checkout under `core.autocrlf`; a `.gitattributes` marking binary types was added as a template change and promoted to `main`. | `Appendix.md`; `.gitattributes` |
+| 20 | Pushed `main` (`cd05c5b`, with the `.gitattributes` fix) and `uganda-malaria` to GitHub after the user chose the account. At the user's request, merged `main` into `uganda-malaria` (`f5fbe63`). This brought in a README course pointer and the contract rule "scan for missing-value codes before summarising". The user's uncommitted table alignment in `instructions.md` was set aside for the merge and restored. Applied the new rule retrospectively: scanned all 34 columns. One finding, already handled (`hv214` = 96 for 4 children, set to missing in `wall_finished`); no other sentinel or out-of-range value. Nothing changed. | `Code/01c_scan_missing_codes.py`; `Code/outputs/01_describe/missing_code_scan.txt` |
+| 21 | Step 3 begun. Claude proposed charts for both sub-questions. For sub-question 1 the user agreed: Figure 1 (share positive by category of each child and household factor) and Figure 2 (cluster positivity against each environmental factor, with a binned line), both in `Results`; and Figure A1 (Spearman correlations among the 19 factors), in the appendix only. All three built in light and dark versions and checked by eye. Fixes made on inspection: label halos in Figure 1, where labels crossed the reference line; "−0.00" printed as "0.00" in Figure A1. The heatmap was relabelled Figure A1, not Figure 3, so that it does not take a number in the report's sequence. Nothing was tested; no model was fitted. | `Code/06_fig1_positivity_by_factor.py`, `07_fig2_positivity_by_environment.py`, `08_figA1_predictor_correlation.py`; `Code/outputs/figures/`, `Code/outputs/tables/`; `Report.md` → Results; `Appendix.md` → Analysis |
+| 22 | Step 3, sub-question 2. The user asked for the map and the ranked chart (proposed as "Figures 4 and 5", renumbered 3 and 4 in the report because the heatmap went to the appendix as A1), and dropped the optional cluster map. Computed weighted regional prevalence: national 9.08%, regions 0.20% (Kampala) to 34.44% (Karamoja). Built Figure 3 (choropleth) and Figure 4 (ranked dots) in light and dark versions and checked them by eye. On inspection, map labels were moved to each region's pole of inaccessibility, after two had landed on region edges. No interval is drawn; the method is for step 4. The user will review all four report figures together. | `Code/09_regional_prevalence.py`, `10_fig3_region_map.py`, `11_fig4_region_ranked.py`; `Code/outputs/tables/regional_prevalence.csv`; `Report.md` → Results; `Appendix.md` → Analysis |
+| 23 | The user restructured the sub-question 1 results under `#### Child and Household factors`: a lead-in, Figure 1 with a long reading-guide caption, and four descriptive paragraphs. Claude checked it. Every number matched `fig1_positivity_by_factor.csv`. Three errors were found and fixed at the user's request: "bricks" as finished (only burnt bricks with cement are); the 4 walls described as "not recorded" (recorded as "other"); "the logistic regression in the next section" (it will be reported in this section). Also applied at the user's request:<br>• grading wording neutralised ("showed the biggest differences", "fell sharply", "only");<br>• the reading guide moved from the Figure 1 caption into the lead-in, and the caption shortened to what is shown, with microscopy, unweighted, 784 positives and the DHS definition of "finished" restored;<br>• a blank line between image and caption;<br>• headings put in sentence case;<br>• a matching descriptive paragraph added after Figure 2, its numbers taken from `fig2_binned_positivity.csv`.<br>Not touched, and raised with the user: a broken phrase in the user's net sentence ("had a lower ely to test positive"). The descriptive paragraphs sit in step 3, earlier than the contract places result prose; this was raised and the user chose to keep them. | `Report.md` → Results |
+| 24 | Asked whether to describe each plot fully or give only the takeaway, Claude recommended a middle course: a short reading guide where needed, then the two or three main patterns with numbers, worded descriptively, not causally. The user agreed. Condensed sub-question 1's results text:<br>• Figure 1: from a long guide plus four paragraphs to a short guide, one paragraph of main patterns and one of caveats. The 41/4 exclusions moved into the caption.<br>• Figure 2: from a long guide plus a panel-by-panel paragraph to a short guide and three patterns (altitude, temperature, no steady direction for rainfall or vegetation).<br>• The full group-by-group and tenth-by-tenth numbers moved to `Analysis` → Sub-question 1, so nothing was lost.<br>• The user's unfinished net sentence ("had a lower ely to test positive") was replaced in the rewrite.<br>• One claim was narrowed while rewriting: "largest differences … by housing materials" became "by roof material". Floor (9.7 points) and wall (7.8) differ less than age (11.3). | `Report.md` → Results; `Appendix.md` → Analysis |
+| 25 | On Claude's recommendation, with the user's agreement:<br>• `Results` sub-headings renamed "Sub-question 1: factors associated with malaria infection" and "Sub-question 2: malaria prevalence by region", so that step 4's `Methods` can mirror them;<br>• a main-pattern paragraph added after Figure 4: highest Karamoja 34.4%, West Nile 22.0%, Busoga 21.2%; lowest Kampala 0.2%, Kigezi 0.3%, South Buganda 0.6%, resting on 1, 1 and 5 positive children; higher in the north-east, north-west and east, lower in the centre and south-west. Numbers from `regional_prevalence.csv`.<br>No further chart: the confidence intervals on Figure 4 and any chart of adjusted odds ratios belong to step 4. No document referred to the old heading names. | `Report.md` → Results |
+| 26 | Step 3 closed by the user on 2026-12-10. At close, `Results` holds:<br>• sub-question 1: Figures 1 and 2, each with a reading guide, caption and main patterns, plus Appendix Figure A1 and the full descriptive tables;<br>• sub-question 2: Figures 3 and 4, with a reading guide, captions and main patterns.<br>Compared with the sample report's figures and captions: one change adopted (sub-question numbers in the headings); not copied: headline-style figure titles that state findings. Deferred to step 4: confidence intervals on Figure 4 and a chart of adjusted odds ratios. Nothing was tested. | `Report.md` → Results; `Appendix.md` → Analysis |
 
 ## Code Summary
 
 | File | What it does | Reads | Writes |
 | --- | --- | --- | --- |
 | `Code/01_describe_sources.py` | Step 1 description of every source file: shape, keys, labels, coding, completeness, linkage between files, coordinate checks, and which rows the two derived CSVs contain. Computes no relationship between variables. Run with `cd Code && uv run python 01_describe_sources.py`. No parameters or seeds. | `Attachments/UGPR7IFL.DTA`, `UGHR7IFL.DTA`, `UGGE7IFL/UGGE7IFL.shp`, `Region/UDHS_Regions_2019.shp`, `malaria_points_for_gee.csv`, `Uganda_Malaria_Env_Full.csv` | `Code/outputs/01_describe/describe.txt`, `PR_variables.csv` and `HR_variables.csv` (every variable with its label and non-missing count), `GE_clusters.csv` (GPS attribute table) |
+| `Code/01c_scan_missing_codes.py` | Contract check: scans every column of the analysis dataset for sentinel values, DHS codes labelled as non-answers or with no label, and values outside documented or physical ranges. Reports only; changes nothing. Run with `cd Code && uv run python 01c_scan_missing_codes.py`, after `04_merge_env.py`. No parameters or seeds. | `Code/outputs/data/analysis.parquet`; `Attachments/UGPR7IFL.DTA`, `UGHR7IFL.DTA` (value labels) | `Code/outputs/01_describe/missing_code_scan.txt` |
 | `Code/01b_describe_env_new.py` | Step 1 description of the nine-column Earth Engine export: structure, keys and coordinates against the uploaded points, ranges, which rows are missing, constancy within cluster-month, and a check that its monthly rainfall totals match the old file's two-month daily mean × 61 days. Run with `cd Code && uv run python 01b_describe_env_new.py`. No parameters or seeds. | `Attachments/Uganda_Malaria_Env_Full-new.csv`, `Uganda_Malaria_Env_Full.csv`, `malaria_points_for_gee.csv`, `UGGE7IFL/UGGE7IFL.shp` | `Code/outputs/01_describe/describe_env_new.txt` |
 | `Code/02_merge_pr_hr.py` | Merge 1 of the analysis dataset. Keeps PR children with `hml32` ∈ {0, 1}, selects the agreed PR and HR columns, and left-joins HR on `hv001`, `hv002` (validated many-to-one, asserts every child matches). Keeps DHS numeric codes, except `hv253` = 8 → missing. Run with `cd Code && uv run python 02_merge_pr_hr.py`. No parameters or seeds. | `Attachments/UGPR7IFL.DTA`, `UGHR7IFL.DTA` | `Code/outputs/data/01_pr_hr.parquet` (used by the next merge), `01_pr_hr.csv` (same, for inspection), `01_pr_hr_log.txt` (row counts) |
 | `Code/03_merge_gps.py` | Merge 2. Left-joins the GPS cluster table on `hv001` = `DHSCLUST` (validated many-to-one, asserts every child matches). Adds `LATNUM`, `LONGNUM`, `ALT_GPS`, `ALT_DEM`, `SOURCE`. Sets (0, 0) coordinates and 9999 altitudes to missing at cluster level before joining. Run with `cd Code && uv run python 03_merge_gps.py`, after `02_merge_pr_hr.py`. No parameters or seeds. | `Code/outputs/data/01_pr_hr.parquet`, `Attachments/UGGE7IFL/UGGE7IFL.shp` | `Code/outputs/data/02_pr_hr_ge.parquet`, `02_pr_hr_ge.csv`, `02_pr_hr_ge_log.txt` |
 | `Code/04_merge_env.py` | Merge 3. Left-joins all nine environmental columns on `hv001`, `hv002`, `hvidx` (validated one-to-one, asserts every child matches). Drops `ALT_GPS`. Asserts that the children without coordinates are exactly those without environmental values, then drops them (727), leaving 7,053. Logs what was dropped by source, residence and region. Adds `floor_finished`, `wall_finished`, `roof_finished` from the first digit of `hv213`, `hv214`, `hv215` (3x → 1, 1x–2x → 0, 96 → missing), asserting no codes outside 10–39 and 96, and logs the counts by DHS class. Logs the missing values that remain. Run with `cd Code && uv run python 04_merge_env.py`, after `03_merge_gps.py`. No parameters or seeds. | `Code/outputs/data/02_pr_hr_ge.parquet`, `Attachments/Uganda_Malaria_Env_Full-new.csv` | `Code/outputs/data/analysis.parquet` (the analysis dataset), `analysis.csv`, `analysis_log.txt` |
+| `Code/06_fig1_positivity_by_factor.py` | Figure 1: share of children positive by category of each child and household factor (age in 12-month bands for display). Unweighted; a child missing a factor is left out of that panel only. Run with `cd Code && uv run python 06_fig1_positivity_by_factor.py`, after `04_merge_env.py`. | `Code/outputs/data/analysis.parquet` | `Code/outputs/figures/fig1_positivity_by_factor.png` (and `dark/`), `Code/outputs/tables/fig1_positivity_by_factor.csv` |
+| `Code/07_fig2_positivity_by_environment.py` | Figure 2: per cluster-month, share positive against each of the 10 environmental factors; point size = children tested; line = pooled share positive per tenth of the cells (`N_BINS = 10`). Asserts that environmental values are constant within a cell. | `Code/outputs/data/analysis.parquet` | `Code/outputs/figures/fig2_positivity_by_environment.png` (and `dark/`), `Code/outputs/tables/fig2_binned_positivity.csv` |
+| `Code/08_figA1_predictor_correlation.py` | Figure A1 (appendix): Spearman rank correlation among the 19 candidate factors, pairwise complete; prints pairs with \|ρ\| ≥ 0.5. | `Code/outputs/data/analysis.parquet` | `Code/outputs/figures/figA1_predictor_correlation.png` (and `dark/`), `Code/outputs/tables/figA1_predictor_correlation.csv` |
+| `Code/09_regional_prevalence.py` | Weighted malaria prevalence by region (weight `hv005` / 1,000,000), with children, clusters, positives and the unweighted share; the numbers behind Figures 3 and 4. No interval. Run after `04_merge_env.py`. | `Code/outputs/data/analysis.parquet` | `Code/outputs/tables/regional_prevalence.csv`, `regional_prevalence_log.txt` |
+| `Code/10_fig3_region_map.py` | Figure 3: choropleth of weighted prevalence. Matches shapefile names to DHS regions, drops the duplicate Bukedi polygon, fails on any unmatched region, and labels each region at its pole of inaccessibility. Run after `09_regional_prevalence.py`. | `Code/outputs/tables/regional_prevalence.csv`; `Attachments/Region/UDHS_Regions_2019.shp` | `Code/outputs/figures/fig3_region_map.png` (and `dark/`) |
+| `Code/11_fig4_region_ranked.py` | Figure 4: regions ranked by weighted prevalence, labelled with children and clusters, with the national weighted prevalence as a reference line. Run after `09_regional_prevalence.py`. | `Code/outputs/tables/regional_prevalence.csv`; `Code/outputs/data/analysis.parquet` | `Code/outputs/figures/fig4_region_ranked.png` (and `dark/`) |
 | `Code/05_project_summary_pdf.py` | One-page project summary PDF, requested by the user: title, name, brief introduction, research question, objectives, hypotheses, data summary table. Text is set in the script and follows `Research Question`; it reads no data. Fails if the PDF is not exactly one page. Run with `cd Code && uv run python 05_project_summary_pdf.py`. | none | `Code/outputs/summary/Project_Summary.pdf` |
 
 Full rebuild, in order: `cd Code && uv run python 02_merge_pr_hr.py && uv run python 03_merge_gps.py && uv run python 04_merge_env.py`. The DHS files and every row-level output are kept out of version control (see `Attachments/SOURCE.md`), so a fresh clone needs the source files placed in `Attachments/` first.
