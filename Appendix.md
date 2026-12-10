@@ -10,7 +10,7 @@
 
 The DHS files are from the **2018–19 Uganda Malaria Indicator Survey (UMIS)**, not the Uganda Demographic and Health Survey. Three things in the files show this: the survey code `hv000 = UG7`, the GPS year `DHSYEAR = 2018`, and `UGGE7IFL/DATA_NOTE.txt`, which is headed "Data Note - 2018 Uganda MIS (UGGE7IFL)". The `7I` in the file names is the DHS Program's code for this survey. The project brief calls the person file "UDHS Malaria Survey Data", which should be corrected to UMIS 2018–19.
 
-The download date and account are not recorded in the files. The DHS file timestamps are 26–27 March 2026. The DHS Program dataset page (`dhsprogram.com/data/dataset/Uganda_MIS_2018.cfm`) refuses scripted requests (HTTP 403), so its contents and the survey report (DHS publication MIS34) have not been checked against the files. They are not yet in `References`.
+The download date and account are not recorded in the files. The DHS file timestamps are 26–27 March 2026. The DHS Program dataset page (`dhsprogram.com/data/dataset/Uganda_MIS_2018.cfm`) refuses scripted requests (HTTP 403), so its contents have not been checked against the files. The survey report (DHS publication MIS34) was downloaded by the user on 2026-12-10, filed as `Attachments/literature/UMIS_2018-19_report_MIS34.pdf` (git-ignored; SHA-256 `7e7cea59…`), and read for the points cited here (Uganda National Malaria Control Division et al., 2020). It confirms the survey design used throughout: "representative at the national and regional levels, and for urban and rural areas" (p. 23). Interviews ran in December and January in every region listed (p. 138).
 
 | File | What it is | Origin | SHA-256 |
 | --- | --- | --- | --- |
@@ -49,7 +49,7 @@ Children aged 0–59 months are tested: 8,125 children are eligible, and 7,780 h
 | `hml32` (outcome) | final result of malaria from blood smear (microscopy) | 0 negative 6,897; 1 positive 883 |
 | `hml35` (carried, not the outcome) | result of malaria rapid test (RDT) | 0 negative; 1 positive; present for all 7,780 |
 
-The RDT brand and target antigen are not in the data file. They have to be taken from the survey report, which has not yet been opened.
+The RDT was the "SD BIOLINE Malaria Ag P.f. (HRP-II)" test, which "detects the histidine-rich protein II antigen" of *P. falciparum* (Uganda National Malaria Control Division et al., 2020, p. 29). Children who tested positive were given malaria medication (p. 29).
 
 ### Household and person characteristics
 
@@ -335,11 +335,11 @@ The user added a contract rule (commit `6049efa`, promoted to `main` as `ff10ba8
 | Decision | Why | Basis | Source |
 | --- | --- | --- | --- |
 | Use the 2018–19 survey only | The data already obtained; every supplied file is from this round | Convenience | — |
-| Outcome: microscopy (`hml32`), not RDT | HRP2-based rapid tests cannot tell new infections from recently and effectively treated ones, because the antigen persists in the blood for 1–5 weeks after treatment | Guideline | World Health Organization (2026), p. 168 |
-| Region as the spatial unit | The survey's sampling strata are the regions (`hv022`), so the design supports regional estimates | Data (survey design) | Gap: the survey report (DHS MIS34), not yet opened |
+| Outcome: microscopy (`hml32`), not RDT | HRP2-based rapid tests cannot tell new infections from recently and effectively treated ones, because the antigen persists in the blood for 1–5 weeks after treatment | Guideline, survey report | World Health Organization (2026), p. 168; the survey's RDT was HRP2-based (Uganda National Malaria Control Division et al., 2020, p. 29) |
+| Region as the spatial unit | The survey's sampling strata are the regions (`hv022`), so the design supports regional estimates | Survey design | Uganda National Malaria Control Division et al. (2020), p. 23: "representative at the national and regional levels"; p. 109: estimates for "each of the 15 regions" |
 | Drop the 727 children without a location | No coordinates, so no environmental values; one sample for every analysis | Data | — |
 | Age in months (`hml16a`), in 12-month bands | `hv105` contradicts it for 155 children; bands avoid assuming a straight-line effect | Data, statistical convention | — |
-| Wealth as quintiles | The survey's own grouping of its wealth index | Convention | Gap: DHS guide to statistics, not opened |
+| Wealth as quintiles | The survey's own grouping: household scores from principal component analysis of assets and housing characteristics, divided into five equal parts. This also shows the wealth index contains housing, the overlap noted in step 4. | Survey report | Uganda National Malaria Control Division et al. (2020), p. 35 |
 | Housing as finished vs not finished | The survey's material classes, as used to define modern housing in survey analyses | Research | Tusting et al. (2017) |
 | IRS "don't know" as its own category | It is not an answer about spraying | Statistical convention | — |
 | RDT result excluded as a predictor | A second test of the same infection would leak the outcome | Statistical | — |
@@ -354,7 +354,7 @@ The user added a contract rule (commit `6049efa`, promoted to `main` as `ff10ba8
 | IRS and roof as the model's levers | Recommended or planned interventions that a programme can change; relevant to the age group carrying most malaria deaths | Guideline, policy, research, clinical relevance | World Health Organization (2017, 2025, 2026); Ministry of Health Uganda (2023); Namuganga et al. (2021); Tusting et al. (2017) |
 | Ross–Macdonald human–mosquito model | The standard theory of mosquito-borne transmission, used to evaluate IRS | Research | Smith et al. (2012); Griffin et al. (2010) |
 
-Gaps to close: the survey report (region design and wealth quintiles); a source for NDVI, soil moisture and altitude; one for weighting survey regressions; one for domain estimation. The survey report and a methods text may need the user to download them, since the DHS site blocks scripted access.
+Gaps to close: a source for NDVI, soil moisture and altitude; one for weighting survey regressions; one for domain estimation. Closed on 2026-12-10 with the survey report: region design, wealth quintiles, and the RDT type behind the microscopy choice.
 
 ### Sub-question 1: factors associated with malaria infection
 
@@ -613,6 +613,56 @@ Design effects of 2–6 in most regions show how strongly positive cases cluster
 - Redrawn by `11_fig5_region_ranked.py` with the 95% intervals as bars, reading `sq2_regional_ci.csv` and `sq2_hypothesis2.csv` instead of recomputing.
 - Interval limits below 1% are printed to two decimals, so that 0.03% does not show as "0.0". Point estimates stay at one decimal, matching Figure 4 and the text.
 
+### Sub-question 3: what if more homes were sprayed or had finished roofs
+
+**Step 3, Figures 6 and 7 (in the report).** Proposed and agreed with the user before they were drawn.
+- A scatter of regional prevalence against regional coverage was considered and not proposed. With 15 points, it invites reading a region-level pattern as if it applied to individual children (the ecological fallacy). Figure 6 shows the same numbers without implying that.
+- Coverage is measured over children, not households. Why: the model's population and the outcome's are children under five, so the levers are measured over the same children. This rests on the design of the analysis, not on an external source.
+
+*Regional lever coverage* (`Code/outputs/tables/sq3_region_levers.csv`, written once by `15_fig6_sq3_levers_by_region.py` and to be read by the model):
+- Weighted % of children in a home sprayed in the past 12 months, over children with a known answer (7,012).
+- Weighted % of children under a finished roof.
+
+| Region | % sprayed | % finished roof |
+| --- | --- | --- |
+| Kampala | 4.8 | 99.9 |
+| South Buganda | 3.3 | 98.7 |
+| North Buganda | 0.0 | 93.1 |
+| Busoga | 10.6 | 84.4 |
+| Bukedi | 66.4 | 71.7 |
+| Bugisu | 6.9 | 82.2 |
+| Teso | 44.4 | 23.4 |
+| Karamoja | 1.6 | 6.4 |
+| Lango | 60.7 | 32.4 |
+| Acholi | 18.4 | 14.9 |
+| West Nile | 1.4 | 17.2 |
+| Bunyoro | 0.2 | 82.8 |
+| Tooro | 2.5 | 96.5 |
+| Ankole | 0.3 | 95.8 |
+| Kigezi | 1.8 | 99.7 |
+| All regions | 12.2 | 73.7 |
+
+North Buganda has no sprayed child in the sample (0 of 406), and Bunyoro and Ankole 2 and 1. In those regions the model's "sprayed" group has almost no observed children; its exposure has to come from the national adjusted odds ratio, not from that region. This is for step 4.
+
+*The four groups* (`Code/outputs/tables/sq3_irs_roof_groups.csv`; unweighted; 7,012 children, 781 positive):
+
+| Group | Children | Positive | % | Clusters |
+| --- | --- | --- | --- | --- |
+| Not sprayed, roof not finished | 2,077 | 505 | 24.3 | 158 |
+| Not sprayed, finished roof | 3,921 | 231 | 5.9 | 266 |
+| Sprayed, roof not finished | 547 | 30 | 5.5 | 74 |
+| Sprayed, finished roof | 467 | 15 | 3.2 | 85 |
+
+The smallest group, sprayed with a finished roof, has 467 children and 15 positives. Each group is unadjusted; the adjusted odds ratios for IRS (0.23) and finished roof (0.34) are the ones the model will use.
+
+**Agreed with the user for step 4 (2026-12-10).** Two model outputs are added to the sub-question 3 plan, with the method to be proposed and agreed before anything is run:
+- compartmental curves: the share of children (and mosquitoes) in each state over time, from each region's calibrated starting equilibrium to its new level under each scenario, for a few contrasting regions;
+- the basic reproduction number R₀ for each region at its observed levels, and the controlled reproduction number under each scenario, each with a range across plausible parameter values.
+
+Why R₀ is included: its threshold at 1 says whether an intervention could interrupt transmission, not only lower prevalence. The source is to be read in full before it is cited (Smith et al., 2012, so far read as abstract only).
+
+Two cautions recorded now, to be carried into `Methods`. First, R₀ here is calibrated from one survey with published mosquito parameters, not measured. Second, the curves have no seasonality, because the data are one December–January snapshot: they show the path between two steady states, not a monthly forecast.
+
 ## Analysis Log
 
 *A numbered row per step taken, added as the work happens. What was done, what it changed, and where the output is. Superseded decisions stay, marked as such — a reader cannot judge a choice without seeing the alternatives.*
@@ -651,7 +701,10 @@ Design effects of 2–6 in most regions show how strongly positive cases cluster
 | 30 | Step 4, sub-question 2. Claude proposed the method (domain estimation over the full design, linearised variances, logit-scale CIs, design-based F test, weighted-regression second route, no pairwise comparisons) and the user agreed it.<br>• Regional 95% CIs computed.<br>• Hypothesis 2: F = 15.50 on (14, 311), p = 2.0 × 10⁻²⁸.<br>• Second route: χ² = 177.9, p = 1.7 × 10⁻³⁰; regional estimates reproduced.<br>• A `statsmodels` warning about clustered covariance with `var_weights` was checked against a hand-computed sandwich; it matches exactly, so the sub-question 1 weighted check also stands.<br>• Figure 5 redrawn with the intervals.<br>• `Methods` → Sub-question 2 written (one paragraph). `Results` → Sub-question 2: the reading guide drops "neither figure shows how uncertain…"; the Figure 5 caption describes the intervals; the main-pattern paragraph gains each named region's 95% CI, the national figure 9.1% (7.4–11.0) and the hypothesis 2 test.<br>• One rounding slip was caught before reporting: the national lower limit is 7.445, written first as 7.5, corrected to 7.4. |
 | 31 | Step 4 closed by the user on 2026-12-10. Design effects and the second-route test are kept in the appendix only, as checks that change no reported number. The three regions resting on 1–5 positives get no further `Results` text; their precision is a step 5 `Limitations` point. At close, both sub-questions have an agreed method, estimates with 95% intervals and n, a hypothesis test, a second route to the main numbers, and parallel `Methods` and `Results`. The user then asked to reinstate disease modelling using the top four predictors (age, wealth, IRS, roof). This would reopen step 2 for a sub-question 3 and change the step 2 entry rule after the results are known. Committed first as a clean saved state; the reinstatement is not yet agreed. | `Appendix.md` |
 | 32 | Step 2 reopened to reinstate disease modelling. The user chose the two modifiable levers, IRS and roof material, over all four top predictors. The user asked that every decision be answered with its "why" from literature or policy, and that the write-up say the top four were wanted first and why two were used.<br>Sources found and checked:<br>• WHO guidelines for malaria, version of 10 September 2026: PDF downloaded and the IRS recommendation text extracted (pp. 7, 36, 63);<br>• WHO housing policy brief (2017): publication page read;<br>• Uganda Malaria Reduction and Elimination Strategic Plan 2021–2025, mid-term revision of 26 December 2023: PDF text extracted, IRS on p. 45, housing on pp. 14 and 45;<br>• Namuganga et al. (2021), Smith et al. (2012), Griffin et al. (2010): abstracts via Europe PMC;<br>• Tusting et al. (2013): abstract only; it is not cited for how wealth acts, since the abstract does not say.<br>All links checked to resolve.<br>Written:<br>• `Research Question`: a reinstatement bullet with the why and sources; a new main question; sub-question 3; hypothesis 3, marked as added after results.<br>• `Report.md` → `Introduction`: a framing paragraph and sub-question 3.<br>Raised with the user: the contract forbids defending roads not taken in the report, so the "why two of four" goes in as the reason for a method choice in `Methods`. Also suggested making the "why from literature" rule a FRAMEWORK change. Nothing was modelled. | `Appendix.md` → Research Question, References; `Report.md` → Introduction |
-| 33 | The user agreed:<br>• the "why two of four" goes into `Methods` as the reason for the choice;<br>• the evidence rule becomes a contract rule, with clinical relevance added as a ground;<br>• the question wording is right and nothing is missing from the framing;<br>• the summary PDF is updated.<br>Contract: rule added to `instructions.md`. Your uncommitted table alignment stayed out of the commit, which staged only the new hunk. Committed as `6049efa`, cherry-picked to `main` as `ff10ba8`; both branches pushed and confirmed on GitHub.<br>Applied retrospectively:<br>• clinical relevance added to the two-lever decision: of 610,000 malaria deaths in 2024, 95% were in the WHO African Region, most among children under five (WHO news release, 4 December 2025, read). A "75%" figure from a search summary was not used, since no opened source contained it;<br>• an audit table of earlier decisions added under `Analysis`. The microscopy outcome is now sourced (WHO guidelines 2026, p. 168, HRP2 persistence); four gaps are listed.<br>Summary PDF regenerated with sub-question 3, a third objective and hypothesis 3; still one page; title unchanged. Step 2 closed. | `instructions.md` (contract commit); `Appendix.md`; `Code/05_project_summary_pdf.py`; `Code/outputs/summary/Project_Summary.pdf` | `Code/14_sq2_regional_ci.py`, `Code/11_fig5_region_ranked.py`; `Code/outputs/tables/sq2_*`; `Report.md` → Methods, Results; `Appendix.md` → Analysis |
+| 33 | The user agreed:<br>• the "why two of four" goes into `Methods` as the reason for the choice;<br>• the evidence rule becomes a contract rule, with clinical relevance added as a ground;<br>• the question wording is right and nothing is missing from the framing;<br>• the summary PDF is updated.<br>Contract: rule added to `instructions.md`. Your uncommitted table alignment stayed out of the commit, which staged only the new hunk. Committed as `6049efa`, cherry-picked to `main` as `ff10ba8`; both branches pushed and confirmed on GitHub.<br>Applied retrospectively:<br>• clinical relevance added to the two-lever decision: of 610,000 malaria deaths in 2024, 95% were in the WHO African Region, most among children under five (WHO news release, 4 December 2025, read). A "75%" figure from a search summary was not used, since no opened source contained it;<br>• an audit table of earlier decisions added under `Analysis`. The microscopy outcome is now sourced (WHO guidelines 2026, p. 168, HRP2 persistence); four gaps are listed.<br>Summary PDF regenerated with sub-question 3, a third objective and hypothesis 3; still one page; title unchanged. Step 2 closed. | `instructions.md` (contract commit); `Appendix.md`; `Code/05_project_summary_pdf.py`; `Code/outputs/summary/Project_Summary.pdf` |
+| 34 | The user downloaded the survey report (DHS MIS34). Moved from Downloads to `Attachments/literature/UMIS_2018-19_report_MIS34.pdf`, git-ignored, SHA-256 `7e7cea59…`. Text extracted and the cited passages read: recommended citation (p. 4); representative at national and regional levels (p. 23); fieldwork months by region (p. 138); RDT type SD BIOLINE Malaria Ag P.f. (HRP-II) (p. 29); wealth index from principal component analysis of assets and housing characteristics (p. 35).<br>• Three audit gaps closed: region design, wealth quintiles, RDT type.<br>• `Data Summary` provenance and RDT note updated.<br>• The report's `Methods` → `Data` now gives the why for the survey's regional design and for microscopy over the RDT, with two citations and the report's first `References` entries.<br>The DHS link could not be checked by script: the DHS site refuses scripted requests, and a further attempt was blocked by the permission system and not pursued. It is marked as unchecked, for the user to confirm. Step 3 for sub-question 3 begun. | `Attachments/literature/` (not committed); `Appendix.md`; `Report.md` → Methods, References |
+| 35 | Step 3, sub-question 3. Claude proposed Figures 6 and 7, with the why for each and for measuring coverage over children; the user agreed. Built both (light and dark) and checked them by eye.<br>• `Results` gained a sub-question 3 section: reading guides, captions and main-pattern paragraphs. Every number comes from `sq3_region_levers.csv` and `sq3_irs_roof_groups.csv`.<br>• Coverage across regions: spraying 12.2%, finished roofs 73.7%. Unweighted positivity in the four groups ranges from 24.3% (neither lever) to 3.2% (both).<br>• Flagged for step 4: North Buganda has no sprayed child in the sample, and Bunyoro and Ankole 2 and 1. |
+| 36 | The user kept Figures 6 and 7, declined a separate map of the levers, and confirmed the DHS report link opens; the reference now says so. The user asked about compartmental curves and R₀. Claude explained they are model outputs for step 4, with two cautions: R₀ is calibrated rather than measured, and the curves have no seasonality. The user agreed to add both to the sub-question 3 plan for step 4. Compared with the sample's figures and captions: same shape, no change needed. Step 3 for sub-question 3 closed. | `Appendix.md` → Analysis, References | `Code/15_fig6_sq3_levers_by_region.py`, `Code/15b_fig7_sq3_irs_roof_groups.py`; `Code/outputs/tables/sq3_*`; `Code/outputs/figures/fig6_*`, `fig7_*`; `Report.md` → Results; `Appendix.md` → Analysis | `Code/14_sq2_regional_ci.py`, `Code/11_fig5_region_ranked.py`; `Code/outputs/tables/sq2_*`; `Report.md` → Methods, Results; `Appendix.md` → Analysis |
 
 ## Code Summary
 
@@ -672,6 +725,8 @@ Design effects of 2–6 in most regions show how strongly positive cases cluster
 | `Code/10_fig4_region_map.py` | Figure 4: choropleth of weighted prevalence. Matches shapefile names to DHS regions, drops the duplicate Bukedi polygon, fails on any unmatched region, and labels each region at its pole of inaccessibility. Run after `09_regional_prevalence.py`. | `Code/outputs/tables/regional_prevalence.csv`; `Attachments/Region/UDHS_Regions_2019.shp` | `Code/outputs/figures/fig4_region_map.png` (and `dark/`) |
 | `Code/11_fig5_region_ranked.py` | Figure 5: regions ranked by weighted prevalence with survey-design 95% CIs, labelled with estimate, interval, children and clusters, and the national prevalence as a reference line. Reads exported estimates; recomputes nothing. Run after `14_sq2_regional_ci.py`. | `Code/outputs/tables/sq2_regional_ci.csv`, `sq2_hypothesis2.csv` | `Code/outputs/figures/fig5_region_ranked.png` (and `dark/`) |
 | `Code/14_sq2_regional_ci.py` | Sub-question 2: domain estimation of weighted regional prevalence over the full design (strata `hv022`, PSUs `hv001`), Taylor-linearised variances, logit-scale 95% CIs on 324 design df, design effects, the adjusted Wald F test of equal prevalence (hypothesis 2), and the second route by weighted logistic regression. Deterministic. Run after `03_merge_gps.py` and `09_regional_prevalence.py`. | `Code/outputs/data/02_pr_hr_ge.parquet`; `Code/outputs/tables/regional_prevalence.csv` | `Code/outputs/tables/sq2_regional_ci.csv`, `sq2_hypothesis2.csv`, `sq2_design_check.csv`, `sq2_log.txt` |
+| `Code/15_fig6_sq3_levers_by_region.py` | Figure 6: per region, prevalence with 95% CI (read from `sq2_regional_ci.csv`) beside the weighted % of children in sprayed homes (known answers only) and under finished roofs. Also writes the regional coverage table the sub-question 3 model reads. Run after `14_sq2_regional_ci.py`. | `Code/outputs/data/analysis.parquet`; `Code/outputs/tables/sq2_regional_ci.csv` | `Code/outputs/tables/sq3_region_levers.csv`; `Code/outputs/figures/fig6_sq3_levers_by_region.png` (and `dark/`) |
+| `Code/15b_fig7_sq3_irs_roof_groups.py` | Figure 7: unweighted % positive in the four spraying × roof groups, with n; asserts that the groups add up to the children with a known spraying answer. Run after `04_merge_env.py`. | `Code/outputs/data/analysis.parquet` | `Code/outputs/tables/sq3_irs_roof_groups.csv`; `Code/outputs/figures/fig7_sq3_irs_roof_groups.png` (and `dark/`) |
 | `Code/05_project_summary_pdf.py` | One-page project summary PDF, requested by the user: title, name, brief introduction, research question, objectives, hypotheses, data summary table. Text is set in the script and follows `Research Question`; it reads no data. Fails if the PDF is not exactly one page. Run with `cd Code && uv run python 05_project_summary_pdf.py`. | none | `Code/outputs/summary/Project_Summary.pdf` |
 
 Full rebuild, in order: `cd Code && uv run python 02_merge_pr_hr.py && uv run python 03_merge_gps.py && uv run python 04_merge_env.py`. The DHS files and every row-level output are kept out of version control (see `Attachments/SOURCE.md`), so a fresh clone needs the source files placed in `Attachments/` first.
@@ -703,6 +758,8 @@ Tusting, L.S., Willey, B., Lucas, H., Thompson, J., Kafy, H.T., Smith, R. and Li
 Tusting, L.S., Ippolito, M.M., Willey, B.A., Kleinschmidt, I., Dorsey, G., Gosling, R.D. and Lindsay, S.W. (2015). [The evidence for improving housing to reduce malaria: a systematic review and meta-analysis](https://doi.org/10.1186/s12936-015-0724-1). *Malaria Journal*, 14, 209.
 
 Tusting, L.S., Bottomley, C., Gibson, H., Kleinschmidt, I., Tatem, A.J., Lindsay, S.W. and Gething, P.W. (2017). [Housing improvements and malaria risk in sub-Saharan Africa: a multi-country analysis of survey data](https://doi.org/10.1371/journal.pmed.1002234). *PLOS Medicine*, 14(2), e1002234.
+
+Uganda National Malaria Control Division (NMCD), Uganda Bureau of Statistics (UBOS) and ICF (2020). [Uganda Malaria Indicator Survey 2018-19](https://www.dhsprogram.com/pubs/pdf/MIS34/MIS34.pdf). Kampala, Uganda, and Rockville, Maryland, USA: NMCD, UBOS and ICF. DHS Program publication MIS34. Link confirmed by the user to open, 2026-12-10. It cannot be checked by script, because the DHS Program site refuses scripted requests.
 
 World Health Organization (2017). [Keeping the vector out: housing improvements for vector control and sustainable development](https://www.who.int/publications/i/item/9789241513166). Policy brief. Geneva: World Health Organization. ISBN 9789241513166.
 

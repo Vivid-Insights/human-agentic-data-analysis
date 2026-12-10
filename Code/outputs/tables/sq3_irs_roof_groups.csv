@@ -1,0 +1,5 @@
+sprayed,finished_roof,group,children,positive,pct_positive,clusters
+0,0,"Not sprayed, roof not finished",2077,505,24.31391429947039,158
+0,1,"Not sprayed, finished roof",3921,231,5.891354246365723,266
+1,0,"Sprayed, roof not finished",547,30,5.484460694698354,74
+1,1,"Sprayed, finished roof",467,15,3.2119914346895073,85

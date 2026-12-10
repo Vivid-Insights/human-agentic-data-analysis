@@ -24,7 +24,7 @@ Finally, we set up a model of malaria transmission between people and mosquitoes
 
 ### Data
 
-The data are from the 2018–19 Uganda Malaria Indicator Survey, a household survey run with the DHS Program; the interviews in the data took place in December 2018 and January 2019. In surveyed households, children aged 0–59 months were tested for malaria, and we use the result of microscopy of a blood smear, a laboratory measurement. Of the 7,780 children with a positive or negative smear result, we use the 7,053 living in the 316 survey clusters with a recorded location. The 727 children left out are 674 in 22 refugee-settlement clusters, whose locations the survey withholds, and 53 in two clusters whose location could not be verified. Our results therefore describe Uganda's non-refugee population. Household wealth, housing materials and indoor spraying come from the household interview. Floor, wall and roof are grouped as finished or not finished using the survey's own classification of materials.
+The data are from the 2018–19 Uganda Malaria Indicator Survey, a household survey run with the DHS Program and designed to be representative at the national and regional levels (Uganda National Malaria Control Division et al., 2020). The interviews in the data took place in December 2018 and January 2019. In surveyed households, children aged 0–59 months were tested for malaria with both a rapid diagnostic test and microscopy of a blood smear. We use the microscopy result. The survey's rapid test detects the HRP2 antigen, which stays in the blood for one to five weeks after effective treatment, so it cannot tell a current infection from one recently treated (World Health Organization, 2026). Of the 7,780 children with a positive or negative smear result, we use the 7,053 living in the 316 survey clusters with a recorded location. The 727 children left out are 674 in 22 refugee-settlement clusters, whose locations the survey withholds, and 53 in two clusters whose location could not be verified. Our results therefore describe Uganda's non-refugee population. Household wealth, housing materials and indoor spraying come from the household interview. Floor, wall and roof are grouped as finished or not finished using the survey's own classification of materials.
 
 The environmental factors are satellite-derived estimates, extracted through Google Earth Engine as averages over 2 km around each cluster's recorded location. They are rainfall (CHIRPS), day and night land surface temperature and the vegetation indices NDVI and EVI (MODIS), and soil moisture (SMAP), each for the calendar month or months before the interview month. Altitude comes from an elevation model. The survey displaces each cluster's recorded location by up to 2 km in towns and 5 km in rural areas, and by up to 10 km for 1% of rural clusters, to protect respondents. The environmental values therefore describe the area around a cluster rather than its exact site. No missing value was imputed. The 41 children whose household did not know whether it had been sprayed are kept as a separate category, and the 4 whose wall material was recorded only as "other" are left out of the regression.
 
@@ -85,6 +85,24 @@ Figures 4 and 5 show the same regional figures in two ways. Each region's preval
 
 Prevalence was highest in Karamoja, 34.4% (95% CI 25.8–44.3), followed by West Nile, 22.0% (17.3–27.5), and Busoga, 21.2% (13.3–32.1). It was lowest in Kampala, 0.2% (0.03–1.5), Kigezi, 0.3% (0.04–1.9), and South Buganda, 0.6% (0.21–1.5); these three figures rest on 1, 1 and 5 children who tested positive. The higher figures lie in the north-east, north-west and east of the country, and the lower ones in the centre and south-west. Across all regions together, prevalence was 9.1% (7.4–11.0), from 7,053 children in 316 clusters. The test that all 15 regions have the same prevalence gave F = 15.5 on 14 and 311 degrees of freedom, p < 0.001.
 
+### Sub-question 3: what if more homes were sprayed or had finished roofs
+
+The transmission model starts from where each region stands on the two levers. Figure 6 puts the regions in the same order as Figure 5 and shows three things for each: its malaria prevalence with the 95% interval, the share of its children living in a home sprayed in the past 12 months, and the share living under a finished roof. All three are weighted with the survey's sampling weights and measured over children, because children under five are both the outcome's population and the model's.
+
+![Figure 6](Code/outputs/figures/fig6_sq3_levers_by_region.png)
+
+<small><b>Figure 6.</b> For each region, ordered by prevalence: weighted malaria prevalence with 95% confidence interval (as in Figure 5); weighted percentage of children in a dwelling sprayed against mosquitoes in the past 12 months; and weighted percentage of children under a finished roof. 7,053 children in 316 survey clusters; the spraying percentage leaves out the 41 children whose household did not know whether it had been sprayed.</small>
+
+Spraying reached 66.4% of children in Bukedi, 60.7% in Lango and 44.4% in Teso, followed by Acholi at 18.4% and Busoga at 10.6%. It was below 7% in the other ten regions, and 12.2% across all regions. Finished roofs covered 6.4% of children in Karamoja, 14.9% in Acholi, 17.2% in West Nile, 23.4% in Teso and 32.4% in Lango. They covered more than 70% in each of the other ten regions, and 73.7% across all regions. In Karamoja and West Nile, the two regions with the highest prevalence, spraying reached 1.6% and 1.4% of children.
+
+The model divides children into four groups by these two levers. Figure 7 shows how many children are in each group and the share of them who tested positive.
+
+![Figure 7](Code/outputs/figures/fig7_sq3_irs_roof_groups.png)
+
+<small><b>Figure 7.</b> Percentage of children testing positive by microscopy in each combination of dwelling spraying (past 12 months) and roof material, with the number of children in each group. Unweighted; 7,012 children whose household knew whether it had been sprayed, 781 of them positive. Grey line: all 7,012 children, 11.1%. Each group is compared with no other factor held fixed; the adjusted associations are in Figure 3.</small>
+
+Among children in homes that were neither sprayed nor had a finished roof, 24.3% tested positive (2,077 children). The share was 5.9% with a finished roof only (3,921 children), 5.5% with spraying only (547 children), and 3.2% with both (467 children).
+
 ## Discussion
 
 *Written in step 5, organised by theme rather than by sub-question.*
@@ -103,4 +121,6 @@ This report was written with the help of agentic AI at every stage: importing an
 
 ## References
 
-*Added as sources are cited. Always the last section.*
+Uganda National Malaria Control Division (NMCD), Uganda Bureau of Statistics (UBOS) and ICF (2020). [Uganda Malaria Indicator Survey 2018-19](https://www.dhsprogram.com/pubs/pdf/MIS34/MIS34.pdf). Kampala, Uganda, and Rockville, Maryland, USA: NMCD, UBOS and ICF.
+
+World Health Organization (2026). [WHO guidelines for malaria, 10 September 2026](https://doi.org/10.2471/B09879). Geneva: World Health Organization.
