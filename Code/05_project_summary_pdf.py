@@ -35,24 +35,29 @@ INTRO = (
     "many factors. The 2018&ndash;19 Uganda Malaria Indicator Survey "
     "tested children under five for malaria and recorded their living conditions, and satellite products describe "
     "the rainfall, temperature and vegetation around each survey cluster. This project combines these sources to "
-    "find which factors are most strongly associated with infection, and to estimate how common malaria is in "
-    "each region."
+    "find which factors are most strongly associated with infection, to estimate how common malaria is in "
+    "each region, and to explore with a transmission model how prevalence might change if more homes were sprayed "
+    "with insecticide or had finished roofs."
 )
 
 QUESTION = (
-    "Which factors are most strongly associated with malaria infection in children under five in Uganda, and "
-    "which regions have the highest malaria prevalence?"
+    "Which factors are most strongly associated with malaria infection in children under five in Uganda, which "
+    "regions have the highest malaria prevalence, and how might prevalence change if more homes were sprayed or had "
+    "finished roofs?"
 )
 
 OBJECTIVE = (
     "To identify, using logistic regression, the factors associated with malaria infection in children under five "
-    "in Uganda, and to estimate how malaria prevalence varies across Uganda's regions."
+    "in Uganda, to estimate how malaria prevalence varies across Uganda's regions, and to simulate how it might "
+    "change under wider indoor residual spraying or improved roofing."
 )
 
 SPECIFIC = [
     "To identify factors most strongly associated with malaria infection, "
     "and estimate the size of each association (adjusted odds ratios from logistic regression).",
     "To estimate malaria prevalence among children under five in each region of Uganda and map it.",
+    "To build a human&ndash;mosquito transmission model for each region, matched to its prevalence, and simulate "
+    "\"what if\" increases in indoor residual spraying and in finished roofs.",
 ]
 
 # (null, alternative) for each specific objective, in the same order
@@ -63,6 +68,9 @@ HYPOTHESES = [
      "under five (at least one adjusted odds ratio differs from 1)."),
     ("Malaria prevalence among children under five is the same in every region of Uganda.",
      "Malaria prevalence among children under five differs between at least two regions of Uganda."),
+    ("Raising indoor residual spraying coverage or the share of finished roofs changes modelled malaria prevalence "
+     "by the same amount in every region.",
+     "It changes modelled malaria prevalence by different amounts in different regions."),
 ]
 
 DATA = [

@@ -14,8 +14,11 @@ We look at malaria infection in children under five in Uganda, as found by micro
 
 The questions we look at here are of association rather than cause. We fit a logistic regression of infection on all of these characteristics together. This gives each factor's odds ratio adjusted for the others, and we rank the factors by the strength of their association. We also estimate malaria prevalence in each of Uganda's 15 regions, using the survey's sampling weights, and map it.
 
+Finally, we set up a model of malaria transmission between people and mosquitoes for each region, matched to that region's observed prevalence. With it we ask how prevalence among young children might change if more homes were sprayed with insecticide or had finished roofs. The model's transmission parameters come from published studies, and its results are "what if" scenarios rather than forecasts.
+
 1. Which factors are most strongly associated with malaria infection in children under five, and how large is each association?
 2. How does malaria prevalence among children under five differ across Uganda's regions?
+3. In a model of transmission between people and mosquitoes, matched to each region's prevalence, how would malaria prevalence among children under five change if more homes were sprayed with insecticide or had finished roofs?
 
 ## Methods
 
