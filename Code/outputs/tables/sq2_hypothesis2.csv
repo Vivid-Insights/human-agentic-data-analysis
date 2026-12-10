@@ -1,0 +1,2 @@
+test,wald_chi2,df,F,df1,df2,p,second_route_chi2,second_route_p,national_pct,national_ci_low,national_ci_high,children,clusters_in_domain,design_psus,design_strata
+all 15 regional prevalences equal,226.08732123348707,14,15.501136883512892,14,311,2.0459346751738027e-28,177.88114474406922,1.7411288020861623e-30,9.081176754757898,7.4453507602129445,11.033566183913061,7053,316,340,16

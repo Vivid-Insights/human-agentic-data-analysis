@@ -1,5 +1,5 @@
 """Step 3, sub-question 2: weighted malaria prevalence by region, the numbers behind
-Figures 3 and 4.
+Figures 4 and 5.
 
 Run with:  cd Code && uv run python 09_regional_prevalence.py   (after 04_merge_env.py)
 

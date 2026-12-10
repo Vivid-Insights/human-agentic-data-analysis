@@ -1,11 +1,11 @@
-"""Step 3, sub-question 2, Figure 3: map of weighted malaria prevalence by region.
+"""Step 3, sub-question 2, Figure 4: map of weighted malaria prevalence by region.
 
-Run with:  cd Code && uv run python 10_fig3_region_map.py   (after 09_regional_prevalence.py)
+Run with:  cd Code && uv run python 10_fig4_region_map.py   (after 09_regional_prevalence.py)
 
 Reads   outputs/tables/regional_prevalence.csv
         ../Attachments/Region/UDHS_Regions_2019.shp (never modified)
-Writes  outputs/figures/fig3_region_map.png        (light)
-        outputs/figures/dark/fig3_region_map.png   (dark)
+Writes  outputs/figures/fig4_region_map.png        (light)
+        outputs/figures/dark/fig4_region_map.png   (dark)
 
 Shapefile names are matched to the DHS region names; "South Central" and "North Central" are
 DHS South Buganda and North Buganda. Bukedi appears twice in the shapefile with identical
@@ -28,7 +28,7 @@ import viz_style as vs
 CODE = Path(__file__).resolve().parent
 TABLE = CODE / "outputs" / "tables" / "regional_prevalence.csv"
 SHAPE = CODE.parent / "Attachments" / "Region" / "UDHS_Regions_2019.shp"
-NAME = "fig3_region_map"
+NAME = "fig4_region_map"
 
 SHAPE_TO_DHS = {"South Central": "South Buganda", "North Central": "North Buganda"}
 # The outcome has its own colour, distinct from the three factor groups, in every figure

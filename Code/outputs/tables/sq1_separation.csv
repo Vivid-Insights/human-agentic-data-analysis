@@ -1,0 +1,26 @@
+factor,level,children,positive,negative
+Age (ref. 0–11 months),reference,1407,62,1345
+Age (ref. 0–11 months),Age 12–23 months,1352,109,1243
+Age (ref. 0–11 months),Age 24–35 months,1395,184,1211
+Age (ref. 0–11 months),Age 36–47 months,1451,202,1249
+Age (ref. 0–11 months),Age 48–59 months,1444,227,1217
+Sex (ref. male),reference,3601,392,3209
+Sex (ref. male),Female,3448,392,3056
+Slept under a treated net (ref. no),reference,2767,412,2355
+Slept under a treated net (ref. no),Slept under a treated net,4282,372,3910
+"Dwelling sprayed, IRS (ref. no)",reference,5994,736,5258
+"Dwelling sprayed, IRS (ref. no)",IRS: yes,1014,45,969
+"Dwelling sprayed, IRS (ref. no)",IRS: don't know,41,3,38
+Wealth quintile (ref. poorest),reference,2213,444,1769
+Wealth quintile (ref. poorest),Wealth: poorer,1575,167,1408
+Wealth quintile (ref. poorest),Wealth: middle,1219,110,1109
+Wealth quintile (ref. poorest),Wealth: richer,1059,53,1006
+Wealth quintile (ref. poorest),Wealth: richest,983,10,973
+Residence (ref. urban),reference,1479,63,1416
+Residence (ref. urban),Rural,5570,721,4849
+Floor (ref. not finished),reference,5173,709,4464
+Floor (ref. not finished),Finished floor,1876,75,1801
+Wall (ref. not finished),reference,4876,660,4216
+Wall (ref. not finished),Finished wall,2173,124,2049
+Roof (ref. not finished),reference,2632,536,2096
+Roof (ref. not finished),Finished roof,4417,248,4169

@@ -367,9 +367,118 @@ How to read it: each cell is the rank correlation of the factor in its row with 
 
 Age, sex and treated-net use correlate with every other factor at 0.09 or less in absolute value. These pairs bear on step 4: two factors that move almost in step cannot both be given a stable adjusted odds ratio. Which to keep, combine or drop is a method decision for that step.
 
+**Step 4, the logistic regression (`Code/12_sq1_logistic.py`; all outputs in `Code/outputs/tables/sq1_*`).**
+
+*Method, agreed with the user before fitting.*
+- The user reviewed a first proposal and added refinements: quasi-complete as well as complete separation; linearity assessed on the log-odds scale; VIF bands read as guides; events per parameter counted over all estimated parameters.
+- Model: ordinary maximum-likelihood logistic regression of `hml32` with cluster-robust standard errors on the 316 primary sampling units (`hv001`). A survey-weighted pseudo-likelihood model is run as a check.
+- Sample: 7,049 children, the 7,053 minus the 4 with wall "other". IRS "don't know" is a third category.
+- Factors:
+  - categorical: age (12-month bands); sex, treated net, residence and finished floor / wall / roof (yes/no); IRS (no / yes / don't know); wealth quintile;
+  - environmental, per 1 SD: rainfall in each of the two months before; soil moisture; day and night surface temperature in the month before; NDVI; altitude.
+- Dropped as near-duplicates before fitting: temperatures two months before (ρ = 0.92 day, 0.91 night, with the month before) and EVI (ρ = 0.96 with NDVI). With all 10 environmental factors the VIFs were 9.4–13.5; with the reduced set the highest was 5.1.
+- Rule fixed in advance: a continuous factor whose restricted cubic spline (4 knots at the 5th, 35th, 65th and 95th percentiles) departs from a straight line on the log-odds scale with cluster-robust Wald p < 0.01 enters as quartiles.
+- Factors are ranked by their joint cluster-robust Wald χ². Hypothesis 1 is the joint Wald test that all coefficients are zero.
+
+*Separation.*
+- No category level has zero positives or zero negatives, so there is no complete or quasi-complete separation by level (`sq1_separation.csv`).
+- Sparsest levels: IRS "don't know", 3 positive of 41; richest quintile, 10 of 983; IRS yes, 45 of 1,014.
+- The fit converged without warnings. Largest |coefficient| 2.45, largest standard error 0.71; no sign of quasi-complete separation in the estimates.
+
+*Linearity in the logit* (`sq1_linearity.csv`; spline test with 2 df, Box–Tidwell x·ln x alongside):
+
+| Factor | Spline χ² | p | Box–Tidwell p | Enters as |
+| --- | --- | --- | --- | --- |
+| Rainfall, month before | 28.82 | < 0.0001 | < 0.0001 | quartiles |
+| Rainfall, two months before | 12.55 | 0.0019 | 0.0138 | quartiles |
+| Soil moisture | 2.50 | 0.287 | 0.129 | per SD |
+| Day surface temperature, month before | 6.42 | 0.040 | 0.101 | per SD |
+| Night surface temperature, month before | 7.58 | 0.023 | 0.0062 | per SD |
+| NDVI | 0.05 | 0.975 | 0.694 | per SD |
+| Altitude | 6.43 | 0.040 | 0.0070 | per SD |
+
+Under the rule, both rainfall factors enter as quartiles. Night temperature and altitude are below 0.01 by Box–Tidwell but not by the spline test, which is the one the rule names, so they stay linear. Day temperature, night temperature and altitude all have spline p between 0.01 and 0.05: some curvature, short of the threshold.
+
+*Collinearity and size of the final model.*
+- Final model: 27 parameters (23 planned, plus 4, since each rainfall factor now has 3 quartile terms instead of 1).
+- Events per parameter: 784 / 27 = 29.0.
+- VIF maximum 5.36 (night temperature); every other term below 5 (`sq1_vif.csv`).
+- Night temperature stability: aOR 0.98 (95% CI 0.67–1.43) with day temperature in the model, 1.06 (0.73–1.53) without it.
+
+*Main model* (`sq1_coefficients.csv`): n = 7,049, 784 positive, 316 clusters; McFadden pseudo-R² 0.182. Adjusted odds ratios, 95% CI, p:
+
+| Term | aOR | 95% CI | p |
+| --- | --- | --- | --- |
+| Age 12–23 months | 2.13 | 1.49–3.05 | < 0.001 |
+| Age 24–35 months | 3.92 | 2.86–5.39 | < 0.001 |
+| Age 36–47 months | 3.86 | 2.86–5.21 | < 0.001 |
+| Age 48–59 months | 4.79 | 3.45–6.64 | < 0.001 |
+| Female | 1.09 | 0.94–1.26 | 0.272 |
+| Slept under a treated net | 0.67 | 0.55–0.81 | < 0.001 |
+| IRS: yes | 0.23 | 0.13–0.39 | < 0.001 |
+| IRS: don't know | 0.79 | 0.20–3.17 | 0.739 |
+| Wealth: poorer | 0.81 | 0.64–1.04 | 0.095 |
+| Wealth: middle | 0.80 | 0.56–1.16 | 0.244 |
+| Wealth: richer | 0.35 | 0.21–0.57 | < 0.001 |
+| Wealth: richest | 0.09 | 0.04–0.20 | < 0.001 |
+| Rural | 1.50 | 0.79–2.86 | 0.213 |
+| Finished floor | 0.97 | 0.68–1.38 | 0.872 |
+| Finished wall | 1.90 | 1.23–2.95 | 0.004 |
+| Finished roof | 0.34 | 0.22–0.52 | < 0.001 |
+| Soil moisture (per SD) | 0.93 | 0.75–1.14 | 0.475 |
+| Day surface temperature (per SD) | 1.43 | 1.06–1.93 | 0.020 |
+| Night surface temperature (per SD) | 0.98 | 0.67–1.43 | 0.917 |
+| NDVI (per SD) | 1.41 | 1.04–1.89 | 0.025 |
+| Altitude (per SD) | 0.76 | 0.54–1.08 | 0.125 |
+| Rainfall, month before: Q2 / Q3 / Q4 | 0.67 / 0.93 / 1.25 | 0.42–1.06 / 0.54–1.60 / 0.68–2.30 | 0.088 / 0.804 / 0.473 |
+| Rainfall, two months before: Q2 / Q3 / Q4 | 0.84 / 0.63 / 1.07 | 0.49–1.44 / 0.35–1.12 / 0.64–1.79 | 0.526 / 0.112 / 0.807 |
+
+References: age 0–11 months, male, no net, no IRS, poorest, urban, not finished, lowest rainfall quartile.
+
+*Hypothesis 1:* joint Wald χ² = 481.6, df = 27, p = 9.5 × 10⁻⁸⁵ (`sq1_hypothesis1.csv`).
+
+*Ranking by joint Wald χ²* (`sq1_factor_ranking.csv`; χ², df, p):
+1. Age 121.4 (4, < 0.001)
+2. Wealth 51.5 (4, < 0.001)
+3. IRS 29.6 (2, < 0.001)
+4. Roof 25.8 (1, < 0.001)
+5. Treated net 17.2 (1, < 0.001)
+6. Wall 8.4 (1, 0.004)
+7. Rainfall month before 5.9 (3, 0.119)
+8. Day temperature 5.4 (1, 0.020)
+9. Rainfall two months before 5.3 (3, 0.152)
+10. NDVI 5.0 (1, 0.025)
+11. Altitude 2.3 (1, 0.125)
+12. Residence 1.5 (1, 0.213)
+13. Sex 1.2 (1, 0.272)
+14. Soil moisture 0.5 (1, 0.475)
+15. Floor 0.03 (1, 0.872)
+16. Night temperature 0.01 (1, 0.917)
+
+χ² grows with degrees of freedom, so factors with more levels (age, wealth) are ranked with their df shown.
+
+*Cluster-robust vs conventional standard errors* (`sq1_se_comparison.csv`): ratio median 1.44, range 0.92–2.23. Ignoring clustering would understate most standard errors.
+
+*Survey-weighted check* (`sq1_weighted_vs_unweighted.csv`; weights `hv005`/10⁶ normalised to mean 1; strata not used):
+- Terms changing direction (crossing aOR = 1), all with p > 0.05 in both models: wealth middle, night temperature, rainfall month before Q3, rainfall two months before Q2.
+- Terms changing side of p = 0.05: wealth richer, finished wall, NDVI.
+
+*Not interpreted here.* The finished-wall odds ratio is above 1 after adjustment, the opposite direction to its unadjusted share in Figure 1. Wall, floor, roof and wealth are correlated (ρ 0.50–0.73, Figure A1), so this estimate is net of the others; its meaning is for step 5.
+
+*Written into the report (agreed with the user).*
+- `Methods` and `Results` paragraphs under "Sub-question 1".
+- Figure 3: a forest plot of all 27 adjusted odds ratios, drawn by `Code/13_fig3_sq1_forest.py` from `sq1_coefficients.csv` without refitting.
+- One sentence in `Results` names the three estimates whose intervals include 1 with survey weights:
+  - richer quintile 0.65 (0.33–1.26);
+  - finished wall 1.70 (0.96–3.01);
+  - NDVI 1.19 (0.89–1.59).
+- The figure went in before the two regional figures, so those were renumbered from 3 and 4 to 4 and 5: scripts, image files and every current reference.
+
+Correction made before anything entered the report: the first version of the table above had five values rounded by hand from three-decimal output. They now follow two-decimal formatting of `sq1_coefficients.csv`: wealth poorer 0.82 → 0.81; finished wall 1.91 → 1.90; finished roof lower limit 0.23 → 0.22; NDVI upper limit 1.90 → 1.89; rainfall month before Q3 lower limit 0.55 → 0.54.
+
 ### Sub-question 2: malaria prevalence by region
 
-**Step 3, Figures 3 and 4 (in the report).** Agreed with the user before they were drawn; the optional map of cluster points was dropped by the user.
+**Step 3, Figures 4 and 5 in the report (numbered 3 and 4 until the step 4 forest plot was inserted before them).** Agreed with the user before they were drawn; the optional map of cluster points was dropped by the user.
 - The numbers come from `Code/09_regional_prevalence.py`, written to `Code/outputs/tables/regional_prevalence.csv`.
 - Each region's prevalence is Σ(weight × positive) / Σ(weight), with weight = `hv005` / 1,000,000, over the 7,053 children in located clusters.
 - Computing it on this subset gives the same point estimate as treating the subset as a subpopulation of the full design; the two differ only in the standard error. That choice is left to step 4, so no interval is drawn.
@@ -393,12 +502,65 @@ Age, sex and treated-net use correlate with every other factor at 0.09 or less i
 | Kigezi | 380 | 18 | 1 | 0.26 | 0.27 |
 | Kampala | 271 | 19 | 1 | 0.37 | 0.20 |
 
-Map construction (`Code/10_fig3_region_map.py`):
+Map construction (`Code/10_fig4_region_map.py`):
 - Shapefile names were matched to the DHS names, with "South Central" → South Buganda and "North Central" → North Buganda. The duplicate Bukedi polygon was dropped. The script fails if any region is unmatched, and all 15 matched.
 - Labels sit at each region's pole of inaccessibility (shapely `polylabel`). The first version used `representative_point()`, which put the North Buganda and Kigezi labels on region edges.
 - Kampala is labelled outside with a leader line.
-- The outcome (prevalence) has its own colour, plum, used in both Figures 3 and 4 and kept distinct from the three factor-group colours.
+- The outcome (prevalence) has its own colour, plum, used in both Figures 4 and 5 and kept distinct from the three factor-group colours.
 - Kigezi, Kampala and South Buganda each rest on 1 to 5 positive children. Their percentages are correspondingly sensitive to single cases, which matters when intervals are added in step 4.
+
+**Step 4, confidence intervals and the test of hypothesis 2 (`Code/14_sq2_regional_ci.py`; outputs `Code/outputs/tables/sq2_*`).**
+
+*Method, agreed with the user before running.*
+- Domain estimation: the variance uses the full design (7,780 children, 16 strata `hv022`, 340 PSUs `hv001`, weight `hv005`/10⁶), with the 7,053 located children as the domain.
+- Ratio estimator per region; Taylor linearisation with the with-replacement approximation.
+- 95% CI on the logit scale with a t quantile on the design degrees of freedom (340 − 16 = 324).
+- Hypothesis 2: design-based adjusted Wald F test of equal prevalence across the 15 regions.
+- No pairwise comparisons.
+- Second route: a survey-weighted logistic regression of infection on region over the domain, with cluster-robust SEs.
+
+*Design checks* (`sq2_design_check.csv`): 17–27 PSUs per stratum; no stratum with a single PSU. The domain covers 316 PSUs and 784 positives.
+
+*Consistency*:
+- The point estimates equal the step 3 weighted prevalences (largest difference 1.4 × 10⁻¹⁴ points).
+- The weighted logistic regression reproduces every regional prevalence to 4 × 10⁻¹³ points, a second route to the same estimates.
+
+*Regional prevalence, survey-design 95% CI* (`sq2_regional_ci.csv`; deff = design variance ÷ simple-random-sample variance):
+
+| Region | Children | Clusters | Positive | % | 95% CI | deff |
+| --- | --- | --- | --- | --- | --- | --- |
+| Karamoja | 511 | 18 | 164 | 34.4 | 25.8–44.3 | 5.11 |
+| West Nile | 500 | 20 | 113 | 22.0 | 17.3–27.5 | 1.96 |
+| Busoga | 439 | 17 | 94 | 21.2 | 13.3–32.1 | 6.02 |
+| Lango | 497 | 24 | 79 | 12.3 | 6.8–21.4 | 6.03 |
+| Acholi | 644 | 26 | 89 | 12.3 | 8.6–17.3 | 2.84 |
+| Bunyoro | 639 | 25 | 66 | 9.2 | 5.7–14.5 | 3.64 |
+| North Buganda | 413 | 21 | 47 | 8.8 | 4.0–18.2 | 5.98 |
+| Teso | 516 | 19 | 46 | 8.2 | 4.2–15.6 | 5.30 |
+| Bugisu | 400 | 19 | 22 | 4.8 | 1.8–12.3 | 4.91 |
+| Tooro | 573 | 26 | 34 | 4.7 | 2.6–8.5 | 2.57 |
+| Bukedi | 424 | 19 | 14 | 3.3 | 1.2–8.7 | 3.63 |
+| Ankole | 326 | 18 | 9 | 2.6 | 0.62–10.2 | 4.46 |
+| South Buganda | 520 | 27 | 5 | 0.6 | 0.21–1.5 | 0.72 |
+| Kigezi | 380 | 18 | 1 | 0.3 | 0.04–1.9 | 1.02 |
+| Kampala | 271 | 19 | 1 | 0.2 | 0.03–1.5 | 0.56 |
+| All regions (domain) | 7,053 | 316 | 784 | 9.1 | 7.4–11.0 | |
+
+Design effects of 2–6 in most regions show how strongly positive cases cluster within survey clusters. Intervals that ignored the design would be roughly √deff times too narrow. The three regions with 1–5 positives have design effects near or below 1; their intervals rest on very few cases.
+
+*Hypothesis 2* (`sq2_hypothesis2.csv`):
+- Design-based Wald χ² = 226.1 on 14 df; adjusted F = 15.50 on (14, 311) df; p = 2.0 × 10⁻²⁸.
+- Second route (weighted logistic regression, joint Wald on the 14 region terms): χ² = 177.9 on 14 df, p = 1.7 × 10⁻³⁰.
+- The two statistics differ because the second route does not use the strata. Both reject equal prevalence.
+
+*Check on the weighted standard errors.*
+- `statsmodels` warns that clustered covariance is "not fully supported with var_weights". This construction is used here and in the sub-question 1 weighted check.
+- The cluster sandwich was therefore computed by hand for the sub-question 1 weighted model: bread = inverse weighted Hessian; meat = cluster sums of weighted scores, with the G/(G−1)·(n−1)/(n−k) correction.
+- It matches `statsmodels` exactly: coefficients to 8 × 10⁻¹⁵, standard-error ratio 1.0000 for every term. The warning does not affect these results.
+
+*Figure 5.*
+- Redrawn by `11_fig5_region_ranked.py` with the 95% intervals as bars, reading `sq2_regional_ci.csv` and `sq2_hypothesis2.csv` instead of recomputing.
+- Interval limits below 1% are printed to two decimals, so that 0.03% does not show as "0.0". Point estimates stay at one decimal, matching Figure 4 and the text.
 
 ## Analysis Log
 
@@ -432,6 +594,11 @@ Map construction (`Code/10_fig3_region_map.py`):
 | 24 | Asked whether to describe each plot fully or give only the takeaway, Claude recommended a middle course: a short reading guide where needed, then the two or three main patterns with numbers, worded descriptively, not causally. The user agreed. Condensed sub-question 1's results text:<br>• Figure 1: from a long guide plus four paragraphs to a short guide, one paragraph of main patterns and one of caveats. The 41/4 exclusions moved into the caption.<br>• Figure 2: from a long guide plus a panel-by-panel paragraph to a short guide and three patterns (altitude, temperature, no steady direction for rainfall or vegetation).<br>• The full group-by-group and tenth-by-tenth numbers moved to `Analysis` → Sub-question 1, so nothing was lost.<br>• The user's unfinished net sentence ("had a lower ely to test positive") was replaced in the rewrite.<br>• One claim was narrowed while rewriting: "largest differences … by housing materials" became "by roof material". Floor (9.7 points) and wall (7.8) differ less than age (11.3). | `Report.md` → Results; `Appendix.md` → Analysis |
 | 25 | On Claude's recommendation, with the user's agreement:<br>• `Results` sub-headings renamed "Sub-question 1: factors associated with malaria infection" and "Sub-question 2: malaria prevalence by region", so that step 4's `Methods` can mirror them;<br>• a main-pattern paragraph added after Figure 4: highest Karamoja 34.4%, West Nile 22.0%, Busoga 21.2%; lowest Kampala 0.2%, Kigezi 0.3%, South Buganda 0.6%, resting on 1, 1 and 5 positive children; higher in the north-east, north-west and east, lower in the centre and south-west. Numbers from `regional_prevalence.csv`.<br>No further chart: the confidence intervals on Figure 4 and any chart of adjusted odds ratios belong to step 4. No document referred to the old heading names. | `Report.md` → Results |
 | 26 | Step 3 closed by the user on 2026-12-10. At close, `Results` holds:<br>• sub-question 1: Figures 1 and 2, each with a reading guide, caption and main patterns, plus Appendix Figure A1 and the full descriptive tables;<br>• sub-question 2: Figures 3 and 4, with a reading guide, captions and main patterns.<br>Compared with the sample report's figures and captions: one change adopted (sub-question numbers in the headings); not copied: headline-style figure titles that state findings. Deferred to step 4: confidence intervals on Figure 4 and a chart of adjusted odds ratios. Nothing was tested. | `Report.md` → Results; `Appendix.md` → Analysis |
+| 27 | Step 4 begun, sub-question 1. Claude proposed the method; the user reviewed it, added refinements (quasi-complete separation, linearity on the log-odds scale, VIF bands, events per parameter over all parameters) and agreed it. Choices: unweighted logistic regression with cluster-robust standard errors as the main model, a survey-weighted model as a check; Figure 5 (forest plot) in `Results` with the full table in the appendix; assumption checks in the appendix and interpretation left to step 5. Fitted on 7,049 children (784 positive, 316 clusters).<br>• By the pre-agreed rule, both rainfall factors entered as quartiles (spline p < 0.0001 and 0.0019), giving 27 parameters (29 events per parameter).<br>• No separation; highest VIF 5.36.<br>• Hypothesis 1: χ² = 481.6, df 27, p = 9.5 × 10⁻⁸⁵.<br>• Ranking led by age, wealth, IRS, roof, treated net.<br>• Weighted check: three terms change side of p = 0.05 (wealth richer, finished wall, NDVI).<br>Roof odds ratio re-derived from its coefficient (0.34). Nothing written into `Report.md` yet; results reported to the user first. | `Code/12_sq1_logistic.py`; `Code/outputs/tables/sq1_*`; `Appendix.md` → Analysis |
+| 28 | The user agreed the write-up of sub-question 1, including one `Results` sentence on the weighted check.<br>• Wrote the `Methods` (two paragraphs) and `Results` (one paragraph, a reading guide and Figure 3) for sub-question 1.<br>• Built Figure 3, the forest plot, from the exported coefficients.<br>• Renumbered the regional figures 3 → 4 and 4 → 5 (scripts `10_fig4_region_map.py`, `11_fig5_region_ranked.py`; images regenerated; old images removed), so that figures are numbered in order of appearance.<br>• Corrected five hand-rounded values in the appendix table (listed under `Analysis`); three of them had also been quoted to the user in conversation (wall 1.91, roof 0.23–0.52, NDVI 1.04–1.90). | `Code/13_fig3_sq1_forest.py`; `Report.md` → Methods, Results; `Appendix.md` → Analysis |
+| 29 | The user accepted the sub-question 1 write-up and Figure 3 as they are, with no table of odds ratios in the report, and asked for a `Data` sub-section. Following the shape of the sample report's `Methods`, added `### Data` at the top of `Methods` (two paragraphs). It covers: the survey; the microscopy outcome; 7,780 → 7,053 children and who the 727 excluded are; the results describing the non-refugee population; the satellite sources with the 2 km averaging; the survey's displacement of cluster locations (up to 2 km urban, 5 km rural, 10 km for 1% of rural, from `UGGE7IFL/GPS_Displacement_README.txt`); and no imputation, with the IRS "don't know" category and the 4 "other" walls.<br>Two claims were kept out because nothing opened supports them: "nationally representative", which would need the survey report (not opened; the DHS site blocks scripted access); and the survey's official fieldwork dates, replaced by "the interviews in the data took place in December 2018 and January 2019". The paragraph cites no source yet; references for the survey and the satellite products are for step 6. | `Report.md` → Methods |
+| 30 | Step 4, sub-question 2. Claude proposed the method (domain estimation over the full design, linearised variances, logit-scale CIs, design-based F test, weighted-regression second route, no pairwise comparisons) and the user agreed it.<br>• Regional 95% CIs computed.<br>• Hypothesis 2: F = 15.50 on (14, 311), p = 2.0 × 10⁻²⁸.<br>• Second route: χ² = 177.9, p = 1.7 × 10⁻³⁰; regional estimates reproduced.<br>• A `statsmodels` warning about clustered covariance with `var_weights` was checked against a hand-computed sandwich; it matches exactly, so the sub-question 1 weighted check also stands.<br>• Figure 5 redrawn with the intervals.<br>• `Methods` → Sub-question 2 written (one paragraph). `Results` → Sub-question 2: the reading guide drops "neither figure shows how uncertain…"; the Figure 5 caption describes the intervals; the main-pattern paragraph gains each named region's 95% CI, the national figure 9.1% (7.4–11.0) and the hypothesis 2 test.<br>• One rounding slip was caught before reporting: the national lower limit is 7.445, written first as 7.5, corrected to 7.4. |
+| 31 | Step 4 closed by the user on 2026-12-10. Design effects and the second-route test are kept in the appendix only, as checks that change no reported number. The three regions resting on 1–5 positives get no further `Results` text; their precision is a step 5 `Limitations` point. At close, both sub-questions have an agreed method, estimates with 95% intervals and n, a hypothesis test, a second route to the main numbers, and parallel `Methods` and `Results`. The user then asked to reinstate disease modelling using the top four predictors (age, wealth, IRS, roof). This would reopen step 2 for a sub-question 3 and change the step 2 entry rule after the results are known. Committed first as a clean saved state; the reinstatement is not yet agreed. | `Appendix.md` | `Code/14_sq2_regional_ci.py`, `Code/11_fig5_region_ranked.py`; `Code/outputs/tables/sq2_*`; `Report.md` → Methods, Results; `Appendix.md` → Analysis |
 
 ## Code Summary
 
@@ -446,9 +613,12 @@ Map construction (`Code/10_fig3_region_map.py`):
 | `Code/06_fig1_positivity_by_factor.py` | Figure 1: share of children positive by category of each child and household factor (age in 12-month bands for display). Unweighted; a child missing a factor is left out of that panel only. Run with `cd Code && uv run python 06_fig1_positivity_by_factor.py`, after `04_merge_env.py`. | `Code/outputs/data/analysis.parquet` | `Code/outputs/figures/fig1_positivity_by_factor.png` (and `dark/`), `Code/outputs/tables/fig1_positivity_by_factor.csv` |
 | `Code/07_fig2_positivity_by_environment.py` | Figure 2: per cluster-month, share positive against each of the 10 environmental factors; point size = children tested; line = pooled share positive per tenth of the cells (`N_BINS = 10`). Asserts that environmental values are constant within a cell. | `Code/outputs/data/analysis.parquet` | `Code/outputs/figures/fig2_positivity_by_environment.png` (and `dark/`), `Code/outputs/tables/fig2_binned_positivity.csv` |
 | `Code/08_figA1_predictor_correlation.py` | Figure A1 (appendix): Spearman rank correlation among the 19 candidate factors, pairwise complete; prints pairs with \|ρ\| ≥ 0.5. | `Code/outputs/data/analysis.parquet` | `Code/outputs/figures/figA1_predictor_correlation.png` (and `dark/`), `Code/outputs/tables/figA1_predictor_correlation.csv` |
-| `Code/09_regional_prevalence.py` | Weighted malaria prevalence by region (weight `hv005` / 1,000,000), with children, clusters, positives and the unweighted share; the numbers behind Figures 3 and 4. No interval. Run after `04_merge_env.py`. | `Code/outputs/data/analysis.parquet` | `Code/outputs/tables/regional_prevalence.csv`, `regional_prevalence_log.txt` |
-| `Code/10_fig3_region_map.py` | Figure 3: choropleth of weighted prevalence. Matches shapefile names to DHS regions, drops the duplicate Bukedi polygon, fails on any unmatched region, and labels each region at its pole of inaccessibility. Run after `09_regional_prevalence.py`. | `Code/outputs/tables/regional_prevalence.csv`; `Attachments/Region/UDHS_Regions_2019.shp` | `Code/outputs/figures/fig3_region_map.png` (and `dark/`) |
-| `Code/11_fig4_region_ranked.py` | Figure 4: regions ranked by weighted prevalence, labelled with children and clusters, with the national weighted prevalence as a reference line. Run after `09_regional_prevalence.py`. | `Code/outputs/tables/regional_prevalence.csv`; `Code/outputs/data/analysis.parquet` | `Code/outputs/figures/fig4_region_ranked.png` (and `dark/`) |
+| `Code/12_sq1_logistic.py` | Sub-question 1 logistic regression and its checks: separation table, linearity (restricted cubic spline with 4 knots and Box–Tidwell, each factor in turn; rule p < 0.01 → quartiles), VIF, events per parameter, main model with cluster-robust SEs (clusters `hv001`), hypothesis 1 joint Wald test, per-factor joint Wald ranking, cluster-robust vs conventional SEs, night temperature without day temperature, and the survey-weighted check. Deterministic; no seed. Run after `04_merge_env.py`. | `Code/outputs/data/analysis.parquet` | `Code/outputs/tables/sq1_separation.csv`, `sq1_linearity.csv`, `sq1_vif.csv`, `sq1_coefficients.csv`, `sq1_hypothesis1.csv`, `sq1_factor_ranking.csv`, `sq1_se_comparison.csv`, `sq1_weighted_vs_unweighted.csv`, `sq1_log.txt` |
+| `Code/13_fig3_sq1_forest.py` | Figure 3: forest plot of the 27 adjusted odds ratios with 95% CIs, log scale, coloured by factor group, with each aOR (CI) printed on the right. Reads the exported coefficients; does not refit. Run after `12_sq1_logistic.py`. | `Code/outputs/tables/sq1_coefficients.csv`, `sq1_hypothesis1.csv` | `Code/outputs/figures/fig3_sq1_forest.png` (and `dark/`) |
+| `Code/09_regional_prevalence.py` | Weighted malaria prevalence by region (weight `hv005` / 1,000,000), with children, clusters, positives and the unweighted share; the numbers behind Figures 4 and 5. No interval. Run after `04_merge_env.py`. | `Code/outputs/data/analysis.parquet` | `Code/outputs/tables/regional_prevalence.csv`, `regional_prevalence_log.txt` |
+| `Code/10_fig4_region_map.py` | Figure 4: choropleth of weighted prevalence. Matches shapefile names to DHS regions, drops the duplicate Bukedi polygon, fails on any unmatched region, and labels each region at its pole of inaccessibility. Run after `09_regional_prevalence.py`. | `Code/outputs/tables/regional_prevalence.csv`; `Attachments/Region/UDHS_Regions_2019.shp` | `Code/outputs/figures/fig4_region_map.png` (and `dark/`) |
+| `Code/11_fig5_region_ranked.py` | Figure 5: regions ranked by weighted prevalence with survey-design 95% CIs, labelled with estimate, interval, children and clusters, and the national prevalence as a reference line. Reads exported estimates; recomputes nothing. Run after `14_sq2_regional_ci.py`. | `Code/outputs/tables/sq2_regional_ci.csv`, `sq2_hypothesis2.csv` | `Code/outputs/figures/fig5_region_ranked.png` (and `dark/`) |
+| `Code/14_sq2_regional_ci.py` | Sub-question 2: domain estimation of weighted regional prevalence over the full design (strata `hv022`, PSUs `hv001`), Taylor-linearised variances, logit-scale 95% CIs on 324 design df, design effects, the adjusted Wald F test of equal prevalence (hypothesis 2), and the second route by weighted logistic regression. Deterministic. Run after `03_merge_gps.py` and `09_regional_prevalence.py`. | `Code/outputs/data/02_pr_hr_ge.parquet`; `Code/outputs/tables/regional_prevalence.csv` | `Code/outputs/tables/sq2_regional_ci.csv`, `sq2_hypothesis2.csv`, `sq2_design_check.csv`, `sq2_log.txt` |
 | `Code/05_project_summary_pdf.py` | One-page project summary PDF, requested by the user: title, name, brief introduction, research question, objectives, hypotheses, data summary table. Text is set in the script and follows `Research Question`; it reads no data. Fails if the PDF is not exactly one page. Run with `cd Code && uv run python 05_project_summary_pdf.py`. | none | `Code/outputs/summary/Project_Summary.pdf` |
 
 Full rebuild, in order: `cd Code && uv run python 02_merge_pr_hr.py && uv run python 03_merge_gps.py && uv run python 04_merge_env.py`. The DHS files and every row-level output are kept out of version control (see `Attachments/SOURCE.md`), so a fresh clone needs the source files placed in `Attachments/` first.

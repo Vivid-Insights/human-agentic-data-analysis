@@ -1,0 +1,27 @@
+design: 7,780 children, 16 strata, 340 PSUs; design df = 324
+PSUs per stratum: 17–27; strata with a single PSU: 0
+domain (located): 7,053 children, 316 PSUs, 784 positive
+
+max difference from step 3 weighted prevalences: 1.42e-14 percentage points
+national (domain) prevalence: 9.08% (95% CI 7.45–11.03)
+
+regional prevalence, survey-design 95% CI (logit scale):
+       region  children  clusters  positive   pct  ci_low  ci_high  deff
+     Karamoja       511        18       164 34.44   25.78    44.29  5.11
+    West Nile       500        20       113 22.00   17.32    27.53  1.96
+       Busoga       439        17        94 21.21   13.28    32.10  6.02
+        Lango       497        24        79 12.33    6.78    21.38  6.03
+       Acholi       644        26        89 12.30    8.61    17.27  2.84
+      Bunyoro       639        25        66  9.18    5.70    14.45  3.64
+North Buganda       413        21        47  8.80    4.02    18.20  5.98
+         Teso       516        19        46  8.23    4.16    15.63  5.30
+       Bugisu       400        19        22  4.84    1.81    12.31  4.91
+        Tooro       573        26        34  4.73    2.60     8.46  2.57
+       Bukedi       424        19        14  3.32    1.23     8.66  3.63
+       Ankole       326        18         9  2.58    0.62    10.16  4.46
+South Buganda       520        27         5  0.56    0.21     1.47  0.72
+       Kigezi       380        18         1  0.27    0.04     1.90  1.02
+      Kampala       271        19         1  0.20    0.03     1.47  0.56
+
+[hypothesis 2, design-based] Wald X2 = 226.1 on 14 df; adjusted F = 15.50 on (14, 311) df; p = 2.05e-28
+[second route] weighted logistic regression: fitted regional prevalences match the ratio estimates to 4.12e-13 points; joint Wald chi2 = 177.9 on 14 df, p = 1.74e-30

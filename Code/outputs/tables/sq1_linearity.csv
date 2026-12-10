@@ -1,0 +1,8 @@
+factor,column,knots,spline_wald_chi2,spline_df,spline_p,box_tidwell_p,enters_as
+"Rainfall, month before",precip_lag1,"37.5, 73.6, 110, 167",28.819213432752704,2,5.520613164149922e-07,7.523566438670048e-07,quartiles
+"Rainfall, two months before",precip_lag2,"29.7, 89.2, 118, 175",12.54602144873781,2,0.0018865401719190423,0.013845756793535922,quartiles
+"Soil moisture, month before",soil_moisture,"0.126, 0.201, 0.236, 0.312",2.496469071459561,2,0.2870110576034245,0.12880265598928975,linear per SD
+"Day surface temperature, month before",temp_day_lag1,"24.5, 28.9, 31.9, 36.3",6.415986727579704,2,0.04043767561766035,0.10050618685718991,linear per SD
+"Night surface temperature, month before",temp_night_lag1,"14.4, 18, 19.3, 20.6",7.581817563333799,2,0.022575076710255486,0.006199807137479727,linear per SD
+"Vegetation (NDVI), month before",ndvi_lag1,"0.378, 0.59, 0.686, 0.785",0.050104415439731737,2,0.9752589946508148,0.6941174060835875,linear per SD
+Altitude,ALT_DEM,"933, 1.1e+03, 1.2e+03, 1.83e+03",6.429594999026125,2,0.04016346612164581,0.006996213186013,linear per SD

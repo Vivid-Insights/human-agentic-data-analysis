@@ -1,0 +1,78 @@
+sample: 7,049 children (7,053 minus 4 with wall 'other'), 784 positive, 316 clusters
+
+[separation] levels with no positives or no negatives: 0
+  sparsest levels by positives:
+                         factor           level  children  positive  negative
+Dwelling sprayed, IRS (ref. no) IRS: don't know        41         3        38
+ Wealth quintile (ref. poorest) Wealth: richest       983        10       973
+Dwelling sprayed, IRS (ref. no)        IRS: yes      1014        45       969
+ Wealth quintile (ref. poorest)  Wealth: richer      1059        53      1006
+
+[linearity in the logit] restricted cubic spline (4 knots) vs straight line, cluster-robust Wald:
+                                 factor  spline_wald_chi2  spline_df  spline_p  box_tidwell_p     enters_as
+                 Rainfall, month before           28.8192          2    0.0000         0.0000     quartiles
+            Rainfall, two months before           12.5460          2    0.0019         0.0138     quartiles
+            Soil moisture, month before            2.4965          2    0.2870         0.1288 linear per SD
+  Day surface temperature, month before            6.4160          2    0.0404         0.1005 linear per SD
+Night surface temperature, month before            7.5818          2    0.0226         0.0062 linear per SD
+        Vegetation (NDVI), month before            0.0501          2    0.9753         0.6941 linear per SD
+                               Altitude            6.4296          2    0.0402         0.0070 linear per SD
+
+[VIF] max 5.36 (Night surface temperature, month before (per SD)); above 5: {'Night surface temperature, month before (per SD)': 5.36}
+[events per parameter] 784 / 27 = 29.0
+
+[main model] converged: True; warnings: none
+  n = 7,049; pseudo-R2 (McFadden) = 0.182; max |coef| = 2.45; max SE = 0.71
+                                            term   aOR  ci_low  ci_high            p
+                                Age 12–23 months 2.132   1.493    3.045 3.140975e-05
+                                Age 24–35 months 3.924   2.856    5.391 3.261354e-17
+                                Age 36–47 months 3.857   2.856    5.208 1.283590e-18
+                                Age 48–59 months 4.786   3.448    6.643 7.975847e-21
+                                          Female 1.086   0.937    1.258 2.722208e-01
+                       Slept under a treated net 0.669   0.553    0.809 3.363992e-05
+                                        IRS: yes 0.226   0.132    0.387 5.955656e-08
+                                 IRS: don't know 0.790   0.197    3.168 7.394885e-01
+                                  Wealth: poorer 0.815   0.641    1.036 9.479233e-02
+                                  Wealth: middle 0.804   0.557    1.160 2.440667e-01
+                                  Wealth: richer 0.347   0.210    0.573 3.604058e-05
+                                 Wealth: richest 0.087   0.038    0.197 5.205470e-09
+                                           Rural 1.504   0.791    2.857 2.132144e-01
+                                  Finished floor 0.971   0.683    1.382 8.718152e-01
+                                   Finished wall 1.905   1.231    2.948 3.831925e-03
+                                   Finished roof 0.341   0.225    0.516 3.693745e-07
+            Soil moisture, month before (per SD) 0.927   0.754    1.141 4.750415e-01
+  Day surface temperature, month before (per SD) 1.428   1.058    1.928 2.004013e-02
+Night surface temperature, month before (per SD) 0.980   0.672    1.428 9.165856e-01
+        Vegetation (NDVI), month before (per SD) 1.406   1.043    1.895 2.524316e-02
+                               Altitude (per SD) 0.764   0.542    1.078 1.254307e-01
+              Rainfall, month before: quartile 2 0.669   0.422    1.062 8.836498e-02
+              Rainfall, month before: quartile 3 0.934   0.545    1.602 8.040733e-01
+              Rainfall, month before: quartile 4 1.250   0.679    2.300 4.730038e-01
+         Rainfall, two months before: quartile 2 0.840   0.490    1.440 5.262072e-01
+         Rainfall, two months before: quartile 3 0.626   0.352    1.116 1.122377e-01
+         Rainfall, two months before: quartile 4 1.067   0.635    1.792 8.067307e-01
+
+[hypothesis 1] joint Wald chi2 = 481.6, df = 27, p = 9.54e-85
+[ranking by joint Wald chi2]
+                                                factor  wald_chi2  df       p
+1                               Age (ref. 0–11 months)   121.3679   4  0.0000
+2                       Wealth quintile (ref. poorest)    51.5074   4  0.0000
+3                      Dwelling sprayed, IRS (ref. no)    29.5633   2  0.0000
+4                             Roof (ref. not finished)    25.8481   1  0.0000
+5                  Slept under a treated net (ref. no)    17.2002   1  0.0000
+6                             Wall (ref. not finished)     8.3618   1  0.0038
+7        Rainfall, month before (ref. lowest quartile)     5.8544   3  0.1189
+8       Day surface temperature, month before (per SD)     5.4084   1  0.0200
+9   Rainfall, two months before (ref. lowest quartile)     5.2874   3  0.1519
+10            Vegetation (NDVI), month before (per SD)     5.0071   1  0.0252
+11                                   Altitude (per SD)     2.3482   1  0.1254
+12                              Residence (ref. urban)     1.5495   1  0.2132
+13                                     Sex (ref. male)     1.2055   1  0.2722
+14                Soil moisture, month before (per SD)     0.5102   1  0.4750
+15                           Floor (ref. not finished)     0.0260   1  0.8718
+16    Night surface temperature, month before (per SD)     0.0110   1  0.9166
+
+[SE] cluster-robust / conventional: median 1.44, range 0.92–2.23
+[night temperature] aOR 0.980 (0.672–1.428) with day temperature; 1.058 (0.733–1.527) without
+
+[weighted check] warnings: none; terms changing direction: ['Wealth: middle', 'Night surface temperature, month before (per SD)', 'Rainfall, month before: quartile 3', 'Rainfall, two months before: quartile 2']; terms changing side of p = 0.05: ['Wealth: richer', 'Finished wall', 'Vegetation (NDVI), month before (per SD)']

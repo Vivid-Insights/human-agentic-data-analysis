@@ -1,0 +1,28 @@
+,VIF
+Age 12–23 months,1.5919964493136112
+Age 24–35 months,1.606231377054244
+Age 36–47 months,1.6244058167572788
+Age 48–59 months,1.6263249671570348
+Female,1.0026950346023562
+Slept under a treated net,1.0280162313368006
+IRS: yes,1.2029274168077906
+IRS: don't know,1.0109716212813025
+Wealth: poorer,2.0330763610521627
+Wealth: middle,2.530342394623284
+Wealth: richer,3.127620422385381
+Wealth: richest,4.433011284401695
+Rural,1.5172880756521137
+Finished floor,3.039142163831071
+Finished wall,2.537342161343761
+Finished roof,3.2290631603390754
+"Soil moisture, month before (per SD)",1.4659761943646963
+"Day surface temperature, month before (per SD)",4.102409214251709
+"Night surface temperature, month before (per SD)",5.361614134242327
+"Vegetation (NDVI), month before (per SD)",3.0044660462020563
+Altitude (per SD),4.172278973477202
+"Rainfall, month before: quartile 2",1.8700061950858216
+"Rainfall, month before: quartile 3",2.5044064808760393
+"Rainfall, month before: quartile 4",2.7317799626011836
+"Rainfall, two months before: quartile 2",1.9342674247440854
+"Rainfall, two months before: quartile 3",2.3328022332252027
+"Rainfall, two months before: quartile 4",2.4965186941244175
