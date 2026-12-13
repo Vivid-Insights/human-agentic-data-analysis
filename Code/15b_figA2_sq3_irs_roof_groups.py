@@ -1,15 +1,15 @@
-"""Step 3, sub-question 3, Figure 7: share of children testing positive in the four groups the
+"""Step 3, sub-question 3, Appendix Figure A2 (Figure 7 in the report until 2026-12-13): share of children testing positive in the four groups the
 transmission model uses, sprayed or not x finished roof or not.
 
-Run with:  cd Code && uv run python 15b_fig7_sq3_irs_roof_groups.py   (after 04_merge_env.py)
+Run with:  cd Code && uv run python 15b_figA2_sq3_irs_roof_groups.py   (after 04_merge_env.py)
 
 Reads   outputs/data/analysis.parquet
 Writes  outputs/tables/sq3_irs_roof_groups.csv
-        outputs/figures/fig7_sq3_irs_roof_groups.png (and dark/)
+        outputs/figures/figA2_sq3_irs_roof_groups.png (and dark/)
 
-Unweighted, like Figure 1: it describes the children behind the model's groups. The 41 children
+Unweighted, like Figure 2: it describes the children behind the model's groups. The 41 children
 whose household did not know whether it had been sprayed are left out. Descriptive only; the
-adjusted associations remain those of Figure 3.
+adjusted associations remain those of Figure 4.
 """
 
 from __future__ import annotations
@@ -25,8 +25,8 @@ import viz_style as vs
 CODE = Path(__file__).resolve().parent
 DATA = CODE / "outputs" / "data" / "analysis.parquet"
 TABLE = CODE / "outputs" / "tables" / "sq3_irs_roof_groups.csv"
-NAME = "fig7_sq3_irs_roof_groups"
-HOUSEHOLD = 1   # household factors: second series colour, as in Figures 1, 3 and 6
+NAME = "figA2_sq3_irs_roof_groups"
+HOUSEHOLD = 1   # household factors: second series colour, as in Figures 2, 4 and 7
 
 GROUPS = [(0, 0, "Not sprayed,\nroof not finished"), (0, 1, "Not sprayed,\nfinished roof"),
           (1, 0, "Sprayed,\nroof not finished"), (1, 1, "Sprayed,\nfinished roof")]

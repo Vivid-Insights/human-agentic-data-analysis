@@ -1,13 +1,13 @@
-"""Step 4, sub-question 1, Figure 3: forest plot of the adjusted odds ratios.
+"""Step 4, sub-question 1, Figure 4: forest plot of the adjusted odds ratios.
 
-Run with:  cd Code && uv run python 13_fig3_sq1_forest.py   (after 12_sq1_logistic.py)
+Run with:  cd Code && uv run python 13_fig4_sq1_forest.py   (after 12_sq1_logistic.py)
 
 Reads   outputs/tables/sq1_coefficients.csv   (exported by 12_sq1_logistic.py; no refit here)
         outputs/tables/sq1_hypothesis1.csv    (n, positives and clusters for the source note)
-Writes  outputs/figures/fig3_sq1_forest.png        (light)
-        outputs/figures/dark/fig3_sq1_forest.png   (dark)
+Writes  outputs/figures/fig4_sq1_forest.png        (light)
+        outputs/figures/dark/fig4_sq1_forest.png   (dark)
 
-One row per term, in the model's order, coloured by factor group as in Figures 1 and 2
+One row per term, in the model's order, coloured by factor group as in Figures 2 and 3
 (child blue, household orange, environmental green). Point: adjusted odds ratio; bar: 95%
 confidence interval; horizontal axis on a log scale with a reference line at 1. The aOR and
 interval are printed at the right of each row, taken from the table.
@@ -27,8 +27,8 @@ import viz_style as vs
 CODE = Path(__file__).resolve().parent
 COEF = CODE / "outputs" / "tables" / "sq1_coefficients.csv"
 H1 = CODE / "outputs" / "tables" / "sq1_hypothesis1.csv"
-NAME = "fig3_sq1_forest"
-GROUP_COLOUR = {"child": 0, "household": 1, "environment": 2}  # same assignment as Figures 1 and 2
+NAME = "fig4_sq1_forest"
+GROUP_COLOUR = {"child": 0, "household": 1, "environment": 2}  # same assignment as Figures 2 and 3
 GROUP_LABEL = {"child": "Child factor", "household": "Household factor", "environment": "Environmental factor"}
 
 

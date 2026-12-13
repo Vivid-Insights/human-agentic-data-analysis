@@ -306,6 +306,8 @@ Which factors are most strongly associated with malaria infection in children un
    - Levers: IRS coverage and the share of finished roofs. Age and wealth are held at each region's observed distribution.
    - Sample: the same 7,053 children, by region.
    - Answer: modelled prevalence by region under each scenario, with a range across the parameter values. Either the change differs between regions by more than that range, or it does not. If the levers cannot be linked to the model in a defensible way, that is the answer and is reported as such.
+   - *Revised 2026-12-13, decision by the user on Claude's recommendation.* The transmission model was built and run (two versions, under `Analysis`). Calibrated to prevalence alone, it put R just above 1 (even biting), or well below published entomological estimates (uneven biting), and sent prevalence to zero under most spraying scenarios. These are consequences of an assumption the data cannot check. The report therefore answers sub-question 3 without mosquito feedback: the adjusted odds ratios applied to each region's new mix of children (part B). The report's wording is now "How would malaria prevalence among children under five in each region change if more homes were sprayed with insecticide or had finished roofs?", and its `Introduction` no longer describes a transmission model. Hypothesis 3 still reads "modelled prevalence"; the model is now part B. The transmission model, its R₀ and its curves stay here as the record.
+   - *Revised again 2026-12-13, at the user's request: the transmission model is back in the report beside part B (decision and reasons under `Analysis`).* The report's wording is now "If more homes were sprayed with insecticide or had finished roofs, how would malaria prevalence among children under five change in each region, how quickly, and would transmission fall below the level at which it sustains itself?" The two added clauses carry the user's questions about time to curb and R above or below 1. The `Introduction` again describes the transmission model.
 
 *Superseded (2026-12-07), reversed 2026-12-10: a third sub-question, "In a human–mosquito compartmental model calibrated to each region's prevalence, how would malaria change under 'what if' changes to the selected factors?", dropped by the user. Sub-question 1 then also took the top 4 factors to feed that model.*
 
@@ -358,9 +360,9 @@ Gaps to close: a source for NDVI, soil moisture and altitude; one for weighting 
 
 ### Sub-question 1: factors associated with malaria infection
 
-**Step 3, Figures 1 and 2 (in the report).** Agreed with the user before they were drawn. Both are unweighted and use the 7,053 children of the analysis dataset; the numbers plotted are in `Code/outputs/tables/`.
-- Figure 1 (`fig1_positivity_by_factor.csv`): share positive by category of each child and household factor. Overall 784 of 7,053 positive (11.1%).
-- Figure 2 (`fig2_binned_positivity.csv`): share positive by cluster against each environmental factor, with the binned line.
+**Step 3, Figures 2 and 3 in the report (numbered 1 and 2 until the model diagram was inserted as Figure 1 on 2026-12-13).** Agreed with the user before they were drawn. Both are unweighted and use the 7,053 children of the analysis dataset; the numbers plotted are in `Code/outputs/tables/`.
+- Figure 2 (`fig2_positivity_by_factor.csv`): share positive by category of each child and household factor. Overall 784 of 7,053 positive (11.1%).
+- Figure 3 (`fig3_binned_positivity.csv`): share positive by cluster against each environmental factor, with the binned line.
   - The unit is the cluster-month: 318 cells from 316 clusters, since two clusters were interviewed in both December and January.
   - An assertion confirms that the environmental values do not vary within a cell.
   - Children per cell: 1–50, median 22. Cells with no positive child: 164. Highest cell positivity: 66.7%.
@@ -368,9 +370,9 @@ Gaps to close: a source for NDVI, soil moisture and altitude; one for weighting 
 
 Colours are fixed by factor group in every figure: child factors take the first palette colour, household factors the second, environmental factors the third. A light and a dark version of each figure are in `Code/outputs/figures/` and `Code/outputs/figures/dark/`. The documents embed the light version.
 
-**Full descriptive numbers behind Figures 1 and 2.** The report gives only the main patterns; every group and every binned value is kept here, from `fig1_positivity_by_factor.csv` and `fig2_binned_positivity.csv`. All values are unweighted % positive.
+**Full descriptive numbers behind Figures 2 and 3.** The report gives only the main patterns; every group and every binned value is kept here, from `fig2_positivity_by_factor.csv` and `fig3_binned_positivity.csv`. All values are unweighted % positive.
 
-| Factor (Figure 1) | Groups: % positive (children) |
+| Factor (Figure 2) | Groups: % positive (children) |
 | --- | --- |
 | Age, months | 0–11: 4.4 (1,408); 12–23: 8.1 (1,352); 24–35: 13.2 (1,396); 36–47: 13.9 (1,451); 48–59: 15.7 (1,446) |
 | Sex | Male: 10.9 (3,603); Female: 11.4 (3,450) |
@@ -382,7 +384,7 @@ Colours are fixed by factor group in every figure: child factors take the first 
 | Wall | Not finished: 13.5 (4,876); Finished: 5.7 (2,173); 4 "other" excluded |
 | Roof | Not finished: 20.4 (2,632); Finished: 5.6 (4,421) |
 
-| Factor (Figure 2) | % positive in each tenth of cluster-months, lowest to highest value of the factor |
+| Factor (Figure 3) | % positive in each tenth of cluster-months, lowest to highest value of the factor |
 | --- | --- |
 | Rainfall, month before | 23.6, 14.8, 9.6, 4.8, 7.6, 13.3, 12.7, 7.9, 9.4, 0.7 |
 | Rainfall, two months before | 24.8, 3.5, 7.0, 7.4, 13.0, 8.7, 6.9, 7.7, 12.8, 16.2 |
@@ -514,11 +516,11 @@ References: age 0–11 months, male, no net, no IRS, poorest, urban, not finishe
 - Terms changing direction (crossing aOR = 1), all with p > 0.05 in both models: wealth middle, night temperature, rainfall month before Q3, rainfall two months before Q2.
 - Terms changing side of p = 0.05: wealth richer, finished wall, NDVI.
 
-*Not interpreted here.* The finished-wall odds ratio is above 1 after adjustment, the opposite direction to its unadjusted share in Figure 1. Wall, floor, roof and wealth are correlated (ρ 0.50–0.73, Figure A1), so this estimate is net of the others; its meaning is for step 5.
+*Not interpreted here.* The finished-wall odds ratio is above 1 after adjustment, the opposite direction to its unadjusted share in Figure 2. Wall, floor, roof and wealth are correlated (ρ 0.50–0.73, Figure A1), so this estimate is net of the others; its meaning is for step 5.
 
 *Written into the report (agreed with the user).*
 - `Methods` and `Results` paragraphs under "Sub-question 1".
-- Figure 3: a forest plot of all 27 adjusted odds ratios, drawn by `Code/13_fig3_sq1_forest.py` from `sq1_coefficients.csv` without refitting.
+- Figure 4: a forest plot of all 27 adjusted odds ratios, drawn by `Code/13_fig4_sq1_forest.py` from `sq1_coefficients.csv` without refitting.
 - One sentence in `Results` names the three estimates whose intervals include 1 with survey weights:
   - richer quintile 0.65 (0.33–1.26);
   - finished wall 1.70 (0.96–3.01);
@@ -529,7 +531,7 @@ Correction made before anything entered the report: the first version of the tab
 
 ### Sub-question 2: malaria prevalence by region
 
-**Step 3, Figures 4 and 5 in the report (numbered 3 and 4 until the step 4 forest plot was inserted before them).** Agreed with the user before they were drawn; the optional map of cluster points was dropped by the user.
+**Step 3, Figures 5 and 6 in the report (numbered 3 and 4 until the step 4 forest plot was inserted before them, then 4 and 5 until the model diagram was inserted as Figure 1).** Agreed with the user before they were drawn; the optional map of cluster points was dropped by the user.
 - The numbers come from `Code/09_regional_prevalence.py`, written to `Code/outputs/tables/regional_prevalence.csv`.
 - Each region's prevalence is Σ(weight × positive) / Σ(weight), with weight = `hv005` / 1,000,000, over the 7,053 children in located clusters.
 - Computing it on this subset gives the same point estimate as treating the subset as a subpopulation of the full design; the two differ only in the standard error. That choice is left to step 4, so no interval is drawn.
@@ -553,11 +555,11 @@ Correction made before anything entered the report: the first version of the tab
 | Kigezi | 380 | 18 | 1 | 0.26 | 0.27 |
 | Kampala | 271 | 19 | 1 | 0.37 | 0.20 |
 
-Map construction (`Code/10_fig4_region_map.py`):
+Map construction (`Code/10_fig5_region_map.py`):
 - Shapefile names were matched to the DHS names, with "South Central" → South Buganda and "North Central" → North Buganda. The duplicate Bukedi polygon was dropped. The script fails if any region is unmatched, and all 15 matched.
 - Labels sit at each region's pole of inaccessibility (shapely `polylabel`). The first version used `representative_point()`, which put the North Buganda and Kigezi labels on region edges.
 - Kampala is labelled outside with a leader line.
-- The outcome (prevalence) has its own colour, plum, used in both Figures 4 and 5 and kept distinct from the three factor-group colours.
+- The outcome (prevalence) has its own colour, plum, used in both Figures 5 and 6 and kept distinct from the three factor-group colours.
 - Kigezi, Kampala and South Buganda each rest on 1 to 5 positive children. Their percentages are correspondingly sensitive to single cases, which matters when intervals are added in step 4.
 
 **Step 4, confidence intervals and the test of hypothesis 2 (`Code/14_sq2_regional_ci.py`; outputs `Code/outputs/tables/sq2_*`).**
@@ -609,17 +611,17 @@ Design effects of 2–6 in most regions show how strongly positive cases cluster
 - The cluster sandwich was therefore computed by hand for the sub-question 1 weighted model: bread = inverse weighted Hessian; meat = cluster sums of weighted scores, with the G/(G−1)·(n−1)/(n−k) correction.
 - It matches `statsmodels` exactly: coefficients to 8 × 10⁻¹⁵, standard-error ratio 1.0000 for every term. The warning does not affect these results.
 
-*Figure 5.*
-- Redrawn by `11_fig5_region_ranked.py` with the 95% intervals as bars, reading `sq2_regional_ci.csv` and `sq2_hypothesis2.csv` instead of recomputing.
-- Interval limits below 1% are printed to two decimals, so that 0.03% does not show as "0.0". Point estimates stay at one decimal, matching Figure 4 and the text.
+*Figure 6.*
+- Redrawn by `11_fig6_region_ranked.py` with the 95% intervals as bars, reading `sq2_regional_ci.csv` and `sq2_hypothesis2.csv` instead of recomputing.
+- Interval limits below 1% are printed to two decimals, so that 0.03% does not show as "0.0". Point estimates stay at one decimal, matching Figure 5 and the text.
 
 ### Sub-question 3: what if more homes were sprayed or had finished roofs
 
-**Step 3, Figures 6 and 7 (in the report).** Proposed and agreed with the user before they were drawn.
-- A scatter of regional prevalence against regional coverage was considered and not proposed. With 15 points, it invites reading a region-level pattern as if it applied to individual children (the ecological fallacy). Figure 6 shows the same numbers without implying that.
+**Step 3, the levers chart (Figure 7 in the report, numbered 6 until the model diagram was inserted as Figure 1) and the four-group chart (Figure 7 at the time, moved to this appendix as Figure A2 on 2026-12-13).** Proposed and agreed with the user before they were drawn.
+- A scatter of regional prevalence against regional coverage was considered and not proposed. With 15 points, it invites reading a region-level pattern as if it applied to individual children (the ecological fallacy). Figure 7 shows the same numbers without implying that.
 - Coverage is measured over children, not households. Why: the model's population and the outcome's are children under five, so the levers are measured over the same children. This rests on the design of the analysis, not on an external source.
 
-*Regional lever coverage* (`Code/outputs/tables/sq3_region_levers.csv`, written once by `15_fig6_sq3_levers_by_region.py` and to be read by the model):
+*Regional lever coverage* (`Code/outputs/tables/sq3_region_levers.csv`, written once by `15_fig7_sq3_levers_by_region.py` and to be read by the model):
 - Weighted % of children in a home sprayed in the past 12 months, over children with a known answer (7,012).
 - Weighted % of children under a finished roof.
 
@@ -655,6 +657,10 @@ North Buganda has no sprayed child in the sample (0 of 406), and Bunyoro and Ank
 
 The smallest group, sprayed with a finished roof, has 467 children and 15 positives. Each group is unadjusted; the adjusted odds ratios for IRS (0.23) and finished roof (0.34) are the ones the model will use.
 
+![Figure A2](Code/outputs/figures/figA2_sq3_irs_roof_groups.png)
+
+<small><b>Figure A2.</b> Percentage of children testing positive by microscopy in each combination of dwelling spraying (past 12 months) and roof material, with the number of children in each group. Unweighted; 7,012 children whose household knew whether it had been sprayed, 781 of them positive. Grey line: all 7,012 children, 11.1%. Each group is compared with no other factor held fixed; the adjusted associations are in Figure 4 of the report. `Code/15b_figA2_sq3_irs_roof_groups.py`.</small>
+
 **Agreed with the user for step 4 (2026-12-10).** Two model outputs are added to the sub-question 3 plan, with the method to be proposed and agreed before anything is run:
 - compartmental curves: the share of children (and mosquitoes) in each state over time, from each region's calibrated starting equilibrium to its new level under each scenario, for a few contrasting regions;
 - the basic reproduction number R₀ for each region at its observed levels, and the controlled reproduction number under each scenario, each with a range across plausible parameter values.
@@ -662,6 +668,304 @@ The smallest group, sprayed with a finished roof, has 467 children and 15 positi
 Why R₀ is included: its threshold at 1 says whether an intervention could interrupt transmission, not only lower prevalence. The source is to be read in full before it is cited (Smith et al., 2012, so far read as abstract only).
 
 Two cautions recorded now, to be carried into `Methods`. First, R₀ here is calibrated from one survey with published mosquito parameters, not measured. Second, the curves have no seasonality, because the data are one December–January snapshot: they show the path between two steady states, not a monthly forecast.
+
+**Step 4 method, agreed with the user (2026-12-11).** Proposed by Claude, with sources read first; the user agreed the model and Claude's recommendations, then chose the scenario levels.
+
+*Sources read for the model.*
+
+| Source | How read | What it supplies |
+| --- | --- | --- |
+| Smith et al. (2012) | Full text (Europe PMC XML); equations read from the formula images of Boxes 7 and 8 | The two-equation model of Smith and McKenzie (Box 7): dx/dt = m·a·b·z·(1 − x) − r·x; dz/dt = a·c·x·(e^(−g·v) − z) − g·z. R₀ = m·a²·b·c·e^(−g·v) / (g·r) (Box 8, written there as λS²P·bc/r). Notation (Box 2). Malaria is not endemic if R₀ < 1, or, after control, if R꜀ < 1 (Figure 2 legend). |
+| Smith & McKenzie (2004) | Full text (Europe PMC XML) | Worked values: a = 0.3, b = 0.5, c = 0.5, g = 0.1 (about 10-day mosquito life), r = 0.01 (100-day infection). |
+| Mandal et al. (2011) | Full text, Table 4 | Ranges: a 0.01–0.5 per day; b 0.2–0.5; c 0.5; m 0.5–40; r 0.005–0.05 per day; mosquito death rate 0.05–0.5 per day; mosquito latent period 5–15 days. |
+| Bretscher et al. (2011) | Full PDF, supplied by the user | Mean duration of untreated *P. falciparum* infection, Navrongo cohort (216 people): 54.9 days (gamma), 139.9 (Weibull, best fit), 205.3 (lognormal), 219.7 (exponential, worst fit); malariatherapy about 200 days (citing Sama et al. 2006a). The authors warn that models assuming exponential infection survival "may be biased". |
+| Brady et al. (2016) | Full text (Europe PMC XML) | Vectorial capacity V = m·a²·pⁿ / (−ln p) (Box 1); the elasticity of V to biting is 2 (Table 1). Why reducing bites acts on both sides of the cycle. |
+| Uganda Ministry of Health (2023) | PDF text | "At least 90% of the population at risk are protected through appropriate vector control" (Strategy 1.1, p. 38). Spraying to extend to West Nile, Acholi, Lango, Teso, Bukedi and Busoga, not Karamoja (pp. 32, 63). Shift toward *An. arabiensis* where spraying has been done (p. 27). No target for roofs. |
+| WHO (2024), IRS operational manual | Landing page only (screenshot from the user); the PDF returns 403 to scripted requests | Not used. Its section 1.1.7, "Coverage targets", is not read. An "80% or more" figure attributed to WHO by a secondary source is not used. |
+
+Smith et al. (2014, *Trans R Soc Trop Med Hyg*) was found but its full text did not download; it is not used.
+
+*The model.* Each region holds four groups of children (sprayed or not × finished roof or not), with weights wᵢ equal to the region's weighted share of children in each group, over children with a known spraying answer. Each group's exposure to bites, εᵢ, relative to an unsprayed child under an unfinished roof, is ε_IRS if sprayed times ε_roof if under a finished roof.
+- Children: dxᵢ/dt = εᵢ·m·a·b·z·(1 − xᵢ) − r·xᵢ.
+- Mosquitoes: dz/dt = a·c·(Σ wᵢ·εᵢ·xᵢ)·(e^(−g·v) − z) − g·z.
+- With every εᵢ = 1 this is the Smith and McKenzie model above.
+
+*Why the adjusted odds ratios are the exposure factors.* At equilibrium xᵢ / (1 − xᵢ) = εᵢ·m·a·b·z / r, so the odds ratio between two groups in the same region equals the ratio of their exposures. ε_IRS = 0.23 and ε_roof = 0.34, the adjusted odds ratios of sub-question 1, therefore enter directly, with no conversion from odds ratio to risk ratio. This is Claude's derivation from the model's equations, not a cited result. Regions with almost no sprayed children (North Buganda, Bunyoro, Ankole) use the same national value, which is the only estimate available.
+
+*Both sides of the cycle (agreed).* Lower exposure means fewer bites on the protected child, and so both less infection in the child and fewer mosquitoes infected from that child (the εᵢ in the mosquito equation). Why: in Ross–Macdonald models biting enters twice, as a² (Smith et al., 2012), and the elasticity of vectorial capacity to biting is 2 (Brady et al., 2016). The odds ratio measures only the child's side, so the model is also run with εᵢ removed from the mosquito equation ("child side only") and reported as the lower bound.
+
+*Calibration.* For each region, the mosquito density m is chosen so that the model's equilibrium reproduces the weighted regional prevalence of sub-question 2. Once calibrated, the equilibrium depends only on a·c/g and the two exposure factors: b, r, m and v are absorbed. They set only the speed of the curves.
+
+*Reproduction numbers.* With both sides, R = m·a²·b·c·e^(−g·v)/(g·r) × Σ wᵢ·εᵢ²; with the child side only, × Σ wᵢ·εᵢ. Reported per region:
+- R꜀ at current coverage. This is the reproduction number with today's spraying and roofs and with everything else in place (nets, treatment). It is what the plan above called "R₀ at observed levels".
+- R꜀ under each scenario.
+- R₀ with no spraying and no finished roofs (every εᵢ = 1). This is an extrapolation outside the observed coverage.
+
+*Scenarios (agreed).*
+1. Spraying: every region raised to 90% of children in sprayed homes. Why: Uganda's plan targets 90% of the population at risk protected by vector control (p. 38). That target covers vector control in general, not spraying alone; this is stated wherever the scenario is described. Regions already above 90% are unchanged (none are).
+2. Roofs: regions below the national share of children under a finished roof (73.7%, read from `sq3_region_levers.csv`, not typed in) are raised to it; regions above are unchanged. Why: no policy sets a roof target, so this is an illustrative catch-up anchored in the survey's own national level. It is labelled illustrative.
+3. Combined: both at once.
+
+Children newly sprayed, or newly under a finished roof, are drawn at random from those without, independently of the other lever. So each scenario keeps the other lever's distribution as it is, and the order in which the two are applied makes no difference.
+
+*Parameters.*
+
+| Parameter | Central | Range | Source |
+| --- | --- | --- | --- |
+| a, human bites per mosquito per day | 0.3 | 0.01–0.5 | Smith & McKenzie (2004); range Mandal et al. (2011) |
+| b, chance an infectious bite infects a child | 0.5 | 0.2–0.5 | same |
+| c, chance a mosquito is infected biting an infected child | 0.5 | fixed (no range given) | same |
+| g, mosquito death rate per day | 0.1 | 0.05–0.5 | same |
+| v, days for the parasite to develop in the mosquito | 10 | 5–15 | Mandal et al. (2011) range; 10 is the midpoint, labelled as such |
+| r, recovery rate per day | 0.01 (100 days) | 0.0045–0.018 (220 to 55 days) | central Smith & McKenzie (2004); range Bretscher et al. (2011), untreated infections |
+| m, mosquitoes per person | calibrated | — | sub-question 2 prevalence |
+| ε_IRS, ε_roof | 0.23, 0.34 | their 95% CIs | sub-question 1 |
+
+*Ranges.* 2,000 draws with a fixed seed. a and g are drawn uniformly over their ranges (the sources give ranges, not distributions, so uniform is a choice, not a finding). Each log odds ratio is drawn from a normal with its cluster-robust standard error. The two are drawn independently, because the covariance between them was not exported from the sub-question 1 fit; this is an approximation. Each regional prevalence is drawn on the logit scale from its sub-question 2 interval. The range reported is the 2.5th to 97.5th percentile of the draws: a range across plausible values, not a confidence interval.
+
+*Curves.* Children infected and mosquitoes infectious over three years, from the calibrated equilibrium, with each scenario switched on at time 0, at central parameters. Regions chosen by a rule fixed before running: the highest prevalence, the highest current spraying coverage, and the median prevalence.
+
+*Assumptions, to carry into `Methods`.*
+- Children under five stand in for the whole human reservoir; there is no prevalence for older ages in the data.
+- The parameters are generic, from reviews and a Ghanaian cohort, not Ugandan. The plan's note of a shift toward the outdoor-biting *An. arabiensis* where spraying has been done (p. 27) is not represented.
+- No superinfection, acquired immunity, seasonality or imported infection. If R꜀ falls below 1 the model sends prevalence to zero; that is a property of the model, not a prediction of elimination.
+- Constant recovery (exponential infection survival), which Bretscher et al. (2011) found fitted their data worst.
+- Spraying acts only through bites on the sprayed household's children. Its effect in killing mosquitoes (a community effect) is not added, beyond what the odds ratio already contains.
+
+**First run (2026-12-11): the method does not hold up; on hold pending the user's decision.** `Code/17_sq3_transmission_model.py` ran and passed all its checks:
+- calibration reproduces each regional prevalence (largest error 2 × 10⁻¹² points);
+- the homogeneous case gives R = (1 + K·x)/(1 − x) exactly;
+- the model's within-region odds ratios equal ε_IRS and ε_roof;
+- a 20-year simulation reaches the computed equilibrium.
+
+The problem is in what the model implies, not in the code. Without superinfection, immunity or uneven biting, a region's prevalence fixes its reproduction number close to 1. At central parameters, R꜀ at current coverage is 1.00 (Kampala, Kigezi) to 2.35 (Karamoja). Any intervention that cuts bites by more than that margin sends the model's prevalence to zero. Under 90% spraying, every region's central value is 0, with central R꜀ 0.15–0.51. The upper end of the range across draws is also 0 in every region, both sides included. With the child side only, the upper end is 2.85% (Karamoja) and 3.08% (Lango). These are properties of the model's structure. They are not reported as findings. Outputs kept in `Code/outputs/tables/sq3_model_*`.
+
+**Superinfection checked and rejected (2026-12-11).** The user chose superinfection (Macdonald–Dietz, Smith et al. 2012 Box 6), on Claude's advice that it would raise the calibrated R.
+- Read from the formula images: recovery under superinfection is ρ(h, r) = h / (e^(h/r) − 1). Equilibrium prevalence is then 1 − e^(−h/r).
+- Calibrated to the same prevalence, this gives a lower R, not a higher one: 1.86 against 2.31 at 34.44%, and 1.48 against 1.67 at 21.21% (K = 1.5). Slower clearance means less transmission is needed to sustain the same prevalence.
+- The advice was wrong. It was corrected before anything was run with it.
+
+**What the literature says about calibrating R from prevalence.** Smith et al. (2007), full text read:
+- They estimated R₀ for 121 African populations from the entomological inoculation rate together with prevalence. The estimates "range from near one to more than 3,000"; median 115, interquartile range 30–815.
+- They cite an earlier estimate of 2,000–5,000 for Lira, Uganda.
+- Uneven biting raises R₀ by the factor 1 + α, where α is the squared coefficient of variation of biting rates (the "index of biting disparity").
+- Their α and b/r estimates come from Smith et al. (2005, *Nature*). That paper did not download (Europe PMC returns an error); it is to be requested from the user.
+
+Our survey has no entomological measure, so prevalence alone has to fix R. That is why a model with even biting puts R near 1.
+
+**Revised method, option C, agreed with the user (2026-12-13).** This supersedes the first run.
+
+*Smith et al. (2005): abstract only.* Read from the user's screenshot of the Nature page; the full text is paywalled and the author manuscript did not download. The abstract states:
+- "20% of people receive 80% of all infections";
+- "individual infections last about six months on average, per infectious bite";
+- "children who clear infections are not immune to new infections".
+
+*Biting disparity α = 4.08.* This is Claude's derivation, not a number printed in the source. Under a gamma distribution of biting weights with mean 1 and variance α (the distribution Smith et al. 2007 say the 2005 analysis used), the top 20% of people receive 80% of infections when α = 4.08 (shape 0.245). R₀ is then larger by 1 + α ≈ 5.1 (Smith et al., 2007). For comparison, the top 20% receive 52% when α = 1 and 65% when α = 2.
+
+*Part B, no mosquito feedback (the answer the data support).* In each region, group odds are εᵢ × O, with εᵢ the adjusted odds ratios, and O chosen so that the groups average to the observed regional prevalence. A scenario re-weights the groups to the new mix of children. The force of infection is held as it is. No mosquito parameter enters. Uncertainty comes from the odds ratio and prevalence intervals. This replaces "child side only" as the lower bound.
+
+*Part A, transmission with uneven biting.*
+1. Each child has a biting weight s drawn from the gamma distribution above, independent of spraying and roof. A child's force of infection is εᵢ·s·H, where H = m·a·b·z.
+2. Superinfection (Macdonald–Dietz): recovery ρ(h, r) = h/(e^(h/r) − 1). Why include it, when on its own it lowered R: the 20/80 estimate was made with "the Γ distribution and the equations for superinfection" (Smith et al., 2007, describing the 2005 analysis), so using α without it would mix two models.
+   - Group prevalence: 1 − (1 + α·εᵢ·u)^(−1/α), with u = H/r.
+   - Mosquito infection weights each child by εᵢ·s, so protection still acts on both sides.
+   - R = m·a²·b·c·e^(−g·v)/(g·r) × (1 + α) × Σ wᵢ·εᵢ².
+3. With uneven biting, a group's odds ratio no longer equals its exposure ratio, so ε_IRS and ε_roof are calibrated. They are chosen so that a logistic regression of the model's expected positives, with the sub-question 1 counts of children per region and group, region fixed effects and the two levers, returns the adjusted odds ratios 0.23 and 0.34. This is a calibration choice; it mirrors what the sub-question 1 regression would estimate if the model were true.
+4. Sensitivity: Part A also at α = 1 and α = 2, central parameters, appendix only.
+
+Scenarios, ranges and curve regions are unchanged. The six-months-per-bite figure is b/r. It is not used, because the calibration absorbs b; r keeps the Bretscher range and sets the speed of the curves.
+
+**Run of option C (2026-12-13)** (`Code/18_sq3_scenarios.py`; outputs `Code/outputs/tables/sq3_scen_*`). Checks, all passed:
+- both parts reproduce each regional prevalence (largest error 3 × 10⁻¹³ points);
+- α derived as 4.0845 (shape 0.2448);
+- part A's calibrated exposure factors are ε_IRS = 0.169 and ε_roof = 0.254. From these, the regression on the model's expected positives returns exactly the target log odds ratios (−1.4889, −1.0773);
+- at R = 0.999 the equilibrium prevalence is 0, and at R = 1.001 it is 0.008% (Karamoja);
+- the 500-bin simulation reaches the analytic equilibrium after 30 years (Karamoja: 34.443% current, 0.000% combined).
+
+Central values, % of children infected; the range is the 2.5th to 97.5th percentile of 2,000 draws.
+
+| Region | Observed | B: spraying 90% | B: roofs | B: combined (range) | A: spraying 90% | A: roofs | A: combined (range) | A: R꜀ now (range) | A: R₀ no levers |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Kampala | 0.20 | 0.06 | 0.20 | 0.06 (0.01–0.52) | 0.00 | 0.20 | 0.00 (0.00–0.00) | 1.01 (1.00–1.10) | 16.2 |
+| South Buganda | 0.56 | 0.17 | 0.56 | 0.17 (0.06–0.51) | 0.00 | 0.56 | 0.00 (0.00–0.00) | 1.05 (1.01–1.13) | 15.0 |
+| North Buganda | 8.80 | 2.82 | 8.80 | 2.82 (1.15–6.60) | 0.00 | 8.80 | 0.00 (0.00–0.00) | 2.35 (1.40–4.69) | 18.1 |
+| Busoga | 21.21 | 8.12 | 21.21 | 8.12 (4.51–15.04) | 0.18 | 21.21 | 0.18 (0.00–4.62) | 7.68 (3.16–18.30) | 38.2 |
+| Bukedi | 3.32 | 2.15 | 3.24 | 2.09 (0.75–5.75) | 0.00 | 2.94 | 0.00 (0.00–0.89) | 1.88 (1.24–3.87) | 17.7 |
+| Bugisu | 4.84 | 1.59 | 4.84 | 1.59 (0.58–4.51) | 0.00 | 4.84 | 0.00 (0.00–0.00) | 1.85 (1.22–3.45) | 8.2 |
+| Teso | 8.23 | 4.03 | 5.18 | 2.50 (1.12–5.31) | 0.00 | 0.54 | 0.00 (0.00–0.00) | 2.77 (1.51–5.02) | 6.2 |
+| Karamoja | 34.44 | 13.26 | 21.16 | 7.58 (4.48–13.13) | 4.63 | 16.57 | 0.00 (0.00–1.06) | 15.99 (5.11–27.41) | 17.3 |
+| Lango | 12.33 | 7.57 | 8.36 | 5.06 (2.50–10.22) | 1.97 | 4.22 | 0.00 (0.00–1.11) | 4.92 (2.13–11.11) | 15.6 |
+| Acholi | 12.30 | 4.72 | 7.33 | 2.74 (1.59–4.80) | 0.00 | 1.54 | 0.00 (0.00–0.00) | 3.50 (1.86–4.74) | 5.0 |
+| West Nile | 22.00 | 7.76 | 13.81 | 4.67 (2.94–7.60) | 0.00 | 8.13 | 0.00 (0.00–0.00) | 6.89 (3.08–9.84) | 8.4 |
+| Bunyoro | 9.18 | 2.97 | 9.18 | 2.97 (1.57–5.40) | 0.00 | 9.18 | 0.00 (0.00–0.00) | 2.75 (1.68–4.35) | 12.2 |
+| Tooro | 4.73 | 1.50 | 4.73 | 1.50 (0.75–3.18) | 0.00 | 4.73 | 0.00 (0.00–0.00) | 1.57 (1.22–2.23) | 16.3 |
+| Ankole | 2.58 | 0.80 | 2.58 | 0.80 (0.19–3.46) | 0.00 | 2.58 | 0.00 (0.00–0.00) | 1.31 (1.06–2.29) | 12.6 |
+| Kigezi | 0.27 | 0.08 | 0.27 | 0.08 (0.01–0.62) | 0.00 | 0.27 | 0.00 (0.00–0.00) | 1.02 (1.00–1.13) | 15.4 |
+| All regions | 9.08 | 3.50 | 7.54 | 2.82 (2.04–4.39) | 0.26 | 6.30 | 0.02 (0.00–0.49) | — | — |
+
+Observations, before any decision about reporting:
+- Part A at central values: under spraying at 90%, 12 of 15 regions go to 0; Karamoja (4.63%), Lango (1.97%) and Busoga (0.18%) do not. Under the combined scenario every region goes to 0, and the upper end of the range is at most 4.62% (Busoga).
+- Part A at α = 1 and α = 2 (`sq3_scen_sensitivity.csv`): spraying at 90% gives 0 in every region. With α = 1 the calibrated exposure factors equal the odds ratios exactly, because a gamma with shape 1 under superinfection gives logistic group odds.
+- Part A's R꜀ at current coverage runs from 1.01 (Kampala) to 15.99 (Karamoja). R₀ with no levers runs from 4.97 (Acholi) to 38.18 (Busoga). Smith et al. (2007) put R₀ for 121 African populations, from entomological and prevalence data, at a median of 115 (interquartile range 30–815). Part A's values are below that, because it is calibrated from prevalence alone.
+
+**Reporting decision (2026-12-13), by the user on Claude's recommendation: part B only in `Report.md`.** Why: part A's scenario numbers are set by calibrating R from prevalence alone, which the survey cannot check, and at every α tried they send most regions to zero under spraying. Shown beside part B in `Results`, they would read as a second estimate of the same quantity. Part A, its R꜀ and R₀ values, its curves (`sq3_scen_curves.csv`) and the α sensitivity stay in this appendix. The "why two of four" goes into `Methods` → Sub-question 3, as agreed in step 2. Methods states part B's two limits beside the model: exposure to infectious mosquitoes is held fixed, and the odds ratios are associations taken as effects. Second route: the combined scenario was recomputed with separate scalar code (2 × 2 share tables, `brentq` per region). Karamoja 7.5836% and all regions 2.8192% match the script to four decimals.
+
+**Reporting decision revised (2026-12-13, later the same day), by the user.** The user asked for the disease modelling they had in mind:
+- equations showing how the whole spread moves, in humans and mosquitoes;
+- spraying and roofs as a combined force on R₀;
+- how R changes with one lever or both;
+- how long transmission takes to be curbed;
+- what R > 1 and R < 1 mean;
+- compartmental curves, at least for the combined scenario.
+
+They added their earlier notebook, `Attachments/Ekiru_Ernest_Ochepa_Uganda_Final_Project.ipynb`, cells 99–110, as the model of the flow wanted, and said this flow is what they want for the project generally.
+
+*Review of the notebook's SEIR section (by Claude, agreed by the user).*
+- Kept: equations explained as inflow minus outflow; a curve per compartment, annotated; R₀ printed and explained; baseline against intervention, put in programme terms.
+- Changed, with reasons:
+  - human-only SEIR → humans and mosquitoes (Smith et al., 2012);
+  - permanent immunity → S → E → I → S, because "children who clear infections are not immune to new infections" (Smith et al., 2005, abstract);
+  - an outbreak from 122 cases in 7,780 → each region starting at its observed prevalence, so the curves show a move to a new level, not an epidemic peak;
+  - β from XGBoost feature importances, which measure predictive usefulness, not effect size or direction → the calibrated exposure factors from the adjusted odds ratios;
+  - recovery 1/20 days → 55–220 days of infection (Bretscher et al., 2011);
+  - R₀ = β/γ (human side only) → the two-leg Ross–Macdonald R₀;
+  - an arbitrary 40% cut → cuts computed from coverage;
+  - sample counts → proportions per region.
+
+*Decisions (the user agreed Claude's recommendations).*
+1. Model: children S → E → I → S in the four spraying × roof groups, with gamma-distributed biting (α = 4.08) as in part A; mosquitoes S → E → I, with births equal to deaths. Levers act on both sides through the exposure factors (ε_IRS = 0.169, ε_roof = 0.254, as calibrated in part A). Each region is calibrated to its observed prevalence and started at that equilibrium.
+2. Part B stays in the report beside it, as the answer that rests on the data alone.
+3. "Curbed" is measured two ways: the time for prevalence to halve, and the time to fall below 1%. These are conventions, not taken from a source, and are labelled as such.
+4. Curves for all 15 regions.
+5. Combined scenario: spraying 90% with roofs at the national share (73.7%), plus the coverage-threshold chart (R꜀ = 1) over every combination.
+
+*Human latent period (E → I), the one new parameter.* Our outcome is infection detected by microscopy, so E → I is the prepatent period: bite to positive thick smear. Roestenberg et al. (2012), full text read, report median prepatent periods of 9.0, 10.0, 11.2 and 11.0 days in four controlled-infection cohorts, ranges 7.0–14.5, defined as "time from exposure to positive thick smear". Central value 10 days, range 7–14.5. Caveat: the volunteers were malaria-naive adults, not Ugandan children. Other sources tried did not state it: the CDC life-cycle page gives no prepatent figure, and the PMC comparative table (PMC2912605) was blocked by a bot check.
+
+*On the caution (calibrated R below entomological estimates), Claude's recommendation, awaiting the user's agreement.*
+- Report the lever factor (1 − 0.971·S)(1 − 0.935·F) as its own result, because it rests on the odds ratios, not on the level of R₀.
+- Draw the R꜀ = 1 coverage line both at each region's calibrated R₀ and at the published entomological values, median 115 and interquartile range 30–815 (Smith et al., 2007).
+- Keep the curves and time to curb on the calibrated model, with ranges from the draws.
+- State in `Methods` that the speeds are likely too fast if the true R₀ is higher.
+
+Agreed by the user (2026-12-13).
+
+**Compartmental model run (2026-12-13)** (`Code/19_sq3_transmission_seis.py`; outputs `Code/outputs/tables/sq3_seis_*`). Checks, all passed:
+- calibration reproduces each regional prevalence (largest error 4 × 10⁻¹⁴ points);
+- the regression on the model's expected positives returns the target log odds ratios exactly;
+- quadrature: the 40-node gamma moments are exact (E[s²] = 1 + α), and R₀ differs from 120 nodes by at most 1.1 × 10⁻⁵ (relative);
+- baseline curves stay at the observed prevalence in every region;
+- 60-year simulations reach the analytic equilibria (Karamoja: 4.6460% with spraying, 16.5184% with roofs).
+
+Calibrated exposure factors: ε_IRS = 0.1655 and ε_roof = 0.2506. With independent coverage S (spraying) and F (roofs), R꜀/R₀ = (1 − 0.9726·S)(1 − 0.9372·F).
+
+Reproduction numbers, central (2.5th–97.5th percentile of 2,000 draws):
+
+| Region | Observed % | R₀ no levers | R꜀ now | R꜀ spraying 90% | R꜀ roofs 73.7% | R꜀ combined | Combined ÷ now |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Kampala | 0.20 | 16.74 (6.08–49.79) | 1.02 (1.00–1.10) | 0.13 (0.11–0.19) | 1.02 (1.00–1.10) | 0.13 (0.11–0.19) | 0.13 (0.11–0.19) |
+| South Buganda | 0.56 | 15.51 (5.94–39.21) | 1.05 (1.02–1.14) | 0.14 (0.12–0.21) | 1.05 (1.02–1.14) | 0.14 (0.12–0.21) | 0.13 (0.11–0.20) |
+| North Buganda | 8.80 | 19.20 (7.40–49.22) | 2.46 (1.47–4.86) | 0.31 (0.18–0.65) | 2.46 (1.47–4.86) | 0.31 (0.18–0.65) | 0.12 (0.11–0.18) |
+| Busoga | 21.21 | 40.79 (13.25–105.58) | 8.14 (3.35–19.44) | 1.12 (0.47–2.71) | 8.14 (3.35–19.44) | 1.12 (0.47–2.71) | 0.14 (0.12–0.20) |
+| Bukedi | 3.32 | 18.58 (10.02–41.88) | 1.97 (1.29–4.25) | 0.70 (0.46–1.46) | 1.85 (1.23–3.97) | 0.66 (0.44–1.38) | 0.34 (0.29–0.44) |
+| Bugisu | 4.84 | 8.52 (4.59–17.30) | 1.92 (1.27–3.69) | 0.25 (0.16–0.54) | 1.92 (1.27–3.69) | 0.25 (0.16–0.54) | 0.13 (0.11–0.19) |
+| Teso | 8.23 | 6.54 (3.48–11.94) | 2.89 (1.56–5.30) | 0.63 (0.34–1.11) | 1.15 (0.61–2.11) | 0.25 (0.13–0.46) | 0.09 (0.07–0.13) |
+| Karamoja | 34.44 | 18.25 (5.97–32.36) | 16.86 (5.51–30.05) | 2.14 (0.69–3.93) | 5.55 (1.83–10.28) | 0.70 (0.22–1.36) | 0.04 (0.03–0.07) |
+| Lango | 12.33 | 16.45 (6.93–37.74) | 5.18 (2.26–11.67) | 1.56 (0.71–3.39) | 2.25 (1.00–5.02) | 0.68 (0.31–1.46) | 0.13 (0.11–0.19) |
+| Acholi | 12.30 | 5.20 (2.82–7.27) | 3.66 (2.00–5.14) | 0.56 (0.29–0.80) | 1.31 (0.70–1.87) | 0.20 (0.10–0.30) | 0.05 (0.04–0.09) |
+| West Nile | 22.00 | 8.78 (3.87–12.76) | 7.24 (3.20–10.54) | 0.92 (0.39–1.44) | 2.67 (1.20–4.01) | 0.34 (0.14–0.55) | 0.05 (0.04–0.08) |
+| Bunyoro | 9.18 | 12.82 (6.00–23.61) | 2.87 (1.74–4.71) | 0.36 (0.21–0.64) | 2.87 (1.74–4.71) | 0.36 (0.21–0.64) | 0.12 (0.11–0.18) |
+| Tooro | 4.73 | 17.19 (6.87–37.56) | 1.62 (1.25–2.25) | 0.21 (0.15–0.34) | 1.62 (1.25–2.25) | 0.21 (0.15–0.34) | 0.13 (0.11–0.19) |
+| Ankole | 2.58 | 13.20 (5.58–33.85) | 1.34 (1.07–2.49) | 0.17 (0.12–0.33) | 1.34 (1.07–2.49) | 0.17 (0.12–0.33) | 0.13 (0.11–0.18) |
+| Kigezi | 0.27 | 15.91 (5.87–44.70) | 1.02 (1.00–1.15) | 0.13 (0.11–0.19) | 1.02 (1.00–1.15) | 0.13 (0.11–0.19) | 0.13 (0.11–0.19) |
+
+Equilibrium prevalence (%), central (range):
+
+| Region | Spraying 90% | Roofs 73.7% | Combined |
+| --- | --- | --- | --- |
+| Kampala | 0.00 (0.00–0.00) | 0.20 (0.03–1.37) | 0.00 (0.00–0.00) |
+| South Buganda | 0.00 (0.00–0.00) | 0.56 (0.20–1.50) | 0.00 (0.00–0.00) |
+| North Buganda | 0.00 (0.00–0.00) | 8.80 (4.02–18.16) | 0.00 (0.00–0.00) |
+| Busoga | 0.28 (0.00–4.49) | 21.21 (13.30–32.70) | 0.28 (0.00–4.49) |
+| Bukedi | 0.00 (0.00–1.23) | 2.95 (0.98–8.21) | 0.00 (0.00–0.97) |
+| Bugisu | 0.00 (0.00–0.00) | 4.84 (1.89–13.04) | 0.00 (0.00–0.00) |
+| Teso | 0.00 (0.00–0.43) | 0.67 (0.00–4.58) | 0.00 (0.00–0.00) |
+| Karamoja | 4.65 (0.00–12.16) | 16.52 (5.12–25.91) | 0.00 (0.00–1.01) |
+| Lango | 2.02 (0.00–7.18) | 4.24 (0.00–10.48) | 0.00 (0.00–0.96) |
+| Acholi | 0.00 (0.00–0.00) | 1.66 (0.00–4.27) | 0.00 (0.00–0.00) |
+| West Nile | 0.00 (0.00–1.84) | 8.15 (1.49–12.66) | 0.00 (0.00–0.00) |
+| Bunyoro | 0.00 (0.00–0.00) | 9.18 (5.74–14.35) | 0.00 (0.00–0.00) |
+| Tooro | 0.00 (0.00–0.00) | 4.73 (2.57–8.51) | 0.00 (0.00–0.00) |
+| Ankole | 0.00 (0.00–0.00) | 2.58 (0.60–9.89) | 0.00 (0.00–0.00) |
+| Kigezi | 0.00 (0.00–0.00) | 0.27 (0.04–1.96) | 0.00 (0.00–0.00) |
+
+Spraying coverage at which R꜀ = 1, with roofs raised to 73.7% where below it. The first column uses the calibrated R₀; the others use the published entomological R₀ values of Smith et al. (2007), applied to the region's current mix of children:
+
+| Region | Calibrated R₀ | R₀ = 30 (lower quartile) | R₀ = 115 (median) | R₀ = 815 (upper quartile) |
+| --- | --- | --- | --- | --- |
+| Kampala | 6.3% | 49.0% | 88.8% | not reachable |
+| South Buganda | 8.2% | 54.0% | 90.2% | not reachable |
+| North Buganda | 60.9% | 76.0% | 95.8% | not reachable |
+| Busoga | 91.3% | 87.3% | 98.6% | not reachable |
+| Bukedi | 83.3% | 90.8% | 99.9% | not reachable |
+| Bugisu | 52.9% | 88.5% | 99.0% | not reachable |
+| Teso | 51.9% | 91.7% | 99.9% | not reachable |
+| Karamoja | 84.6% | 91.7% | 99.9% | not reachable |
+| Lango | 84.0% | 92.4% | 99.9% | not reachable |
+| Acholi | 38.3% | 91.7% | 99.9% | not reachable |
+| West Nile | 64.9% | 91.7% | 99.9% | not reachable |
+| Bunyoro | 67.1% | 87.6% | 98.8% | not reachable |
+| Tooro | 41.0% | 67.4% | 93.6% | not reachable |
+| Ankole | 26.5% | 69.2% | 94.1% | not reachable |
+| Kigezi | 4.0% | 50.4% | 89.1% | not reachable |
+
+With every child sprayed and under a finished roof, R꜀ = R₀ × 0.00172. That is below 1 for R₀ up to 582, so at R₀ = 815 it is not reachable with these two levers alone.
+
+Time to curb, combined scenario: days for prevalence to halve, and to fall below 1%. Central parameters; range over 100 draws simulated for 5 years. "Not reached" counts draws in which prevalence was still above 1% after 5 years.
+
+| Region | Halve: central | Halve: range | Below 1%: central | Below 1%: range | Below 1%: not reached in 5 years |
+| --- | --- | --- | --- | --- | --- |
+| Kampala | 90 | 55–168 | already below | 0–40 | 0 of 100 |
+| South Buganda | 90 | 55–168 | already below | 0–65 | 0 of 100 |
+| North Buganda | 90 | 55–165 | 265 | 137–644 | 1 of 100 |
+| Busoga | 95 | 55–173 | 595 | 245–1196 | 21 of 100 |
+| Bukedi | 125 | 70–225 | 210 | 20–682 | 3 of 100 |
+| Bugisu | 90 | 55–168 | 195 | 80–448 | 0 of 100 |
+| Teso | 90 | 55–163 | 245 | 120–525 | 0 of 100 |
+| Karamoja | 85 | 50–158 | 455 | 217–922 | 4 of 100 |
+| Lango | 95 | 55–183 | 355 | 160–1144 | 6 of 100 |
+| Acholi | 85 | 50–160 | 280 | 152–540 | 0 of 100 |
+| West Nile | 85 | 50–158 | 350 | 185–660 | 0 of 100 |
+| Bunyoro | 90 | 55–165 | 270 | 152–535 | 0 of 100 |
+| Tooro | 90 | 55–168 | 190 | 97–390 | 0 of 100 |
+| Ankole | 90 | 55–165 | 120 | 0–389 | 0 of 100 |
+| Kigezi | 90 | 55–168 | already below | 0–83 | 0 of 100 |
+
+Observations, before any decision about reporting:
+- The time to halve is close to the same in every region (central 85–125 days). Once transmission is cut, prevalence falls at the rate infections clear, so the infection duration (55–220 days, Bretscher et al., 2011) sets the speed more than the region does.
+- Kampala's R₀ with no levers (16.7) is far above its R꜀ now (1.02), because 99.9% of its children are under finished roofs. The model attributes Kampala's low prevalence mainly to roofs. Its R₀ is a counterfactual well outside the observed data.
+- At baseline the model puts 27.8% of Karamoja's mosquitoes in the infectious compartment. Only the children's side is calibrated to data; the mosquito levels follow from the literature parameters (a, c, g, v), and the survey has no mosquito measure to check them against.
+- Spraying at 90% drives R꜀ below 1 at central values in every region except Karamoja (2.14), Lango (1.56) and Busoga (1.12). Roofs at 73.7% alone leave R꜀ above 1 at central values in every region. Combined, R꜀ is below 1 at central values everywhere except Busoga (1.12).
+
+**How the model departs from the SIR model of the Kujenga course** (the course page *How to use this material*, in `Attachments/`, lists four SIR assumptions; `Methods` points here).
+
+| | Course SIR model | Our model | Why |
+| --- | --- | --- | --- |
+| Hosts | People only, S → I → R | Children S → E → I → S and mosquitoes S → E → I | Malaria passes only through mosquitoes; the Ross–Macdonald structure (Smith et al., 2012). |
+| Immunity | Recovered people are immune for good | None: children who clear an infection return to S | "Children who clear infections are not immune to new infections" (Smith et al., 2005). |
+| Latent stage | None (SEIR is the course's optional chapter) | Children: prepatent period, 10 days. Mosquitoes: 10 days | Microscopy detects infection only after the prepatent period (Roestenberg et al., 2012); the parasite develops in the mosquito before it can be passed on (Mandal et al., 2011). |
+| Mixing | Homogeneous: everyone equally likely to meet everyone | Four exposure groups by spraying and roof, and a gamma-distributed biting weight per child (α = 4.1) | Spraying and roofs change exposure (sub-question 1); 20% of people receive 80% of infections (Smith et al., 2005). |
+| Rates | Infection and recovery constant | Force of infection changes with infectious mosquitoes; recovery slows with repeated infection | Superinfection (Macdonald–Dietz; Smith et al., 2012, Box 6). |
+| Population | Closed: no births, deaths or migration | Children closed; mosquitoes born and dying at the same rate | Mosquitoes live about 10 days (Smith & McKenzie, 2004), so their turnover cannot be left out. |
+| Starting point | An outbreak, 0.01% infected | Each region at its observed prevalence | Malaria here is endemic; the question is how it moves from today's level. |
+| Threshold | Outbreak if R₀ = β/γ > 1 | Transmission sustained if R꜀ > 1, with R counting both legs, child to mosquito and back | Smith et al. (2012). |
+
+![Figure A3](Code/outputs/figures/figA3_sq3_all_regions.png)
+
+<small><b>Figure A3.</b> Children infected over 36 months in every region under spraying at 90% (dashed), finished roofs raised to 73.7% where below it (dotted) and both together (solid), against today's level (grey). Each panel has its own vertical scale. Where a lever changes nothing in a region, its line lies under another. Central parameter values; `Code/20b_figA3_sq3_all_regions.py`.</small>
+
+![Figure A4](Code/outputs/figures/figA4_sq3_phase_plane.png)
+
+<small><b>Figure A4.</b> Phase plane for Karamoja: children infected against mosquitoes infectious, under spraying at 90%, finished roofs raised to 73.7%, and both. In each panel the grey pair of curves is the current nullclines, where the share of children infected (solid) or of mosquitoes infectious (dashed) stops changing, crossing at today's level (open circle). The coloured pair is the same under the scenario named above the panel. The black line is the path the model takes over 15 years, ending at the filled circle: 4.6% of children with spraying, 16.5% with roofs, and zero with both, where the coloured nullclines cross only at the origin. The mosquitoes' nullcline is drawn for the steady-state spread of infection across children, so the path crosses it only approximately. Central parameter values; `Code/19b_sq3_nullclines.py`, `Code/22_figA4_sq3_phase_plane.py`.</small>
 
 ## Analysis Log
 
@@ -698,13 +1002,24 @@ Two cautions recorded now, to be carried into `Methods`. First, R₀ here is cal
 | 27 | Step 4 begun, sub-question 1. Claude proposed the method; the user reviewed it, added refinements (quasi-complete separation, linearity on the log-odds scale, VIF bands, events per parameter over all parameters) and agreed it. Choices: unweighted logistic regression with cluster-robust standard errors as the main model, a survey-weighted model as a check; Figure 5 (forest plot) in `Results` with the full table in the appendix; assumption checks in the appendix and interpretation left to step 5. Fitted on 7,049 children (784 positive, 316 clusters).<br>• By the pre-agreed rule, both rainfall factors entered as quartiles (spline p < 0.0001 and 0.0019), giving 27 parameters (29 events per parameter).<br>• No separation; highest VIF 5.36.<br>• Hypothesis 1: χ² = 481.6, df 27, p = 9.5 × 10⁻⁸⁵.<br>• Ranking led by age, wealth, IRS, roof, treated net.<br>• Weighted check: three terms change side of p = 0.05 (wealth richer, finished wall, NDVI).<br>Roof odds ratio re-derived from its coefficient (0.34). Nothing written into `Report.md` yet; results reported to the user first. | `Code/12_sq1_logistic.py`; `Code/outputs/tables/sq1_*`; `Appendix.md` → Analysis |
 | 28 | The user agreed the write-up of sub-question 1, including one `Results` sentence on the weighted check.<br>• Wrote the `Methods` (two paragraphs) and `Results` (one paragraph, a reading guide and Figure 3) for sub-question 1.<br>• Built Figure 3, the forest plot, from the exported coefficients.<br>• Renumbered the regional figures 3 → 4 and 4 → 5 (scripts `10_fig4_region_map.py`, `11_fig5_region_ranked.py`; images regenerated; old images removed), so that figures are numbered in order of appearance.<br>• Corrected five hand-rounded values in the appendix table (listed under `Analysis`); three of them had also been quoted to the user in conversation (wall 1.91, roof 0.23–0.52, NDVI 1.04–1.90). | `Code/13_fig3_sq1_forest.py`; `Report.md` → Methods, Results; `Appendix.md` → Analysis |
 | 29 | The user accepted the sub-question 1 write-up and Figure 3 as they are, with no table of odds ratios in the report, and asked for a `Data` sub-section. Following the shape of the sample report's `Methods`, added `### Data` at the top of `Methods` (two paragraphs). It covers: the survey; the microscopy outcome; 7,780 → 7,053 children and who the 727 excluded are; the results describing the non-refugee population; the satellite sources with the 2 km averaging; the survey's displacement of cluster locations (up to 2 km urban, 5 km rural, 10 km for 1% of rural, from `UGGE7IFL/GPS_Displacement_README.txt`); and no imputation, with the IRS "don't know" category and the 4 "other" walls.<br>Two claims were kept out because nothing opened supports them: "nationally representative", which would need the survey report (not opened; the DHS site blocks scripted access); and the survey's official fieldwork dates, replaced by "the interviews in the data took place in December 2018 and January 2019". The paragraph cites no source yet; references for the survey and the satellite products are for step 6. | `Report.md` → Methods |
-| 30 | Step 4, sub-question 2. Claude proposed the method (domain estimation over the full design, linearised variances, logit-scale CIs, design-based F test, weighted-regression second route, no pairwise comparisons) and the user agreed it.<br>• Regional 95% CIs computed.<br>• Hypothesis 2: F = 15.50 on (14, 311), p = 2.0 × 10⁻²⁸.<br>• Second route: χ² = 177.9, p = 1.7 × 10⁻³⁰; regional estimates reproduced.<br>• A `statsmodels` warning about clustered covariance with `var_weights` was checked against a hand-computed sandwich; it matches exactly, so the sub-question 1 weighted check also stands.<br>• Figure 5 redrawn with the intervals.<br>• `Methods` → Sub-question 2 written (one paragraph). `Results` → Sub-question 2: the reading guide drops "neither figure shows how uncertain…"; the Figure 5 caption describes the intervals; the main-pattern paragraph gains each named region's 95% CI, the national figure 9.1% (7.4–11.0) and the hypothesis 2 test.<br>• One rounding slip was caught before reporting: the national lower limit is 7.445, written first as 7.5, corrected to 7.4. |
+| 30 | Step 4, sub-question 2. Claude proposed the method (domain estimation over the full design, linearised variances, logit-scale CIs, design-based F test, weighted-regression second route, no pairwise comparisons) and the user agreed it.<br>• Regional 95% CIs computed.<br>• Hypothesis 2: F = 15.50 on (14, 311), p = 2.0 × 10⁻²⁸.<br>• Second route: χ² = 177.9, p = 1.7 × 10⁻³⁰; regional estimates reproduced.<br>• A `statsmodels` warning about clustered covariance with `var_weights` was checked against a hand-computed sandwich; it matches exactly, so the sub-question 1 weighted check also stands.<br>• Figure 5 redrawn with the intervals.<br>• `Methods` → Sub-question 2 written (one paragraph). `Results` → Sub-question 2: the reading guide drops "neither figure shows how uncertain…"; the Figure 5 caption describes the intervals; the main-pattern paragraph gains each named region's 95% CI, the national figure 9.1% (7.4–11.0) and the hypothesis 2 test.<br>• One rounding slip was caught before reporting: the national lower limit is 7.445, written first as 7.5, corrected to 7.4. | `Code/14_sq2_regional_ci.py`, `Code/11_fig5_region_ranked.py`; `Code/outputs/tables/sq2_*`; `Report.md` → Methods, Results; `Appendix.md` → Analysis |
 | 31 | Step 4 closed by the user on 2026-12-10. Design effects and the second-route test are kept in the appendix only, as checks that change no reported number. The three regions resting on 1–5 positives get no further `Results` text; their precision is a step 5 `Limitations` point. At close, both sub-questions have an agreed method, estimates with 95% intervals and n, a hypothesis test, a second route to the main numbers, and parallel `Methods` and `Results`. The user then asked to reinstate disease modelling using the top four predictors (age, wealth, IRS, roof). This would reopen step 2 for a sub-question 3 and change the step 2 entry rule after the results are known. Committed first as a clean saved state; the reinstatement is not yet agreed. | `Appendix.md` |
 | 32 | Step 2 reopened to reinstate disease modelling. The user chose the two modifiable levers, IRS and roof material, over all four top predictors. The user asked that every decision be answered with its "why" from literature or policy, and that the write-up say the top four were wanted first and why two were used.<br>Sources found and checked:<br>• WHO guidelines for malaria, version of 10 September 2026: PDF downloaded and the IRS recommendation text extracted (pp. 7, 36, 63);<br>• WHO housing policy brief (2017): publication page read;<br>• Uganda Malaria Reduction and Elimination Strategic Plan 2021–2025, mid-term revision of 26 December 2023: PDF text extracted, IRS on p. 45, housing on pp. 14 and 45;<br>• Namuganga et al. (2021), Smith et al. (2012), Griffin et al. (2010): abstracts via Europe PMC;<br>• Tusting et al. (2013): abstract only; it is not cited for how wealth acts, since the abstract does not say.<br>All links checked to resolve.<br>Written:<br>• `Research Question`: a reinstatement bullet with the why and sources; a new main question; sub-question 3; hypothesis 3, marked as added after results.<br>• `Report.md` → `Introduction`: a framing paragraph and sub-question 3.<br>Raised with the user: the contract forbids defending roads not taken in the report, so the "why two of four" goes in as the reason for a method choice in `Methods`. Also suggested making the "why from literature" rule a FRAMEWORK change. Nothing was modelled. | `Appendix.md` → Research Question, References; `Report.md` → Introduction |
 | 33 | The user agreed:<br>• the "why two of four" goes into `Methods` as the reason for the choice;<br>• the evidence rule becomes a contract rule, with clinical relevance added as a ground;<br>• the question wording is right and nothing is missing from the framing;<br>• the summary PDF is updated.<br>Contract: rule added to `instructions.md`. Your uncommitted table alignment stayed out of the commit, which staged only the new hunk. Committed as `6049efa`, cherry-picked to `main` as `ff10ba8`; both branches pushed and confirmed on GitHub.<br>Applied retrospectively:<br>• clinical relevance added to the two-lever decision: of 610,000 malaria deaths in 2024, 95% were in the WHO African Region, most among children under five (WHO news release, 4 December 2025, read). A "75%" figure from a search summary was not used, since no opened source contained it;<br>• an audit table of earlier decisions added under `Analysis`. The microscopy outcome is now sourced (WHO guidelines 2026, p. 168, HRP2 persistence); four gaps are listed.<br>Summary PDF regenerated with sub-question 3, a third objective and hypothesis 3; still one page; title unchanged. Step 2 closed. | `instructions.md` (contract commit); `Appendix.md`; `Code/05_project_summary_pdf.py`; `Code/outputs/summary/Project_Summary.pdf` |
 | 34 | The user downloaded the survey report (DHS MIS34). Moved from Downloads to `Attachments/literature/UMIS_2018-19_report_MIS34.pdf`, git-ignored, SHA-256 `7e7cea59…`. Text extracted and the cited passages read: recommended citation (p. 4); representative at national and regional levels (p. 23); fieldwork months by region (p. 138); RDT type SD BIOLINE Malaria Ag P.f. (HRP-II) (p. 29); wealth index from principal component analysis of assets and housing characteristics (p. 35).<br>• Three audit gaps closed: region design, wealth quintiles, RDT type.<br>• `Data Summary` provenance and RDT note updated.<br>• The report's `Methods` → `Data` now gives the why for the survey's regional design and for microscopy over the RDT, with two citations and the report's first `References` entries.<br>The DHS link could not be checked by script: the DHS site refuses scripted requests, and a further attempt was blocked by the permission system and not pursued. It is marked as unchecked, for the user to confirm. Step 3 for sub-question 3 begun. | `Attachments/literature/` (not committed); `Appendix.md`; `Report.md` → Methods, References |
-| 35 | Step 3, sub-question 3. Claude proposed Figures 6 and 7, with the why for each and for measuring coverage over children; the user agreed. Built both (light and dark) and checked them by eye.<br>• `Results` gained a sub-question 3 section: reading guides, captions and main-pattern paragraphs. Every number comes from `sq3_region_levers.csv` and `sq3_irs_roof_groups.csv`.<br>• Coverage across regions: spraying 12.2%, finished roofs 73.7%. Unweighted positivity in the four groups ranges from 24.3% (neither lever) to 3.2% (both).<br>• Flagged for step 4: North Buganda has no sprayed child in the sample, and Bunyoro and Ankole 2 and 1. |
-| 36 | The user kept Figures 6 and 7, declined a separate map of the levers, and confirmed the DHS report link opens; the reference now says so. The user asked about compartmental curves and R₀. Claude explained they are model outputs for step 4, with two cautions: R₀ is calibrated rather than measured, and the curves have no seasonality. The user agreed to add both to the sub-question 3 plan for step 4. Compared with the sample's figures and captions: same shape, no change needed. Step 3 for sub-question 3 closed. | `Appendix.md` → Analysis, References | `Code/15_fig6_sq3_levers_by_region.py`, `Code/15b_fig7_sq3_irs_roof_groups.py`; `Code/outputs/tables/sq3_*`; `Code/outputs/figures/fig6_*`, `fig7_*`; `Report.md` → Results; `Appendix.md` → Analysis | `Code/14_sq2_regional_ci.py`, `Code/11_fig5_region_ranked.py`; `Code/outputs/tables/sq2_*`; `Report.md` → Methods, Results; `Appendix.md` → Analysis |
+| 35 | Step 3, sub-question 3. Claude proposed Figures 6 and 7, with the why for each and for measuring coverage over children; the user agreed. Built both (light and dark) and checked them by eye.<br>• `Results` gained a sub-question 3 section: reading guides, captions and main-pattern paragraphs. Every number comes from `sq3_region_levers.csv` and `sq3_irs_roof_groups.csv`.<br>• Coverage across regions: spraying 12.2%, finished roofs 73.7%. Unweighted positivity in the four groups ranges from 24.3% (neither lever) to 3.2% (both).<br>• Flagged for step 4: North Buganda has no sprayed child in the sample, and Bunyoro and Ankole 2 and 1. | `Code/15_fig6_sq3_levers_by_region.py`, `Code/15b_fig7_sq3_irs_roof_groups.py`; `Code/outputs/tables/sq3_*`; `Code/outputs/figures/fig6_*`, `fig7_*`; `Report.md` → Results; `Appendix.md` → Analysis |
+| 36 | The user kept Figures 6 and 7, declined a separate map of the levers, and confirmed the DHS report link opens; the reference now says so. The user asked about compartmental curves and R₀. Claude explained they are model outputs for step 4, with two cautions: R₀ is calibrated rather than measured, and the curves have no seasonality. The user agreed to add both to the sub-question 3 plan for step 4. Compared with the sample's figures and captions: same shape, no change needed. Step 3 for sub-question 3 closed. | `Appendix.md` → Analysis, References |
+| 37 | Step 4, sub-question 3. Claude read the model sources (Smith et al. 2012, full text, with its equations read from the formula images; Smith & McKenzie 2004; Mandal et al. 2011; Brady et al. 2016) and searched the Uganda plan for coverage targets. The WHO IRS manual PDF returns 403 to scripted requests; the user sent screenshots of its landing page and of the Global vector control response page, which contain no coverage figure. The user downloaded Bretscher et al. (2011), moved to `Attachments/literature/Bretscher_2011.pdf` (git-ignored) and read in full; it gives the recovery rate range. The user agreed the method:<br>• four groups per region, with the adjusted odds ratios as exposure factors;<br>• protection on both sides of the cycle, with child side only as the lower bound;<br>• the same spraying level in every region, 90%, from the plan;<br>• roofs raised to the national 73.7% where below it;<br>• a combined scenario.<br>Recorded under `Analysis` with sources, parameters and assumptions. The model ran and passed its checks. Under every scenario that includes spraying it sends prevalence to zero in nearly every region and draw, because calibrating a model without superinfection, immunity or uneven biting to these prevalences puts R꜀ close to 1. Under the contract, Claude stopped and reported this rather than switching method. Nothing written to `Report.md`. Also corrected: the file column of rows 30 and 35 had been appended to row 36 in an earlier edit; restored. | `Code/17_sq3_transmission_model.py`; `Code/outputs/tables/sq3_model_*`; `Attachments/literature/` (not committed); `Appendix.md` → Analysis, Analysis Log |
+| 38 | The user chose option 1, superinfection (Macdonald–Dietz). Before running it, Claude read the model from Smith et al. (2012, Box 6) and checked its effect on calibration. It lowers the calibrated R, so Claude's advice that it would raise R was wrong; not run. Claude read Smith et al. (2007) in full: R₀ estimated from entomological inoculation rate and prevalence ranges from near 1 to more than 3,000 across 121 African populations (median 115), and uneven biting raises R₀ by 1 + α. The source of α, Smith et al. (2005, *Nature*), did not download. Reported to the user with revised options; nothing modelled. | `Appendix.md` → Analysis |
+| 39 | The user agreed option C: part B with no mosquito feedback as the answer the data support; part A, transmission with uneven biting (α = 4.08, derived from the abstract of Smith et al. 2005, read from the user's screenshot) and superinfection, with exposure factors calibrated to the adjusted odds ratios; part B replaces child side only as the lower bound. Recorded under `Analysis`, with six model sources added to `References` (DOIs checked to resolve). `17_sq3_transmission_model.py` marked superseded. Ran `18_sq3_scenarios.py`: all checks passed. Part B gives graded reductions; part A sends most regions to zero under spraying, as the first run did, at all three α. Reported to the user before anything enters `Report.md`. | `Code/17_sq3_transmission_model.py`, `Code/18_sq3_scenarios.py`; `Code/outputs/tables/sq3_scen_*`; `Appendix.md` → Analysis, Analysis Log, References |
+| 40 | The user chose to report part B only. `Report.md`: the `Introduction`'s third framing paragraph and sub-question 3 reworded to drop the transmission model; `Methods` → Sub-question 3 written (the why for two of the four factors, with sources; the method; the scenarios with their why; the ranges; two limits); `Results` → Sub-question 3 gains one paragraph of scenario results, and two sentences that referred to "the model" now say "the scenarios"; three references added (Ministry of Health Uganda 2023, Tusting et al. 2013, WHO 2025), all copied from the verified entries here. Every number comes from `sq3_scen_results.csv`. The draft said "ten regions" for the roof scenario; checked against the output, it is nine (Bukedi, at 71.7%, is below 73.7% and changes), so nine is written. Not yet updated, raised with the user: the summary PDF (`05_project_summary_pdf.py`) still describes a human–mosquito model in objective 3. | `Report.md` → Introduction, Methods, Results, References; `Appendix.md` → Research Question, Analysis |
+| 41 | The user asked to bring back disease modelling in the form of their notebook (cells 99–110), reversing part of row 40's decision. Claude reviewed the notebook's SEIR section, proposed a host–vector S → E → I → S / S → E → I model calibrated per region, and listed eight changes with reasons. The user agreed all five decisions. Human prepatent period sourced from Roestenberg et al. (2012), full text read; CDC page and PMC table tried without result. Claude's recommendation on handling the low calibrated R is recorded and awaits the user. `Report.md` not yet changed; the sub-question 3 framing will be restored once the method is final. | `Attachments/Ekiru_Ernest_Ochepa_Uganda_Final_Project.ipynb` (read); `Appendix.md` → Analysis, References |
+| 42 | The user agreed the recommendation on the low calibrated R. Built and ran `19_sq3_transmission_seis.py`: children S → E → I → S, mosquitoes S → E → I, gamma biting, superinfection recovery, exposure factors calibrated to the adjusted odds ratios; 2,000 draws; curves for all 15 regions and four scenarios over 15 years; thresholds at the calibrated and published R₀; timings over 100 draws simulated for 5 years (shortened from 200 draws over 15 years because each simulation takes about 2 seconds; draws not curbed in 5 years are counted, not dropped). All checks passed. Results recorded under `Analysis`; reported to the user before anything enters `Report.md`. | `Code/19_sq3_transmission_seis.py`; `Code/outputs/tables/sq3_seis_*`; `Appendix.md` → Analysis |
+| 43 | At the user's request, built Figures 8, 9 and 10 for the compartmental model, and Appendix Figure A2 (all 15 regions), in light and dark. Each reads only exported tables; the phase-plane nullclines come from `19b_sq3_nullclines.py`, which recalibrates at central values and asserts that it reproduces the model run's R꜀ for every region and scenario. Fixes on inspection: "R₀" rendered as a missing glyph in Arial and was set as math text; Figure 9's right-panel legend covered two points and was moved. Figures 8–10 placed in `Results` with captions, after the part B paragraph; no results prose or `Methods` yet, and the `Introduction` still describes sub-question 3 without the transmission model, pending the user's review. The user raised concern that the report may be getting long. | `Code/19b_sq3_nullclines.py`, `20_fig8_sq3_compartments.py`, `20b_figA2_sq3_all_regions.py`, `21_fig9_sq3_reproduction.py`, `22_fig10_sq3_phase_plane.py`; `Code/outputs/figures/`; `Report.md` → Results; `Appendix.md` → Analysis |
+| 44 | At the user's request, to keep the report short, moved the four-group chart (Figure 7) and the Karamoja phase plane (Figure 10) to this appendix. Renumbered so figures run in order of appearance: report Figures 8 → 7 and 9 → 8; appendix Figures A2 (four groups, placed under the step 3 workings), A3 (all regions, was A2) and A4 (phase plane). Scripts and images renamed to match (`15b_figA2_…` via `git mv`, `20_fig7_…`, `20b_figA3_…`, `21_fig8_…`, `22_figA4_…`); images regenerated; old images removed. In `Report.md`, the four-group numbers now follow one sentence pointing to Figure A2, and Figure 7's caption points to Figure A3. Historical log rows keep the numbers they had. | `Code/`; `Code/outputs/figures/`; `Report.md` → Results; `Appendix.md` → Analysis, Code Summary |
+| 45 | Wrote sub-question 3 for the transmission model, with the user's agreement to proceed. `Report.md`:<br>• `Introduction`: the third framing paragraph describes both approaches, and sub-question 3 now adds "how quickly" and whether transmission falls below the level at which it sustains itself;<br>• `Methods` → Sub-question 3: three paragraphs after part B, with the compartments, the two sets of equations as flows, the force of infection and recovery explained in words, R꜀ and its threshold, the lever factor (1 − 0.973 S)(1 − 0.937 F), uneven biting, calibration, parameters with sources, the two timing thresholds labelled as our choice, ranges, and the limits beside the model (R set by prevalence alone, against a published median R₀ of 115);<br>• `Results`: a reading guide for Figures 7 and 8 and two paragraphs (R꜀ now and under each scenario; speed of decline and spraying needed), every number from `sq3_seis_results.csv`, `sq3_seis_threshold.csv` and `sq3_seis_timing.csv`;<br>• `References`: seven sources added from the verified entries here.<br>Appendix: the course SIR assumptions compared with the model's. Two figures Claude gave the user earlier in conversation were wrong: full coverage of both levers cuts R to 0.17% of R₀ (said as 0.4%); and "50–225 days" is the spread of per-region percentile ranges, now worded so. | `Report.md` → Introduction, Methods, Results, References; `Appendix.md` → Research Question, Analysis |
+| 46 | At the user's request, a compartment diagram placed in `Methods` → Sub-question 3 before the equations ("a visual mostly, then the equations below it"). First draft redrawn after inspection: the two links crossed and ran behind the levers box, and a label overlapped an arrowhead. The mosquito row now runs right to left, so both links are vertical and do not cross. Subscripts that Arial lacks are set as math text. Because `Methods` precedes `Results`, the diagram is Figure 1 and report Figures 1–8 became 2–9. Done in one scripted pass with a fixed mapping: scripts renamed (`git mv` where tracked), names and docstrings updated, every report reference and image path updated, current appendix references updated (log rows untouched), the three historical step 3 headings corrected by hand, images and the two figure tables regenerated under the new names, old files removed. Appendix figures A1–A4 unchanged. | `Code/` (scripts 06, 07, 10, 11, 13, 15, 20, 21, 23); `Code/outputs/figures/`, `Code/outputs/tables/`; `Report.md`; `Appendix.md` |
+| 47 | Committed the sub-question 3 work at the user's request. Staged by name: `Report.md`, `Appendix.md`, the analysis scripts (renames included) and their figures and tables. Left out: `instructions.md` (the user's uncommitted edit), `.obsidian/` settings, the user's renamed summary PDF copy, and, by the user's decision, the two new attachments. The notebook `Ekiru_Ernest_Ochepa_Uganda_Final_Project.ipynb` was saved with outputs that print rows of the DHS child data, which the DHS Program does not allow to be redistributed. The Kujenga course page is the course's own material. Both stay on disk, untracked. An empty stdout file from the model run was deleted. | git |
 
 ## Code Summary
 
@@ -716,17 +1031,26 @@ Two cautions recorded now, to be carried into `Methods`. First, R₀ here is cal
 | `Code/02_merge_pr_hr.py` | Merge 1 of the analysis dataset. Keeps PR children with `hml32` ∈ {0, 1}, selects the agreed PR and HR columns, and left-joins HR on `hv001`, `hv002` (validated many-to-one, asserts every child matches). Keeps DHS numeric codes, except `hv253` = 8 → missing. Run with `cd Code && uv run python 02_merge_pr_hr.py`. No parameters or seeds. | `Attachments/UGPR7IFL.DTA`, `UGHR7IFL.DTA` | `Code/outputs/data/01_pr_hr.parquet` (used by the next merge), `01_pr_hr.csv` (same, for inspection), `01_pr_hr_log.txt` (row counts) |
 | `Code/03_merge_gps.py` | Merge 2. Left-joins the GPS cluster table on `hv001` = `DHSCLUST` (validated many-to-one, asserts every child matches). Adds `LATNUM`, `LONGNUM`, `ALT_GPS`, `ALT_DEM`, `SOURCE`. Sets (0, 0) coordinates and 9999 altitudes to missing at cluster level before joining. Run with `cd Code && uv run python 03_merge_gps.py`, after `02_merge_pr_hr.py`. No parameters or seeds. | `Code/outputs/data/01_pr_hr.parquet`, `Attachments/UGGE7IFL/UGGE7IFL.shp` | `Code/outputs/data/02_pr_hr_ge.parquet`, `02_pr_hr_ge.csv`, `02_pr_hr_ge_log.txt` |
 | `Code/04_merge_env.py` | Merge 3. Left-joins all nine environmental columns on `hv001`, `hv002`, `hvidx` (validated one-to-one, asserts every child matches). Drops `ALT_GPS`. Asserts that the children without coordinates are exactly those without environmental values, then drops them (727), leaving 7,053. Logs what was dropped by source, residence and region. Adds `floor_finished`, `wall_finished`, `roof_finished` from the first digit of `hv213`, `hv214`, `hv215` (3x → 1, 1x–2x → 0, 96 → missing), asserting no codes outside 10–39 and 96, and logs the counts by DHS class. Logs the missing values that remain. Run with `cd Code && uv run python 04_merge_env.py`, after `03_merge_gps.py`. No parameters or seeds. | `Code/outputs/data/02_pr_hr_ge.parquet`, `Attachments/Uganda_Malaria_Env_Full-new.csv` | `Code/outputs/data/analysis.parquet` (the analysis dataset), `analysis.csv`, `analysis_log.txt` |
-| `Code/06_fig1_positivity_by_factor.py` | Figure 1: share of children positive by category of each child and household factor (age in 12-month bands for display). Unweighted; a child missing a factor is left out of that panel only. Run with `cd Code && uv run python 06_fig1_positivity_by_factor.py`, after `04_merge_env.py`. | `Code/outputs/data/analysis.parquet` | `Code/outputs/figures/fig1_positivity_by_factor.png` (and `dark/`), `Code/outputs/tables/fig1_positivity_by_factor.csv` |
-| `Code/07_fig2_positivity_by_environment.py` | Figure 2: per cluster-month, share positive against each of the 10 environmental factors; point size = children tested; line = pooled share positive per tenth of the cells (`N_BINS = 10`). Asserts that environmental values are constant within a cell. | `Code/outputs/data/analysis.parquet` | `Code/outputs/figures/fig2_positivity_by_environment.png` (and `dark/`), `Code/outputs/tables/fig2_binned_positivity.csv` |
+| `Code/06_fig2_positivity_by_factor.py` | Figure 2: share of children positive by category of each child and household factor (age in 12-month bands for display). Unweighted; a child missing a factor is left out of that panel only. Run with `cd Code && uv run python 06_fig2_positivity_by_factor.py`, after `04_merge_env.py`. | `Code/outputs/data/analysis.parquet` | `Code/outputs/figures/fig2_positivity_by_factor.png` (and `dark/`), `Code/outputs/tables/fig2_positivity_by_factor.csv` |
+| `Code/07_fig3_positivity_by_environment.py` | Figure 3: per cluster-month, share positive against each of the 10 environmental factors; point size = children tested; line = pooled share positive per tenth of the cells (`N_BINS = 10`). Asserts that environmental values are constant within a cell. | `Code/outputs/data/analysis.parquet` | `Code/outputs/figures/fig3_positivity_by_environment.png` (and `dark/`), `Code/outputs/tables/fig3_binned_positivity.csv` |
 | `Code/08_figA1_predictor_correlation.py` | Figure A1 (appendix): Spearman rank correlation among the 19 candidate factors, pairwise complete; prints pairs with \|ρ\| ≥ 0.5. | `Code/outputs/data/analysis.parquet` | `Code/outputs/figures/figA1_predictor_correlation.png` (and `dark/`), `Code/outputs/tables/figA1_predictor_correlation.csv` |
 | `Code/12_sq1_logistic.py` | Sub-question 1 logistic regression and its checks: separation table, linearity (restricted cubic spline with 4 knots and Box–Tidwell, each factor in turn; rule p < 0.01 → quartiles), VIF, events per parameter, main model with cluster-robust SEs (clusters `hv001`), hypothesis 1 joint Wald test, per-factor joint Wald ranking, cluster-robust vs conventional SEs, night temperature without day temperature, and the survey-weighted check. Deterministic; no seed. Run after `04_merge_env.py`. | `Code/outputs/data/analysis.parquet` | `Code/outputs/tables/sq1_separation.csv`, `sq1_linearity.csv`, `sq1_vif.csv`, `sq1_coefficients.csv`, `sq1_hypothesis1.csv`, `sq1_factor_ranking.csv`, `sq1_se_comparison.csv`, `sq1_weighted_vs_unweighted.csv`, `sq1_log.txt` |
-| `Code/13_fig3_sq1_forest.py` | Figure 3: forest plot of the 27 adjusted odds ratios with 95% CIs, log scale, coloured by factor group, with each aOR (CI) printed on the right. Reads the exported coefficients; does not refit. Run after `12_sq1_logistic.py`. | `Code/outputs/tables/sq1_coefficients.csv`, `sq1_hypothesis1.csv` | `Code/outputs/figures/fig3_sq1_forest.png` (and `dark/`) |
-| `Code/09_regional_prevalence.py` | Weighted malaria prevalence by region (weight `hv005` / 1,000,000), with children, clusters, positives and the unweighted share; the numbers behind Figures 4 and 5. No interval. Run after `04_merge_env.py`. | `Code/outputs/data/analysis.parquet` | `Code/outputs/tables/regional_prevalence.csv`, `regional_prevalence_log.txt` |
-| `Code/10_fig4_region_map.py` | Figure 4: choropleth of weighted prevalence. Matches shapefile names to DHS regions, drops the duplicate Bukedi polygon, fails on any unmatched region, and labels each region at its pole of inaccessibility. Run after `09_regional_prevalence.py`. | `Code/outputs/tables/regional_prevalence.csv`; `Attachments/Region/UDHS_Regions_2019.shp` | `Code/outputs/figures/fig4_region_map.png` (and `dark/`) |
-| `Code/11_fig5_region_ranked.py` | Figure 5: regions ranked by weighted prevalence with survey-design 95% CIs, labelled with estimate, interval, children and clusters, and the national prevalence as a reference line. Reads exported estimates; recomputes nothing. Run after `14_sq2_regional_ci.py`. | `Code/outputs/tables/sq2_regional_ci.csv`, `sq2_hypothesis2.csv` | `Code/outputs/figures/fig5_region_ranked.png` (and `dark/`) |
+| `Code/13_fig4_sq1_forest.py` | Figure 4: forest plot of the 27 adjusted odds ratios with 95% CIs, log scale, coloured by factor group, with each aOR (CI) printed on the right. Reads the exported coefficients; does not refit. Run after `12_sq1_logistic.py`. | `Code/outputs/tables/sq1_coefficients.csv`, `sq1_hypothesis1.csv` | `Code/outputs/figures/fig4_sq1_forest.png` (and `dark/`) |
+| `Code/09_regional_prevalence.py` | Weighted malaria prevalence by region (weight `hv005` / 1,000,000), with children, clusters, positives and the unweighted share; the numbers behind Figures 5 and 6. No interval. Run after `04_merge_env.py`. | `Code/outputs/data/analysis.parquet` | `Code/outputs/tables/regional_prevalence.csv`, `regional_prevalence_log.txt` |
+| `Code/10_fig5_region_map.py` | Figure 5: choropleth of weighted prevalence. Matches shapefile names to DHS regions, drops the duplicate Bukedi polygon, fails on any unmatched region, and labels each region at its pole of inaccessibility. Run after `09_regional_prevalence.py`. | `Code/outputs/tables/regional_prevalence.csv`; `Attachments/Region/UDHS_Regions_2019.shp` | `Code/outputs/figures/fig5_region_map.png` (and `dark/`) |
+| `Code/11_fig6_region_ranked.py` | Figure 6: regions ranked by weighted prevalence with survey-design 95% CIs, labelled with estimate, interval, children and clusters, and the national prevalence as a reference line. Reads exported estimates; recomputes nothing. Run after `14_sq2_regional_ci.py`. | `Code/outputs/tables/sq2_regional_ci.csv`, `sq2_hypothesis2.csv` | `Code/outputs/figures/fig6_region_ranked.png` (and `dark/`) |
 | `Code/14_sq2_regional_ci.py` | Sub-question 2: domain estimation of weighted regional prevalence over the full design (strata `hv022`, PSUs `hv001`), Taylor-linearised variances, logit-scale 95% CIs on 324 design df, design effects, the adjusted Wald F test of equal prevalence (hypothesis 2), and the second route by weighted logistic regression. Deterministic. Run after `03_merge_gps.py` and `09_regional_prevalence.py`. | `Code/outputs/data/02_pr_hr_ge.parquet`; `Code/outputs/tables/regional_prevalence.csv` | `Code/outputs/tables/sq2_regional_ci.csv`, `sq2_hypothesis2.csv`, `sq2_design_check.csv`, `sq2_log.txt` |
-| `Code/15_fig6_sq3_levers_by_region.py` | Figure 6: per region, prevalence with 95% CI (read from `sq2_regional_ci.csv`) beside the weighted % of children in sprayed homes (known answers only) and under finished roofs. Also writes the regional coverage table the sub-question 3 model reads. Run after `14_sq2_regional_ci.py`. | `Code/outputs/data/analysis.parquet`; `Code/outputs/tables/sq2_regional_ci.csv` | `Code/outputs/tables/sq3_region_levers.csv`; `Code/outputs/figures/fig6_sq3_levers_by_region.png` (and `dark/`) |
-| `Code/15b_fig7_sq3_irs_roof_groups.py` | Figure 7: unweighted % positive in the four spraying × roof groups, with n; asserts that the groups add up to the children with a known spraying answer. Run after `04_merge_env.py`. | `Code/outputs/data/analysis.parquet` | `Code/outputs/tables/sq3_irs_roof_groups.csv`; `Code/outputs/figures/fig7_sq3_irs_roof_groups.png` (and `dark/`) |
+| `Code/15_fig7_sq3_levers_by_region.py` | Figure 7: per region, prevalence with 95% CI (read from `sq2_regional_ci.csv`) beside the weighted % of children in sprayed homes (known answers only) and under finished roofs. Also writes the regional coverage table the sub-question 3 model reads. Run after `14_sq2_regional_ci.py`. | `Code/outputs/data/analysis.parquet`; `Code/outputs/tables/sq2_regional_ci.csv` | `Code/outputs/tables/sq3_region_levers.csv`; `Code/outputs/figures/fig7_sq3_levers_by_region.png` (and `dark/`) |
+| `Code/15b_figA2_sq3_irs_roof_groups.py` | Appendix Figure A2 (Figure 7 in the report until 2026-12-13): unweighted % positive in the four spraying × roof groups, with n; asserts that the groups add up to the children with a known spraying answer. Run after `04_merge_env.py`. | `Code/outputs/data/analysis.parquet` | `Code/outputs/tables/sq3_irs_roof_groups.csv`; `Code/outputs/figures/figA2_sq3_irs_roof_groups.png` (and `dark/`) |
+| `Code/17_sq3_transmission_model.py` | Superseded first run of sub-question 3: Ross–Macdonald model with even biting, four spraying × roof groups, adjusted odds ratios as exposure factors, calibrated to regional prevalence; both-sides and child-side versions; 2,000 draws (seed 20261211); curves. Kept as the record; not used in the report. Run after `15_fig7_sq3_levers_by_region.py`. | `Code/outputs/data/analysis.parquet`; `Code/outputs/tables/sq1_coefficients.csv`, `sq2_regional_ci.csv`, `sq3_region_levers.csv` | `Code/outputs/tables/sq3_model_results.csv`, `sq3_model_shares.csv`, `sq3_model_curves.csv`, `sq3_model_log.txt` |
+| `Code/18_sq3_scenarios.py` | Sub-question 3, option C. Part B (reported): within each region, group odds = adjusted odds ratios × a reference odds set to reproduce the regional prevalence; scenarios re-weight the groups (spraying 90%; roofs raised to the national share; combined). Part A (appendix only): transmission with gamma-distributed biting (α derived from Smith et al. 2005's 20/80), superinfection, exposure factors calibrated so a region-fixed-effects logistic regression on the model's expected positives returns the adjusted odds ratios. 2,000 draws (seed 20261213); α sensitivity at 1 and 2; curves for Karamoja, Bukedi and Teso (500 biting bins). Checks written to the log. Takes several minutes. Run after `15_fig7_sq3_levers_by_region.py`. | as `17` | `Code/outputs/tables/sq3_scen_results.csv`, `sq3_scen_eps.csv`, `sq3_scen_sensitivity.csv`, `sq3_scen_curves.csv`, `sq3_scen_log.txt` |
+| `Code/19_sq3_transmission_seis.py` | Sub-question 3, compartmental model agreed 2026-12-13. Children S → E → I → S in four spraying × roof groups, with gamma-distributed biting (α from Smith et al. 2005's 20/80; 40-node generalised Gauss–Laguerre quadrature) and Macdonald–Dietz recovery; mosquitoes S → E → I. Exposure factors calibrated so a region-fixed-effects regression on the model's expected positives returns the adjusted odds ratios; each region calibrated to its prevalence. Outputs: reproduction numbers and equilibria under each scenario (2,000 draws), coverage at which R꜀ = 1 at calibrated and published R₀, compartment curves (15 years, central), and time to halve or fall below 1% (100 draws, 5 years). Seed 20261213. Uses helpers from `18_sq3_scenarios.py`. Takes about an hour. | as `17` | `Code/outputs/tables/sq3_seis_results.csv`, `sq3_seis_threshold.csv`, `sq3_seis_timing.csv`, `sq3_seis_curves.csv`, `sq3_seis_log.txt` |
+| `Code/19b_sq3_nullclines.py` | Nullclines of the compartmental model for Karamoja under each scenario, traced as parametric curves in the force of infection. Recalibrates at central values (deterministic) and asserts it reproduces `sq3_seis_results.csv` R꜀ for every region and scenario before writing. Run after `19_sq3_transmission_seis.py`. | `Code/outputs/data/analysis.parquet`; `Code/outputs/tables/sq1_coefficients.csv`, `sq2_regional_ci.csv`, `sq3_region_levers.csv`, `sq3_seis_results.csv` | `Code/outputs/tables/sq3_seis_nullclines.csv` |
+| `Code/20_fig8_sq3_compartments.py` | Figure 8: children (I, E) and mosquitoes (I, E) over 36 months with both levers, Karamoja, Bukedi, Teso. Reads exported curves; runs no model. | `Code/outputs/tables/sq3_seis_curves.csv`, `sq3_seis_results.csv` | `Code/outputs/figures/fig8_sq3_compartments.png` (and `dark/`) |
+| `Code/20b_figA3_sq3_all_regions.py` | Appendix Figure A3: children infected over 36 months, all 15 regions, three scenarios. | as `20` | `Code/outputs/figures/figA3_sq3_all_regions.png` (and `dark/`) |
+| `Code/21_fig9_sq3_reproduction.py` | Figure 9: R꜀ by region now and under each scenario with ranges (log scale), and the spraying coverage at which R꜀ = 1 at calibrated and published R₀. | `Code/outputs/tables/sq3_seis_results.csv`, `sq3_seis_threshold.csv` | `Code/outputs/figures/fig9_sq3_reproduction.png` (and `dark/`) |
+| `Code/22_figA4_sq3_phase_plane.py` | Appendix Figure A4: Karamoja phase plane (children infected against mosquitoes infectious), today's and each scenario's nullclines, and the 15-year path. | `Code/outputs/tables/sq3_seis_nullclines.csv`, `sq3_seis_curves.csv` | `Code/outputs/figures/figA4_sq3_phase_plane.png` (and `dark/`) |
+| `Code/23_fig1_sq3_model_diagram.py` | Figure 1 (in `Methods`): compartment diagram of the transmission model, children S → E → I → S across the top, mosquitoes S → E → I right to left along the bottom, with the two links between them and where the levers act. A schematic; reads no data. | none | `Code/outputs/figures/fig1_sq3_model_diagram.png` (and `dark/`) |
 | `Code/05_project_summary_pdf.py` | One-page project summary PDF, requested by the user: title, name, brief introduction, research question, objectives, hypotheses, data summary table. Text is set in the script and follows `Research Question`; it reads no data. Fails if the PDF is not exactly one page. Run with `cd Code && uv run python 05_project_summary_pdf.py`. | none | `Code/outputs/summary/Project_Summary.pdf` |
 
 Full rebuild, in order: `cd Code && uv run python 02_merge_pr_hr.py && uv run python 03_merge_gps.py && uv run python 04_merge_env.py`. The DHS files and every row-level output are kept out of version control (see `Attachments/SOURCE.md`), so a fresh clone needs the source files placed in `Attachments/` first.
@@ -737,9 +1061,15 @@ Packages beyond the template: `geopandas` 1.2.0 (reads the shapefiles; brings `p
 
 Ashaolu, J.O., Akanji, T.S., Ayansola, V.I., Olawale-Succes, O.O., Sunday, A.J. and Some, S.Y.M. (2025). [From risk factors to predictive modelling: applying machine learning to childhood malaria surveillance in resource-limited settings](https://doi.org/10.1186/s12879-025-12116-6). *BMC Infectious Diseases*, 25, 1693.
 
+Brady, O.J., Godfray, H.C., Tatem, A.J., Gething, P.W., Cohen, J.M., McKenzie, F.E., Perkins, T.A., Reiner, R.C., Tusting, L.S., Sinka, M.E., Moyes, C.L., Eckhoff, P.A., Scott, T.W., Lindsay, S.W., Hay, S.I. and Smith, D.L. (2016). [Vectorial capacity and vector control: reconsidering sensitivity to parameters for malaria elimination](https://doi.org/10.1093/trstmh/trv113). *Transactions of the Royal Society of Tropical Medicine and Hygiene*, 110(2), 107–117.
+
+Bretscher, M.T., Maire, N., Chitnis, N., Felger, I., Owusu-Agyei, S. and Smith, T. (2011). [The distribution of *Plasmodium falciparum* infection durations](https://doi.org/10.1016/j.epidem.2011.03.002). *Epidemics*, 3(2), 109–118.
+
 Griffin, J.T., Hollingsworth, T.D., Okell, L.C., Churcher, T.S., White, M., Hinsley, W., Bousema, T., Drakeley, C.J., Ferguson, N.M., Basáñez, M.-G. and Ghani, A.C. (2010). [Reducing *Plasmodium falciparum* malaria transmission in Africa: a model-based evaluation of intervention strategies](https://doi.org/10.1371/journal.pmed.1000324). *PLOS Medicine*, 7(8), e1000324.
 
 Le Menach, A., Takala, S., McKenzie, F.E., Perisse, A., Harris, A., Flahault, A. and Smith, D.L. (2007). [An elaborated feeding cycle model for reductions in vectorial capacity of night-biting mosquitoes by insecticide-treated nets](https://doi.org/10.1186/1475-2875-6-10). *Malaria Journal*, 6, 10.
+
+Mandal, S., Sarkar, R.R. and Sinha, S. (2011). [Mathematical models of malaria – a review](https://doi.org/10.1186/1475-2875-10-202). *Malaria Journal*, 10, 202.
 
 Ministry of Health Uganda (2023). [Malaria Reduction and Elimination Strategic Plan 2021–2025, revised at mid-term, December 26, 2023](https://mesamalaria.org/wp-content/uploads/2026/07/MALARIA-REDUCTION-AND-ELIMINATION-STRATEGIC-PLAN-2021-2025.pdf). The Republic of Uganda, Ministry of Health. Copy hosted by the MESA Malaria Knowledge Hub.
 
@@ -750,6 +1080,14 @@ Olasupo, I.I., Bakare, E.A. and Salaudeen, L.O. (2026). [Modelling the role of h
 Onimisi, D. (2025). [Integrating DHS/MIS biomarkers with 34 years of CHIRPS-NDVI climate data for malaria risk prediction in Nigeria: a machine learning and spatial mapping approach](https://www.medrxiv.org/content/10.64898/2025.12.14.25342244v1). *medRxiv* preprint, not peer-reviewed. doi:10.64898/2025.12.14.25342244.
 
 Parham, P.E. and Michael, E. (2010). [Modeling the effects of weather and climate change on malaria transmission](https://doi.org/10.1289/ehp.0901256). *Environmental Health Perspectives*, 118(5), 620–626.
+
+Roestenberg, M., O'Hara, G.A., Duncan, C.J.A., Epstein, J.E., Edwards, N.J., Scholzen, A., van der Ven, A.J.A.M., Hermsen, C.C., Hill, A.V.S. and Sauerwein, R.W. (2012). [Comparison of clinical and parasitological data from controlled human malaria infection trials](https://doi.org/10.1371/journal.pone.0038434). *PLOS ONE*, 7(6), e38434.
+
+Smith, D.L. and McKenzie, F.E. (2004). [Statics and dynamics of malaria infection in *Anopheles* mosquitoes](https://doi.org/10.1186/1475-2875-3-13). *Malaria Journal*, 3, 13.
+
+Smith, D.L., Dushoff, J., Snow, R.W. and Hay, S.I. (2005). [The entomological inoculation rate and *Plasmodium falciparum* infection in African children](https://doi.org/10.1038/nature04024). *Nature*, 438(7067), 492–495. Read from the abstract only.
+
+Smith, D.L., McKenzie, F.E., Snow, R.W. and Hay, S.I. (2007). [Revisiting the basic reproductive number for malaria and its implications for malaria control](https://doi.org/10.1371/journal.pbio.0050042). *PLOS Biology*, 5(3), e42.
 
 Smith, D.L., Battle, K.E., Hay, S.I., Barker, C.M., Scott, T.W. and McKenzie, F.E. (2012). [Ross, Macdonald, and a theory for the dynamics and control of mosquito-transmitted pathogens](https://doi.org/10.1371/journal.ppat.1002588). *PLOS Pathogens*, 8(4), e1002588.
 

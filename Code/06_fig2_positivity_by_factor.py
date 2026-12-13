@@ -1,12 +1,12 @@
-"""Step 3, sub-question 1, Figure 1: share of children testing positive, by category of each
+"""Step 3, sub-question 1, Figure 2: share of children testing positive, by category of each
 categorical factor.
 
-Run with:  cd Code && uv run python 06_fig1_positivity_by_factor.py   (after 04_merge_env.py)
+Run with:  cd Code && uv run python 06_fig2_positivity_by_factor.py   (after 04_merge_env.py)
 
 Reads   outputs/data/analysis.parquet
-Writes  outputs/figures/fig1_positivity_by_factor.png        (light)
-        outputs/figures/dark/fig1_positivity_by_factor.png   (dark)
-        outputs/tables/fig1_positivity_by_factor.csv          (the numbers plotted)
+Writes  outputs/figures/fig2_positivity_by_factor.png        (light)
+        outputs/figures/dark/fig2_positivity_by_factor.png   (dark)
+        outputs/tables/fig2_positivity_by_factor.csv          (the numbers plotted)
 
 Unweighted: the figure describes the 7,053 children the model will use. Positivity is the
 microscopy result hml32. A child missing a factor (41 for IRS, 4 for wall) is left out of
@@ -28,7 +28,7 @@ import viz_style as vs
 CODE = Path(__file__).resolve().parent
 DATA = CODE / "outputs" / "data" / "analysis.parquet"
 TABLES = CODE / "outputs" / "tables"
-NAME = "fig1_positivity_by_factor"
+NAME = "fig2_positivity_by_factor"
 
 # (column, panel title, {code: category label} in display order, group)
 PANELS = [

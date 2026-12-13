@@ -1,18 +1,18 @@
-"""Step 3, sub-question 3, Figure 6: where the two scenario levers stand in each region.
+"""Step 3, sub-question 3, Figure 7: where the two scenario levers stand in each region.
 
-Run with:  cd Code && uv run python 15_fig6_sq3_levers_by_region.py   (after 14_sq2_regional_ci.py)
+Run with:  cd Code && uv run python 15_fig7_sq3_levers_by_region.py   (after 14_sq2_regional_ci.py)
 
 Reads   outputs/data/analysis.parquet         (the 7,053 children)
         outputs/tables/sq2_regional_ci.csv    (regional prevalence and 95% CI, not recomputed)
 Writes  outputs/tables/sq3_region_levers.csv  (weighted lever coverage per region; also read by the
                                                sub-question 3 model, so it is computed once)
-        outputs/figures/fig6_sq3_levers_by_region.png (and dark/)
+        outputs/figures/fig7_sq3_levers_by_region.png (and dark/)
 
 Coverage is measured over children, the model's population and the outcome's:
 - sprayed: weighted share of children in a dwelling sprayed in the last 12 months (hv253 == 1),
   over children whose household answered yes or no (the 41 "don't know" are left out);
 - finished roof: weighted share of children under a finished roof (roof_finished == 1).
-Weight hv005 / 1e6. Three panels share the region axis, ordered by prevalence as in Figure 5.
+Weight hv005 / 1e6. Three panels share the region axis, ordered by prevalence as in Figure 6.
 """
 
 from __future__ import annotations
@@ -29,9 +29,9 @@ CODE = Path(__file__).resolve().parent
 DATA = CODE / "outputs" / "data" / "analysis.parquet"
 CI = CODE / "outputs" / "tables" / "sq2_regional_ci.csv"
 TABLE = CODE / "outputs" / "tables" / "sq3_region_levers.csv"
-NAME = "fig6_sq3_levers_by_region"
-OUTCOME = {"light": "#7b3294", "dark": "#c58fe0"}   # prevalence colour, as in Figures 4 and 5
-HOUSEHOLD = 1                                         # household factors: second series colour, as in Figures 1 and 3
+NAME = "fig7_sq3_levers_by_region"
+OUTCOME = {"light": "#7b3294", "dark": "#c58fe0"}   # prevalence colour, as in Figures 5 and 6
+HOUSEHOLD = 1                                         # household factors: second series colour, as in Figures 2 and 4
 REGIONS = {1: "Kampala", 2: "South Buganda", 3: "North Buganda", 4: "Busoga", 5: "Bukedi", 6: "Bugisu",
            7: "Teso", 8: "Karamoja", 9: "Lango", 10: "Acholi", 11: "West Nile", 12: "Bunyoro",
            13: "Tooro", 14: "Ankole", 15: "Kigezi"}
@@ -77,7 +77,7 @@ def draw(t: pd.DataFrame, theme: str) -> None:
     axes[0].set_yticks(y, t["region"], fontsize=13.5)
     vs.header(fig, "Malaria prevalence and the two scenario levers, by region")
     vs.source_note(fig, "Source: Uganda Malaria Indicator Survey 2018–19 (DHS Program); 7,053 children in 316 located "
-                        "clusters; weighted. Prevalence with 95% CI as in Figure 5.")
+                        "clusters; weighted. Prevalence with 95% CI as in Figure 6.")
     vs.layout(fig, top=0.92)
     vs.save(fig, NAME)
 

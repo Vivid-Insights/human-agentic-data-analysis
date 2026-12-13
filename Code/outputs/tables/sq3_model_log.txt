@@ -1,0 +1,53 @@
+eps_IRS = 0.2256 (log OR -1.4889, SE 0.2747); eps_roof = 0.3405 (log OR -1.0773, SE 0.2119)
+roof target (national weighted share) = 0.7368; IRS target = 0.9
+children with known spraying and roof: 7,012
+
+Checks
+  [both] max |model current prevalence - observed| = 2.27e-12 percentage points
+  [child] max |model current prevalence - observed| = 1.78e-12 percentage points
+  homogeneous check: R = 1.625000 vs (1 + Kx)/(1 - x) = 1.625000
+  model OR sprayed vs not (unfinished roof) = 0.2256; roof = 0.3405
+  Karamoja current: simulated prevalence after 20 years 34.4432% vs equilibrium 34.4432%
+  Karamoja combined: simulated prevalence after 20 years -0.0000% vs equilibrium 0.0000%
+
+Curve regions (highest prevalence, highest spraying, median prevalence): ['Karamoja', 'Bukedi', 'Teso']
+
+Central (a = 0.3, c = 0.5, g = 0.1) with 2.5-97.5 percentile range of draws
+
+[both]
+       region  observed_pct  prev_irs90  prev_roof_national  prev_combined  Rc_current  Rc_current_lo  Rc_current_hi  Rc_combined  R0_no_levers
+      Kampala          0.20         0.0                0.20            0.0        1.00           1.00           1.02         0.15          9.00
+South Buganda          0.56         0.0                0.56            0.0        1.01           1.00           1.02         0.15          8.48
+North Buganda          8.80         0.0                8.80            0.0        1.21           1.07           1.44         0.18          6.84
+       Busoga         21.21         0.0               21.21            0.0        1.75           1.31           2.32         0.28          7.32
+       Bukedi          3.32         0.0                2.00            0.0        1.13           1.04           1.36         0.43          9.00
+       Bugisu          4.84         0.0                4.84            0.0        1.14           1.04           1.32         0.18          4.28
+         Teso          8.23         0.0                0.00            0.0        1.27           1.09           1.51         0.14          2.78
+     Karamoja         34.44         0.0                0.00            0.0        2.35           1.46           3.02         0.13          2.53
+        Lango         12.33         0.0                0.00            0.0        1.50           1.19           1.95         0.24          4.55
+       Acholi         12.30         0.0                0.00            0.0        1.38           1.15           1.58         0.10          1.94
+    West Nile         22.00         0.0                0.00            0.0        1.74           1.28           2.10         0.11          2.08
+      Bunyoro          9.18         0.0                9.18            0.0        1.26           1.11           1.43         0.18          4.71
+        Tooro          4.73         0.0                4.73            0.0        1.10           1.04           1.18         0.16          7.61
+       Ankole          2.58         0.0                2.58            0.0        1.05           1.01           1.21         0.15          6.91
+       Kigezi          0.27         0.0                0.27            0.0        1.00           1.00           1.03         0.15          8.63
+  All regions          9.08         0.0                4.87            0.0         NaN            NaN            NaN          NaN           NaN
+
+[child]
+       region  observed_pct  prev_irs90  prev_roof_national  prev_combined  Rc_current  Rc_current_lo  Rc_current_hi  Rc_combined  R0_no_levers
+      Kampala          0.20         0.0                0.20            0.0        1.01           1.00           1.03         0.32          3.06
+South Buganda          0.56         0.0                0.56            0.0        1.01           1.00           1.03         0.32          3.01
+North Buganda          8.80         0.0                8.80            0.0        1.26           1.07           1.52         0.38          3.26
+       Busoga         21.21         0.0               21.21            0.0        1.81           1.26           2.39         0.59          4.37
+       Bukedi          3.32         0.0                2.60            0.0        1.12           1.03           1.28         0.69          4.48
+       Bugisu          4.84         0.0                4.84            0.0        1.15           1.03           1.32         0.36          2.61
+         Teso          8.23         0.0                0.00            0.0        1.28           1.08           1.52         0.36          2.30
+     Karamoja         34.44         0.0                8.41            0.0        2.35           1.45           3.04         0.39          2.49
+        Lango         12.33         0.0                0.00            0.0        1.49           1.16           1.94         0.54          3.43
+       Acholi         12.30         0.0                0.00            0.0        1.39           1.14           1.60         0.28          1.80
+    West Nile         22.00         0.0                0.44            0.0        1.74           1.27           2.13         0.31          1.99
+      Bunyoro          9.18         0.0                9.18            0.0        1.29           1.10           1.46         0.39          2.84
+        Tooro          4.73         0.0                4.73            0.0        1.13           1.04           1.23         0.35          3.17
+       Ankole          2.58         0.0                2.58            0.0        1.07           1.01           1.22         0.33          2.91
+       Kigezi          0.27         0.0                0.27            0.0        1.01           1.00           1.04         0.31          2.98
+  All regions          9.08         0.0                5.20            0.0         NaN            NaN            NaN          NaN           NaN

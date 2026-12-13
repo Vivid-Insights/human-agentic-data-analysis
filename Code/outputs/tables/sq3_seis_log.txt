@@ -1,0 +1,130 @@
+alpha 4.0845; quadrature 40 nodes: sum q = 1.00000000, E[s] = 1.00000000, E[s^2] = 5.084485 (expected 5.084485)
+central exposure factors: eps_IRS = 0.1655, eps_roof = 0.2506; lever factor Rc/R0 = (1 - 0.9726 S)(1 - 0.9372 F) for independent coverage
+
+timing draws: 100 (combined scenario)
+
+Checks
+  max |model current prevalence - observed| = 4.19e-14 points
+  regression on model expected positives: [-1.488942 -1.077308] vs [-1.488942 -1.077308]
+  baseline curves stay at the observed prevalence in every region (else a warning is printed above)
+  Karamoja irs90: simulated after 60 years 4.6460% vs equilibrium 4.6460%
+  Karamoja roof_national: simulated after 60 years 16.5184% vs equilibrium 16.5184%
+  quadrature: max relative difference in R0 (no levers), 40 vs 120 nodes: 1.12e-05
+
+       region  observed_pct  R0_no_levers  Rc_current  Rc_current_lo  Rc_current_hi  Rc_irs90  Rc_roof_national  Rc_combined  factor_combined  prev_irs90  prev_roof_national  prev_combined
+      Kampala         0.199        16.737       1.016          1.002          1.101     0.133             1.016        0.133            0.131       0.000               0.199          0.000
+South Buganda         0.557        15.511       1.052          1.017          1.140     0.137             1.052        0.137            0.131       0.000               0.557          0.000
+North Buganda         8.800        19.199       2.455          1.465          4.858     0.306             2.455        0.306            0.125       0.000               8.800          0.000
+       Busoga        21.206        40.790       8.141          3.354         19.442     1.118             8.141        1.118            0.137       0.282              21.206          0.282
+       Bukedi         3.318        18.579       1.965          1.291          4.254     0.702             1.853        0.662            0.337       0.000               2.947          0.000
+       Bugisu         4.836         8.525       1.923          1.270          3.690     0.254             1.923        0.254            0.132       0.000               4.836          0.000
+         Teso         8.226         6.536       2.891          1.559          5.303     0.635             1.148        0.252            0.087       0.000               0.671          0.000
+     Karamoja        34.443        18.251      16.863          5.515         30.048     2.136             5.553        0.704            0.042       4.646              16.518          0.000
+        Lango        12.332        16.448       5.180          2.256         11.667     1.556             2.254        0.678            0.131       2.021               4.244          0.000
+       Acholi        12.301         5.201       3.658          1.995          5.138     0.557             1.308        0.199            0.054       0.000               1.659          0.000
+    West Nile        22.001         8.783       7.240          3.202         10.536     0.916             2.674        0.338            0.047       0.000               8.151          0.000
+      Bunyoro         9.175        12.823       2.874          1.741          4.711     0.359             2.874        0.359            0.125       0.000               9.175          0.000
+        Tooro         4.735        17.190       1.623          1.251          2.253     0.207             1.623        0.207            0.128       0.000               4.735          0.000
+       Ankole         2.584        13.204       1.343          1.069          2.495     0.168             1.343        0.168            0.125       0.000               2.584          0.000
+       Kigezi         0.272        15.913       1.022          1.003          1.145     0.130             1.022        0.130            0.127       0.000               0.272          0.000
+  All regions         9.081           NaN         NaN            NaN            NaN       NaN               NaN          NaN              NaN       0.270               6.310          0.028
+
+       region   R0_basis      R0  Rc_now  spray_needed_roofs_as_now  roof_needed_spraying_as_now  spray_needed_roofs_national  Rc_full_coverage_both
+      Kampala calibrated  16.737   1.016                      0.063                          inf                        0.063                  0.029
+      Kampala    lit_q25  30.000   1.821                      0.490                          inf                        0.490                  0.052
+      Kampala lit_median 115.000   6.979                      0.888                          inf                        0.888                  0.198
+      Kampala    lit_q75 815.000  49.461                        inf                          inf                          inf                  1.401
+South Buganda calibrated  15.511   1.052                      0.082                        0.993                        0.082                  0.027
+South Buganda    lit_q25  30.000   2.034                      0.540                          inf                        0.540                  0.052
+South Buganda lit_median 115.000   7.798                      0.902                          inf                        0.902                  0.198
+South Buganda    lit_q75 815.000  55.262                        inf                          inf                          inf                  1.401
+North Buganda calibrated  19.199   2.455                      0.609                          inf                        0.609                  0.033
+North Buganda    lit_q25  30.000   3.836                      0.760                          inf                        0.760                  0.052
+North Buganda lit_median 115.000  14.705                      0.958                          inf                        0.958                  0.198
+North Buganda    lit_q75 815.000 104.217                        inf                          inf                          inf                  1.401
+       Busoga calibrated  40.790   8.141                      0.913                          inf                        0.913                  0.070
+       Busoga    lit_q25  30.000   5.988                      0.873                          inf                        0.873                  0.052
+       Busoga lit_median 115.000  22.952                      0.986                          inf                        0.986                  0.198
+       Busoga    lit_q75 815.000 162.661                        inf                          inf                          inf                  1.401
+       Bukedi calibrated  18.579   1.965                      0.844                        0.893                        0.833                  0.032
+       Bukedi    lit_q25  30.000   3.173                      0.915                        0.962                        0.908                  0.052
+       Bukedi lit_median 115.000  12.163                        inf                          inf                        0.999                  0.198
+       Bukedi    lit_q75 815.000  86.200                        inf                          inf                          inf                  1.401
+       Bugisu calibrated   8.525   1.923                      0.529                        0.937                        0.529                  0.015
+       Bugisu    lit_q25  30.000   6.768                      0.885                          inf                        0.885                  0.052
+       Bugisu lit_median 115.000  25.946                      0.990                          inf                        0.990                  0.198
+       Bugisu    lit_q75 815.000 183.877                        inf                          inf                          inf                  1.401
+         Teso calibrated   6.536   2.891                      0.826                        0.779                        0.519                  0.011
+         Teso    lit_q25  30.000  13.270                      0.984                          inf                        0.917                  0.052
+         Teso lit_median 115.000  50.868                        inf                          inf                        0.999                  0.198
+         Teso    lit_q75 815.000 360.500                        inf                          inf                          inf                  1.401
+     Karamoja calibrated  18.251  16.863                      0.968                          inf                        0.846                  0.031
+     Karamoja    lit_q25  30.000  27.719                      0.992                          inf                        0.917                  0.052
+     Karamoja lit_median 115.000 106.256                        inf                          inf                        0.999                  0.198
+     Karamoja    lit_q75 815.000 753.032                        inf                          inf                          inf                  1.401
+        Lango calibrated  16.448   5.180                      0.945                        0.917                        0.840                  0.028
+        Lango    lit_q25  30.000   9.449                      0.981                        0.982                        0.924                  0.052
+        Lango lit_median 115.000  36.219                        inf                          inf                        0.999                  0.198
+        Lango    lit_q75 815.000 256.685                        inf                          inf                          inf                  1.401
+       Acholi calibrated   5.201   3.658                      0.798                        0.815                        0.383                  0.009
+       Acholi    lit_q25  30.000  21.098                      0.988                          inf                        0.917                  0.052
+       Acholi lit_median 115.000  80.876                        inf                          inf                        0.999                  0.198
+       Acholi    lit_q75 815.000 573.167                        inf                          inf                          inf                  1.401
+    West Nile calibrated   8.783   7.240                      0.888                        0.944                        0.649                  0.015
+    West Nile    lit_q25  30.000  24.732                      0.987                          inf                        0.917                  0.052
+    West Nile lit_median 115.000  94.806                        inf                          inf                        0.999                  0.198
+    West Nile    lit_q75 815.000 671.883                        inf                          inf                          inf                  1.401
+      Bunyoro calibrated  12.823   2.874                      0.671                        0.984                        0.671                  0.022
+      Bunyoro    lit_q25  30.000   6.724                      0.876                          inf                        0.876                  0.052
+      Bunyoro lit_median 115.000  25.774                      0.988                          inf                        0.988                  0.198
+      Bunyoro    lit_q75 815.000 182.656                        inf                          inf                          inf                  1.401
+        Tooro calibrated  17.190   1.623                      0.410                          inf                        0.410                  0.030
+        Tooro    lit_q25  30.000   2.833                      0.674                          inf                        0.674                  0.052
+        Tooro lit_median 115.000  10.860                      0.936                          inf                        0.936                  0.198
+        Tooro    lit_q75 815.000  76.967                        inf                          inf                          inf                  1.401
+       Ankole calibrated  13.204   1.343                      0.265                        0.986                        0.265                  0.023
+       Ankole    lit_q25  30.000   3.051                      0.692                          inf                        0.692                  0.052
+       Ankole lit_median 115.000  11.696                      0.941                          inf                        0.941                  0.198
+       Ankole    lit_q75 815.000  82.892                        inf                          inf                          inf                  1.401
+       Kigezi calibrated  15.913   1.022                      0.040                        0.999                        0.040                  0.027
+       Kigezi    lit_q25  30.000   1.927                      0.504                          inf                        0.504                  0.052
+       Kigezi lit_median 115.000   7.388                      0.891                          inf                        0.891                  0.198
+       Kigezi    lit_q75 815.000  52.358                        inf                          inf                          inf                  1.401
+
+              days_to_half                      days_below_1pct                     
+scenario          combined  irs90 roof_national        combined  irs90 roof_national
+region                                                                              
+Acholi                85.0   95.0         140.0           280.0  355.0           NaN
+Ankole                90.0   90.0           NaN           120.0  120.0           NaN
+Bugisu                90.0   90.0           NaN           195.0  195.0           NaN
+Bukedi               125.0  130.0           NaN           210.0  220.0           NaN
+Bunyoro               90.0   90.0           NaN           270.0  270.0           NaN
+Busoga                95.0   95.0           NaN           595.0  595.0           NaN
+Kampala               90.0   90.0           NaN             0.0    0.0           0.0
+Karamoja              85.0  105.0         320.0           455.0    NaN           NaN
+Kigezi                90.0   90.0           NaN             0.0    0.0           0.0
+Lango                 95.0  140.0         190.0           355.0    NaN           NaN
+North Buganda         90.0   90.0           NaN           265.0  265.0           NaN
+South Buganda         90.0   90.0           NaN             0.0    0.0           0.0
+Teso                  90.0  105.0         145.0           245.0  335.0        1005.0
+Tooro                 90.0   90.0           NaN           190.0  190.0           NaN
+West Nile             85.0   95.0         190.0           350.0  580.0           NaN
+
+              days_to_half        days_below_1pct        
+                     0.025  0.975           0.025   0.975
+region                                                   
+Acholi                50.0  160.0           152.0   540.0
+Ankole                55.0  165.0             0.0   389.0
+Bugisu                55.0  168.0            80.0   448.0
+Bukedi                70.0  225.0            20.0   682.0
+Bunyoro               55.0  165.0           152.0   535.0
+Busoga                55.0  173.0           245.0  1196.0
+Kampala               55.0  168.0             0.0    40.0
+Karamoja              50.0  158.0           217.0   922.0
+Kigezi                55.0  168.0             0.0    83.0
+Lango                 55.0  183.0           160.0  1144.0
+North Buganda         55.0  165.0           137.0   644.0
+South Buganda         55.0  168.0             0.0    65.0
+Teso                  55.0  163.0           120.0   525.0
+Tooro                 55.0  168.0            97.0   390.0
+West Nile             50.0  158.0           185.0   660.0

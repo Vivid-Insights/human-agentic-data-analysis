@@ -1,12 +1,12 @@
-"""Step 3, sub-question 1, Figure 2: share of children testing positive in each survey
+"""Step 3, sub-question 1, Figure 3: share of children testing positive in each survey
 cluster, against each environmental factor.
 
-Run with:  cd Code && uv run python 07_fig2_positivity_by_environment.py   (after 04_merge_env.py)
+Run with:  cd Code && uv run python 07_fig3_positivity_by_environment.py   (after 04_merge_env.py)
 
 Reads   outputs/data/analysis.parquet
-Writes  outputs/figures/fig2_positivity_by_environment.png        (light)
-        outputs/figures/dark/fig2_positivity_by_environment.png   (dark)
-        outputs/tables/fig2_binned_positivity.csv                  (the binned line, per panel)
+Writes  outputs/figures/fig3_positivity_by_environment.png        (light)
+        outputs/figures/dark/fig3_positivity_by_environment.png   (dark)
+        outputs/tables/fig3_binned_positivity.csv                  (the binned line, per panel)
 
 Unit of a point: one cluster in one interview month. Environmental values are the same for
 every child in that cell, so plotting children would stack them on one vertical line. Two
@@ -29,7 +29,7 @@ import viz_style as vs
 CODE = Path(__file__).resolve().parent
 DATA = CODE / "outputs" / "data" / "analysis.parquet"
 TABLES = CODE / "outputs" / "tables"
-NAME = "fig2_positivity_by_environment"
+NAME = "fig3_positivity_by_environment"
 N_BINS = 10
 ENV_COLOUR = 2  # environmental factors take the third series colour in every figure
 
@@ -108,7 +108,7 @@ def main() -> None:
           f"cells with no positive child: {(c['positive'] == 0).sum()}; max cell positivity {c['pct_positive'].max():.1f}%")
     bins = {col: binned(c, col) for col, _, _ in PANELS}
     TABLES.mkdir(parents=True, exist_ok=True)
-    pd.concat(bins.values()).to_csv(TABLES / "fig2_binned_positivity.csv", index=False)
+    pd.concat(bins.values()).to_csv(TABLES / "fig3_binned_positivity.csv", index=False)
     for col, b in bins.items():
         print(f"{col:<16} binned % positive, lowest to highest tenth: "
               + ", ".join(f"{v:.1f}" for v in b["pct_positive"]))

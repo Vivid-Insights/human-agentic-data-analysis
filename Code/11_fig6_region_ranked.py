@@ -1,12 +1,12 @@
-"""Sub-question 2, Figure 5: regions ranked by weighted malaria prevalence, with survey-design
+"""Sub-question 2, Figure 6: regions ranked by weighted malaria prevalence, with survey-design
 95% confidence intervals.
 
-Run with:  cd Code && uv run python 11_fig5_region_ranked.py   (after 14_sq2_regional_ci.py)
+Run with:  cd Code && uv run python 11_fig6_region_ranked.py   (after 14_sq2_regional_ci.py)
 
 Reads   outputs/tables/sq2_regional_ci.csv  (estimates and intervals, exported by 14_sq2_regional_ci.py)
         outputs/tables/sq2_hypothesis2.csv   (national prevalence for the reference line)
-Writes  outputs/figures/fig5_region_ranked.png        (light)
-        outputs/figures/dark/fig5_region_ranked.png   (dark)
+Writes  outputs/figures/fig6_region_ranked.png        (light)
+        outputs/figures/dark/fig6_region_ranked.png   (dark)
 
 One dot per region at its weighted prevalence, with its 95% confidence interval as a bar,
 regions ordered from highest to lowest, each labelled with its prevalence, interval, and the
@@ -27,13 +27,13 @@ import viz_style as vs
 CODE = Path(__file__).resolve().parent
 TABLE = CODE / "outputs" / "tables" / "sq2_regional_ci.csv"
 H2 = CODE / "outputs" / "tables" / "sq2_hypothesis2.csv"
-NAME = "fig5_region_ranked"
-OUTCOME = {"light": "#7b3294", "dark": "#c58fe0"}  # same outcome colour as Figure 4
+NAME = "fig6_region_ranked"
+OUTCOME = {"light": "#7b3294", "dark": "#c58fe0"}  # same outcome colour as Figure 5
 
 
 def pc(v: float) -> str:
     """Interval limits: one decimal, or two below 1%, so a limit of 0.03% does not print as 0.0.
-    Point estimates stay at one decimal everywhere, matching Figure 4 and the text."""
+    Point estimates stay at one decimal everywhere, matching Figure 5 and the text."""
     return f"{v:.2f}" if v < 1 else f"{v:.1f}"
 
 
