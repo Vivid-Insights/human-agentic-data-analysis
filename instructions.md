@@ -66,19 +66,20 @@ When the user prefixes a message with **FRAMEWORK**, they are changing this docu
 
 - Apply the change to `instructions.md` immediately.
 - Apply it to the analysis in progress at the same time, including retrospectively where it affects work already done. A rule that only takes effect next time is not in force.
-- Keep the edit to `instructions.md` in its own commit, touching no analysis content, so it can be promoted to the template branch cleanly.
+- Keep the edit to `instructions.md` in its own commit on the project branch, touching no analysis content, so it stays separate from the analysis and a maintainer could take it cleanly if they wanted it. Never commit it to `main` (see below).
 - If the change conflicts with something already written here, say so rather than leaving the contract self-contradictory.
 
-### Promoting template changes to `main`
+### Template changes stay on the project branch
 
-`main` is the template branch and each analysis lives on its own branch beside it. A change to the template made while working on an analysis belongs in both places, and getting it into only one is the failure this section exists to prevent.
+`main` is the template branch and belongs to the template's maintainer. Each analysis lives on its own branch beside it, and nothing from an analysis is committed, pushed or merged to `main`. This replaces an earlier rule that promoted template changes to `main`: two such commits were reverted on `main` on 2026-12-13, at the user's direction, because `main` is not ours to change.
 
-- **Promote the commit to `main` in the same sitting, and push both branches.** Cherry-pick it onto `main`, push `main`, then push the project branch. Do not leave it for later.
-- **A rule that exists only on the project branch is not in force.** The next analysis branches from `main` and will never see it. Worse, the next time `main` is merged down into this project, the merge can quietly revert it — so the change is lost from the place it was made as well as from the place it was going.
-- **This covers every template-level change, not only `instructions.md`.** `CLAUDE.md`, `Setup.md`, `README.md`, `.gitignore`, `.claude/settings.json`, `Code/viz_style.py`, `Code/setup_env.sh`, `Code/check_env.py`, the environment lockfile, and the empty section templates of `Report.md` and `Appendix.md` all belong to the template.
-- **Analysis content is never promoted.** `Attachments/`, the analysis scripts, `Code/outputs/`, and the filled-in body of `Report.md` and `Appendix.md` stay on the project branch. `Sample Report/` is template content, but it is not edited as part of a new analysis, so in practice it should never be in a commit that needs promoting.
-- **Keep the two kinds of change in separate commits**, so a template commit can be cherry-picked without dragging analysis content onto `main`. If a change has already been committed with analysis content mixed in, say so and propose splitting it rather than promoting the whole commit.
-- **Say what was promoted.** Name the commit, say which branches it now exists on, and confirm both were pushed. If the push fails or the network is unavailable, say that too — an unpushed promotion is not a promotion, and silence reads as success.
+- **Never commit or push to `main`.** Not a contract rule, not a template fix, not a one-line correction. A change to a template file made during an analysis is committed on the project branch only.
+- **Template files** are `instructions.md`, `CLAUDE.md`, `Setup.md`, `README.md`, `.gitignore`, `.gitattributes`, `.claude/settings.json`, `Code/viz_style.py`, `Code/setup_env.sh`, `Code/check_env.py`, the environment lockfile, and the empty section templates of `Report.md` and `Appendix.md`.
+- **Keep template changes in their own commits**, touching no analysis content, so that a maintainer could take one cleanly if they chose to.
+- **If a change would help other users, raise it with the maintainer instead of making it on `main`**: suggest it to the user, who decides whether to pass it on, for example as an issue or a pull request from a separate branch. Say plainly that the change exists only on the project branch.
+- **Do not merge `main` into the project branch.** A merge brings in everything on `main`, including reverts. On this project's branch in particular, merging `main` would bring in the 2026-12-13 reverts and silently remove the "answer the why" rule and `.gitattributes` from the project branch too. If something new on `main` is needed, ask first, bring in that one commit alone (cherry-pick), and check that it undoes nothing on the project branch.
+- **Analysis content never leaves the project branch.** `Attachments/`, the analysis scripts, `Code/outputs/`, and the filled-in body of `Report.md` and `Appendix.md` stay where they are. `Sample Report/` is template content and is not edited as part of a new analysis.
+- **Say which branch every commit and push went to.** Name the commit and the branch, and confirm the push or say that it failed; silence reads as success.
 
 ## The Eight Steps
 
