@@ -1,0 +1,4 @@
+Lango: sprayed now 60.7%; Rc 5.18 -> 11.57; new-infection ratio months 10-31 = 1.61 (1.16-2.39); prevalence 12.3% -> 27.2% at 10 months, 27.5% at 31 months
+Bukedi: sprayed now 66.4%; Rc 1.97 -> 6.11; new-infection ratio months 10-31 = 3.72 (2.14-8.96); prevalence 3.3% -> 16.8% at 10 months, 17.8% at 31 months
+Teso: sprayed now 44.4%; Rc 2.89 -> 5.10; new-infection ratio months 10-31 = 1.73 (1.45-2.66); prevalence 8.2% -> 16.6% at 10 months, 17.1% at 31 months
+observed (Namuganga et al. 2021, Lango sites): incidence rate ratio months 10-31 = 5.24 (3.67-7.5)

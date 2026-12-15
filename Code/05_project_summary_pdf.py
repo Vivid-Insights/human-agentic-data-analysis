@@ -56,8 +56,8 @@ SPECIFIC = [
     "To identify factors most strongly associated with malaria infection, "
     "and estimate the size of each association (adjusted odds ratios from logistic regression).",
     "To estimate malaria prevalence among children under five in each region of Uganda and map it.",
-    "To build a human&ndash;mosquito transmission model for each region, matched to its prevalence, and simulate "
-    "\"what if\" increases in indoor residual spraying and in finished roofs.",
+    "To estimate how prevalence in each region would change, how quickly, and whether the reproduction number would "
+    "fall below 1 if more homes were sprayed or had finished roofs.",
 ]
 
 # (null, alternative) for each specific objective, in the same order
