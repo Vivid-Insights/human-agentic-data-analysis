@@ -44,3 +44,6 @@ Attachments/Region/
 Code/outputs/data/
 Code/outputs/01_describe/GE_clusters.csv
 Code/outputs/01_describe/describe.txt
+
+# Analysis branch only: the user's earlier notebook, saved with outputs that print DHS child-level rows
+Attachments/Ekiru_Ernest_Ochepa_Uganda_Final_Project.ipynb
