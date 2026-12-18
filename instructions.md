@@ -231,6 +231,8 @@ Each step is begun only when the user asks for it.
 ### Step 4: Fit the model and compute the dynamics
 
 - **Confirm before fitting.** Restate the library, prior and departures, and run only once the user agrees.
+- **Draw the method before fitting.** With the proposal, make a figure from simulated data, never the real data, so it does not become a look at the answer. Simulate countries from a known small model in the new variables, with noise of the size of the observed changes, and show which terms the search selects, the evidence for each size, and the fitted against the true phase portrait. Show what the result would look like either way, for example with and without the other variable in the equation. The figure goes in `Appendix.md`, not the report, and its script is numbered with the others.
+- **Check that the user understands the model before fitting.** Agreement is not understanding. Using the figure, ask the user to say in their own words what the model is, how terms are selected and compared by evidence, what the prior does, and what a result either way would mean for the question. Point out anything they've missed or got wrong and explain it again, then ask again. Fit only once their explanation is right. Record in the `Analysis Log` that the check was done.
 - **One script fits any outcome** (`Code/06_fit_change_model.py`, adapted from the sample's), and its checks run alongside: the prior ×0.1 and ×10, $\sigma$ from the residuals, lag-1 residual correlation, and country resampling.
 - **Check that each modelled change is measured,** not interpolated or modelled by the source, before interpreting a coefficient on it.
 - **Then the joint checks and the dynamics,** as in `Statistical framework`. Draw figure 4 from exported results only.
