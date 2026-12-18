@@ -252,6 +252,7 @@ Read the finished report from beginning to end and list what is wrong with it. T
   - *Are there too many numbers?* Not every test needs its detailed result. "The other tests found no effect" or "all of these showed the same trend" is enough, with the details in `Appendix.md`.
   - *Could anyone understand the `Abstract`?* It should say what we now know that we didn't before.
   - *Does the `Discussion` come back to the `Introduction`?* Each reference in the `Introduction` should return in the `Discussion`, saying what was found in relation to it.
+  - *Where are the points of tension?* Results that pull in different directions, a finding that disagrees with a cited source, a claim that a limitation weakens, or a conclusion stronger than its result. Name each one, and ask whether the report says so openly.
 
   Quote the passages, and let the user decide what to change.
 - **Report the list; do not fix as you go.** The point of the step is the list. Fixing while reading loses the thread of the argument, and it takes the decisions away from the user, who may want a fault left alone or handled differently.
