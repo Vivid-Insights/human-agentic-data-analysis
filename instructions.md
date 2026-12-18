@@ -246,6 +246,14 @@ Read the finished report from beginning to end and list what is wrong with it. T
 - **Check nothing is orphaned.** A figure never referred to in the text. A reference never cited. A citation with no reference. A heading with nothing under it. A defined term used once and never again.
 - **Check the `Abstract` against the report.** Every claim in it should be traceable to a section, and the emphasis it gives should match the emphasis the report gives.
 - **Check the references properly, not just that they exist.** Each one cited where it is used, each detail verified against the source, each link resolving, and the list in order. This is the last chance to catch a citation that says something the source does not.
+- **Ask the user to reflect on the report against these questions,** and point to each passage where the answer might be no:
+  - *Is each sub-question answered once?* The answer should be clear from one figure, one test or one table, not repeated in several formats.
+  - *What could be cut?* Cutting is the important skill when working with an LLM. A report is not better for being longer.
+  - *Are there too many numbers?* Not every test needs its detailed result. "The other tests found no effect" or "all of these showed the same trend" is enough, with the details in `Appendix.md`.
+  - *Could anyone understand the `Abstract`?* It should say what we now know that we didn't before.
+  - *Does the `Discussion` come back to the `Introduction`?* Each reference in the `Introduction` should return in the `Discussion`, saying what was found in relation to it.
+
+  Quote the passages, and let the user decide what to change.
 - **Report the list; do not fix as you go.** The point of the step is the list. Fixing while reading loses the thread of the argument, and it takes the decisions away from the user, who may want a fault left alone or handled differently.
 - **Record the outcome in the `Analysis Log`**, including when nothing was found. A read-through that reports nothing has to be distinguishable from one that never happened.
 
