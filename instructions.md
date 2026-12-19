@@ -268,6 +268,13 @@ Each step is begun only when the user asks for it.
   - the figure references, and that nothing is orphaned
   - the abstract against the body
   - the references against their sources.
+- **Ask the user to reflect on these questions,** and quote each passage where the answer might be no. The user decides what to change.
+  - *Is each question answered once?* One figure, one table or one model should make the answer clear, not the same result in several formats.
+  - *What could be cut?* Cutting is the important skill when working with an LLM. A report is not better for being longer.
+  - *Are there too many numbers?* The `Results` say in words what the model says. "The other checks changed nothing" or "all of these showed the same pattern" is enough, with the numbers in the `Appendix` tables.
+  - *Could anyone understand the `Abstract`?* It says what we now know that we didn't before.
+  - *Does the `Discussion` come back to the `Introduction`?* Each reference in the background returns in the `Discussion`, saying what was found in relation to it.
+  - *Where are the points of tension?* Results that pull in different directions, a finding that disagrees with a cited source, a claim that a limitation weakens, or a conclusion stronger than its result. Name each, and ask whether the report says so openly.
 - **Record the outcome in the `Analysis Log`,** even if nothing was found.
 
 ### Step 8: Export
