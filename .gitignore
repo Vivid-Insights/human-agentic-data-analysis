@@ -31,3 +31,6 @@ Sample Report/Code/outputs/*.csv
 # Literature PDFs: licensed material, not redistributable. Citations live in the
 # documents; the files stay local.
 Attachments/literature/
+
+# Student course submissions: personal data, kept local only
+Submissions/
