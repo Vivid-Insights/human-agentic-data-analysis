@@ -39,7 +39,7 @@ If you want to see where this ends up before you start, read [Sample Report/Happ
 | 5 | Conclusions and limitations | `Discussion` and `Limitations` in the report |
 | 6 | Background and abstract | `Introduction` background and `Abstract` |
 | 7 | Read through | A list of what is still wrong |
-| 8 | Review | A short review of the report, as an outside reader would give it, for you to act on |
+| 8 | Review | A short review of the report, as an outside reader would give it; you make the changes yourself |
 | 9 | Export | A Word file or a PDF beside the report, for someone without the vault |
 
 Nothing enters a section before the step that owns it. The report is built up as the work proceeds rather than written at the end, so by step 7 there is no write-up left to do — only a read-through, a review, and then an export if you need one.
