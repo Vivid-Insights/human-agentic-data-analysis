@@ -24,11 +24,11 @@ This folder is built to stop that. The agent does one step per request and then 
 1. Install the environment — [Setup.md](Setup.md) covers Obsidian, `uv` and Python.
 2. Put your data in `Attachments/`.
 3. Open a Claudian conversation and ask for step 1: import and describe the data.
-4. Work through the eight steps, one request at a time.
+4. Work through the nine steps, one request at a time.
 
 If you want to see where this ends up before you start, read [Sample Report/Happiness.md](Sample%20Report/Happiness.md).
 
-## The eight steps
+## The nine steps
 
 | Step | What happens | What it fills in |
 | --- | --- | --- |
@@ -39,9 +39,10 @@ If you want to see where this ends up before you start, read [Sample Report/Happ
 | 5 | Conclusions and limitations | `Discussion` and `Limitations` in the report |
 | 6 | Background and abstract | `Introduction` background and `Abstract` |
 | 7 | Read through | A list of what is still wrong |
-| 8 | Export | A Word file or a PDF beside the report, for someone without the vault |
+| 8 | Review | A short review of the report, as an outside reader would give it, for you to act on |
+| 9 | Export | A Word file or a PDF beside the report, for someone without the vault |
 
-Nothing enters a section before the step that owns it. The report is built up as the work proceeds rather than written at the end, so by step 7 there is no write-up left to do — only a read-through, and then an export if you need one.
+Nothing enters a section before the step that owns it. The report is built up as the work proceeds rather than written at the end, so by step 7 there is no write-up left to do — only a read-through, a review, and then an export if you need one.
 
 The report also carries a standing disclaimer, between `Limitations` and `Appendix`, saying it was written with the help of agentic AI at every stage. It is in the template from the outset rather than added at the end, and the agent will not remove it.
 
@@ -68,7 +69,7 @@ Two documents, two readers.
 
 ## The sample
 
-[Sample Report/](Sample%20Report/) holds one finished analysis: whether people in healthier countries rate their lives more highly, worked through all eight steps on World Happiness Report data. It has its own `Code/` and `Attachments/`, so it is complete and touches nothing else. The WHR data file itself is not redistributed here; `Sample Report/Attachments/SOURCE.md` says how to download it if you want to re-run the code.
+[Sample Report/](Sample%20Report/) holds two finished analyses: whether people in healthier countries rate their lives more highly, on World Happiness Report data, and whether forest loss follows an inverted U in income. Each is complete with its own code and touches nothing else. The WHR data file itself is not redistributed here; `Sample Report/Attachments/SOURCE.md` says how to download it if you want to re-run the code.
 
 It is there to look at, not to copy. The templates' headings are a sensible default and not a requirement — a different question may want a different structure entirely. Where the sample and the contract disagree, the contract is right; the sample was written while the rules were still being worked out.
 

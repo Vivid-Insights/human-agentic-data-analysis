@@ -79,9 +79,9 @@ Record this output in [Appendix.md](Appendix.md) whenever package versions could
 | `Code/check_env.py` | Prints the interpreter path and installed versions; exits non-zero if anything is missing. |
 | `Code/.venv/` | The environment itself. Git-ignored and excluded from the Obsidian index — rebuild it, never commit it. |
 
-## Exporting the report (step 8 only)
+## Exporting the report (step 9 only)
 
-The workspace ships with `Code/16_export_report.py`, which does the conversion and then checks the result. It does not ship with the tools that script drives, because nothing before step 8 needs them. Install those when you actually want a file to send someone, and only for the format you want — check what is already on the machine first.
+The workspace ships with `Code/16_export_report.py`, which does the conversion and then checks the result. It does not ship with the tools that script drives, because nothing before step 9 needs them. Install those when you actually want a file to send someone, and only for the format you want — check what is already on the machine first.
 
 ```bash
 cd Code && uv run python 16_export_report.py
