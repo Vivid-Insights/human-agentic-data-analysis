@@ -612,7 +612,7 @@ The consequence for the trajectories is direct: their vertical path carries mean
 
 ![phase_portrait](Code/outputs/figures/phase_portrait.png)
 
-<small><b>Figure 3</b> (as in the report)<b>.</b> Arrows magnified twice; the magnification is set automatically so a typical arrow spans about 4% of the vertical axis.</small>
+<small><b>Figure 4</b> (as in the report)<b>.</b> Arrows magnified twice; the magnification is set automatically so a typical arrow spans about 4% of the vertical axis.</small>
 
 #### What this does and does not establish
 
@@ -684,7 +684,6 @@ The consequence for the trajectories is direct: their vertical path carries mean
 *Step 5 complete. Next: step 6 — the `Abstract`, and the background for the `Introduction`.*
 | 43 | **Added the `Disclaimer` section** between `Discussion` and `Appendix`, stating that the report was written with the help of agentic AI at every stage. It is standing text in the report template rather than something a step fills in, so any analysis started from this folder carries it from the outset. Also **reordered this log**: entries 20 and 21, and 41 and 42, had been written out of sequence by insertions that keyed off the wrong marker row. | `Report.md`; this log |
 | 44 | **Exported the report to Word** (step 8), to `Code/outputs/Happiness.docx` with pandoc 3.10.2. Verified rather than assumed: four figures embedded, and every non-ASCII character in the source present in the output, checked one by one against `word/document.xml`. Captions arrive at body size and weight — the paragraph is there and the `<small>` and `<b>` tags are gone, with no bold run and no size override — so a legend no longer reads as one. No PDF: that needs a LaTeX engine, and its default font drops `ρ` and `⁻` without failing. | `Sample Report/Code/outputs/Happiness.docx` |
-| 45 | **Cut the report after reviewing student reports** (2026-12-20). The cuts follow the step 7 reflection questions: one answer per question, fewer numbers, the Introduction's references brought back in the Discussion. Removed: the influence checks, Spearman's ρ and the lower-bound claim from sub-question 1; the R² for each model from sub-question 2; the joint p-value from sub-question 3; the defences of choices in `Methods`; the long reading of Figure 2, shortened to four sentences; and the result and figure for happiness predicting healthy life expectancy (old Figure 3), because it rests on an interpolated series and could say nothing. The phase portrait is now Figure 3. The abstract's last sentences were rewritten to say what we now know, and the Discussion was rewritten to return to Deaton (2008), Stevenson and Wolfers (2008), Kahneman and Deaton (2010), Diener and Chan (2011) and Steptoe (2019). Abstract to Discussion fell from 3,492 to 2,227 words. The workings for the removed result stay above, and no script or output changed. |
 
 ## Code Summary
 
