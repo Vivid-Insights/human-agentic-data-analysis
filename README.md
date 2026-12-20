@@ -56,8 +56,7 @@ The report also carries a standing disclaimer, between `Limitations` and `Append
 | `Attachments/` | Your data. Never modified. |
 | `Code/` | The environment and `viz_style.py`, which carries the figure conventions. Your scripts and outputs go here. |
 | [Setup.md](Setup.md) | Installation and the everyday commands. |
-| [Sample Report/](Sample%20Report/) | A finished analysis, self-contained, as an illustration — with its own code, outputs and walkthrough. The source data is not included; see its `Attachments/SOURCE.md` to download it. |
-| [Sample Report/Analysis Steps.md](Sample%20Report/Analysis%20Steps.md) | A walkthrough of that analysis with the prompts used, for showing someone how the folder works. |
+| [Sample Report/](Sample%20Report/) | Two finished analyses, happiness and health (`Happiness.md`) and forest loss and income (`Deforestation.md`), each with its own appendix, code and outputs, as illustrations. The happiness source data is not included; see `Attachments/SOURCE.md` to download it. |
 
 ## Report and appendix
 
