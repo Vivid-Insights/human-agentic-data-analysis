@@ -43,6 +43,8 @@ The new step asks the agent to write three to five paragraphs, addressed to the 
 
 It also asks the agent to be fair: quote rather than paraphrase, check every claim against the report, claim no more than the report supports, and say so when the analysis is sound and the comments are about presentation. These rules came from drafting the course reviews with the agent, where its first drafts sometimes overstated what a report said.
 
+A review judges the report on its own terms, never against other reports (`772f99c`): no ranking and no relative praise or criticism. Drafting the course reviews showed how easily a sentence such as "the best link I have seen in these reports" slips in, and it tells the author nothing about their own report.
+
 The agent produces the review and stops (`03f3c5a`). It ends by asking the user to read the review and make any changes themselves, and it neither edits the report nor offers to. Revising their own report after reading a review is the user's part of the work.
 
 ## Changes to the sample reports
