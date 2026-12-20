@@ -31,12 +31,12 @@ This workspace is for working through a data analysis **one step at a time, with
     - **Compare the shape, not the content.** How much of a caption explains the way to read the figure, how much of a method paragraph is choices rather than procedure, where a limitation sits relative to the conclusion it qualifies, what was left in the appendix rather than lifted into the report. Never the numbers, the prose or the subject matter: those belong to a different analysis and copying them is already forbidden.
     - **A difference is not a fault.** The sample is an example and not a specification. This analysis may rightly have fewer sub-questions, no phase portrait, or a structure the sample does not have at all. Propose the improvement, say what it would buy, and leave the decision to the user.
     - **Say so when the comparison finds nothing.** *"The sample's result paragraphs each name the sub-question, give the estimate with its interval, and stop; ours do the same"* is worth the user's time. A comparison that reports nothing has to be distinguishable from one that was never made.
-    - **Step 8 compares the export rather than a section.** `Sample Report/Deforestation/Code/outputs/Deforestation.pdf` is what a finished conversion of one of these reports looks like; check the four things that break in conversion against it.
+    - **Step 9 compares the export rather than a section.** `Sample Report/Deforestation/Code/outputs/Deforestation.pdf` is what a finished conversion of one of these reports looks like; check the four things that break in conversion against it.
 - **Answer sub-questions one at a time.** Work through the sub-questions agreed in step 2 in order, and finish one before starting the next. Do not batch them, and do not answer a later one because it happens to fall out of the same code.
 - **Agree the method before applying it.** For each sub-question, say what you propose to do and why, name the assumptions it rests on, and get the user's agreement before producing the result. If a method turns out to be unsound once started, stop and say so rather than quietly switching to another.
 - **`Report.md` is built up as the work proceeds, not written at the end.** Each step adds only its own part: the research questions in step 2, the figures in step 3, the `Methods` and `Results` paragraphs in step 4, the `Discussion` and `Limitations` in step 5, the background and `Abstract` in step 6. Nothing enters a section ahead of the step that owns it, and interim results, workings and observations always go in `Appendix.md` instead.
 - **The `Disclaimer` section is already written, and it stays.** `Report.md` arrives with a disclaimer between `Limitations` and `Appendix` saying the report was written with the help of agentic AI at every stage. It is not a placeholder and no step fills it in.
-  - **Step 8 will not export until the user has confirmed they have read it.** That is the point at which the report is published, and publishing it is what turns the disclaimer into a disclosure the user is making.
+  - **Step 9 will not export until the user has confirmed they have read it.** That is the point at which the report is published, and publishing it is what turns the disclaimer into a disclosure the user is making.
   - Do not remove it, do not soften it, and do not move it further down. If the user rewrites the wording, keep theirs.
   - It is in the template from the start rather than added at the end for the same reason the research questions go in early: a fact about how the document was produced should not depend on anyone remembering to disclose it once the work is done.
 - **Do not leave markers in the report for work that was not done.** If a sub-question is dropped, a test abandoned, or a method considered and rejected, take it out of `Report.md` completely. Do not replace it with a note saying it was set aside. *"A fourth question was framed and then set aside without being tested"* reports on the process rather than the findings, and leaves the reader wondering what the answer would have been.
@@ -75,7 +75,7 @@ When the user prefixes a message with **FRAMEWORK**, they are changing this docu
 - **Keep the two kinds of change in separate commits**, so a template commit can be cherry-picked without dragging analysis content onto `main`. If a change has already been committed with analysis content mixed in, say so and propose splitting it rather than promoting the whole commit.
 - **Say what was promoted.** Name the commit, say which branches it now exists on, and confirm both were pushed. If the push fails or the network is unavailable, say that too — an unpushed promotion is not a promotion, and silence reads as success.
 
-## The Eight Steps
+## The Nine Steps
 
 Work proceeds through these steps in order. Each is one or more separate exchanges. **Do not begin a step until the user asks for it**, and do not do a later step's work while carrying out an earlier one.
 
@@ -259,7 +259,26 @@ Read the finished report from beginning to end and list what is wrong with it. T
 - **Report the list; do not fix as you go.** The point of the step is the list. Fixing while reading loses the thread of the argument, and it takes the decisions away from the user, who may want a fault left alone or handled differently.
 - **Record the outcome in the `Analysis Log`**, including when nothing was found. A read-through that reports nothing has to be distinguishable from one that never happened.
 
-### Step 8 — Export
+### Step 8 — Review
+
+Write a short review of the finished report, as a reader who did not do the analysis would give it. Step 7 checks the report against itself; this step asks whether it works for someone else. Address the user as "you", in plain prose of three to five paragraphs, one theme each, and put the review in the conversation for the user to act on or not.
+
+- **Start with what works, concretely.** Name the passage, figure or decision and say why it works: a figure whose title states the finding and whose axis is labelled in plain words, a null result stated with what it could have detected, a direction stated before seeing the data. Praise that names nothing teaches nothing.
+- **Then the big picture, before any detail.**
+  - *Does the `Abstract` say what we now know that we didn't before?* If its last sentence only restates that something "depends" or "differs", draft the sentence it should end with, from the report's own results, and say "if that is right".
+  - *Does the aim structure the questions?* If the reader can't tell what the analysis is for until the `Discussion`, say what the aim seems to be and how stating it first would order the questions. This is reorganisation, not new work.
+  - *Does the analysis tell us anything about the world?* A model fitted to simulated data, or to a series the source built by interpolation, mostly recovers its own construction. Say so plainly, and point to the simplest test the real data could support.
+- **Then the test and the figures.**
+  - *Is the test the natural one, and is it named?* A comparison within the same units is paired, whether or not the word appears, and the figure should show the differences, not two separate groups.
+  - *Does each figure show the result its question is answered by?* Name any figure that shows raw data but not the fitted result, any figure that replots data already shown, any table that summarises a figure, and any change in chart style between figures. The fix is usually one figure per question in a shared style, with the others labelled as supporting checks, not moved out.
+  - *Can a reader say what one data point is?* What was measured, how, in what units, and what any symbol on an axis means. If this is only in axis labels or footers, ask for a short plain paragraph.
+- **Then the design, stated up front.** A constraint that limits every result, such as conditions always run in the same order, or one source supplying most of the data, belongs where the results are stated, not only in `Limitations`.
+- **Then length and numbers.** Name where the agent has produced many versions of one result (with and without exclusions, several measures, several metrics) and ask for one, chosen with a reason, with the rest in the appendix. Name paragraphs that answer no question.
+- **Then the links.** Does each reference in the `Introduction` come back in the `Discussion`? If the `Introduction` gives no earlier findings, the `Discussion` has nothing to agree with; say so. Does the report use "we" and the user's own voice?
+- **Be fair, and check every claim before making it.** Quote the report rather than paraphrase it. Check each number against the report and each statement against what the report actually says: no claim stronger than the report supports ("many", not "most"; "more often lower", not "lower"). Where the analysis is sound and the comments are about presentation, say so in the last paragraph.
+- **Do not fix anything.** The user decides what to change, and changes go back through the step they belong to. Record in the `Analysis Log` that the review was given and which points the user took up.
+
+### Step 9 — Export
 
 Turn the finished report into a file that can be sent to someone who does not have the vault.
 
@@ -397,7 +416,7 @@ Publishers block scripted requests. A `403` from a journal site is not a dead li
 
 ## The Sample Report
 
-`Sample Report/` holds two finished analyses, each worked through the eight steps: a question about World Happiness Report data (`Happiness.md`), and a test of whether forest loss follows an inverted U in income (`Deforestation.md`). They are there for one purpose: so a user who has not seen a report of this kind come together can look at what the documents contain when they are done. They differ in data, model and structure, which shows that the shape follows the question.
+`Sample Report/` holds two finished analyses, each worked through the steps: a question about World Happiness Report data (`Happiness.md`), and a test of whether forest loss follows an inverted U in income (`Deforestation.md`). They are there for one purpose: so a user who has not seen a report of this kind come together can look at what the documents contain when they are done. They differ in data, model and structure, which shows that the shape follows the question.
 
 - **Offer them when it would help, and not otherwise.** If the user is unsure what a section is for, what a figure caption should say, or how much detail belongs in the appendix rather than the report, point them at the corresponding part of both reports and their appendices. That is more use than describing it.
 - **Read it yourself before closing a step, from step 3 onwards.** This is a different use from offering it, and it is not optional — the rule is under `Step-by-Step Working`. Offering the sample is for when the user is unsure what a section is for; reading it is how you check your own work against a finished example before asking whether a step is done. Neither use licenses editing it.
