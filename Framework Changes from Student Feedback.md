@@ -1,0 +1,63 @@
+# Framework changes from student feedback, December 2026
+
+A record of the changes made to the agent's instructions and sample reports between 18 and 20 December 2026, while reviewing the final reports of the course. Each change gives what was changed, why, and where to find it. No student is named, and no report is described in a way that would identify it.
+
+## Background
+
+Reviewing the first nine final reports showed problems that came up again and again, mostly about presentation rather than analysis:
+
+- The abstract described what was done but not what we now know.
+- The same result was given in many versions (with and without exclusions, several measures, several metrics), because the agent made each one easy to produce.
+- Too many numbers in `Results`: intervals, p-values and fit statistics for every check.
+- Figures in different styles, figures that replotted data already shown, and figures that did not show the result their question was answered by.
+- The test used was not named, or was drawn in a way that did not match it (a paired comparison drawn as two separate groups).
+- A reader could not say what one data point was: the measurement was described only in axis labels or footers.
+- The `Discussion` did not come back to the references in the `Introduction`.
+- Design constraints that limit every result appeared only in `Limitations`.
+- In a few reports, the analysis could tell us little about the world, because the model was fitted to simulated or constructed data.
+
+Several of these problems were also present in the happiness sample report, which the instructions pointed students to as the model.
+
+## Changes to the instructions
+
+| Date | Commit | Change | Why |
+| --- | --- | --- | --- |
+| 18 Dec | `ae18bee` | Step 4: before running a test, draw a figure from simulated or schematic data showing what the test does and what a result either way would look like. The figure goes in the appendix. | So that the user understands the test before trusting its result. Simulated data, so the figure is not a look at the answer. |
+| 18 Dec | `7fe04f8` | Step 4: before running a test, the agent asks the user to explain in their own words what it estimates, what it assumes and what a result would mean, and runs it only once the explanation is right. | Agreement is not understanding. Several reports used methods whose authors could not have explained them. |
+| 18 Dec | `a6c1626` | Step 7: the agent asks the user to reflect on five questions and quotes the passages where the answer might be no: is each question answered once; what could be cut; are there too many numbers; could anyone understand the `Abstract`; does the `Discussion` come back to the `Introduction`. | The course feedback, turned into a check the agent runs before export. |
+| 18 Dec | `e9bfa39` | Step 7: a sixth question, on points of tension: results that pull in different directions, a finding that disagrees with a source, a claim a limitation weakens, a conclusion stronger than its result. | Tensions were usually present but not stated. |
+| 20 Dec | `874c7ce` | Two samples instead of one. The agent compares each step with both, and at step 7 compares the whole report with both on length, numbers per section, how the `Abstract` ends, and the link from `Discussion` to `Introduction`. | Students had used the deforestation report as their model, but it was only on a separate branch. |
+| 20 Dec | `0d1bc4c` | The export check compares with the deforestation PDF; the development walkthrough is no longer part of the workspace. | The walkthrough was a development record, and the Word export was out of date. |
+| 20 Dec | `cbad9b0` | New step 8, Review: the agent writes a short review of the finished report as an outside reader would give it. Export becomes step 9. | To give users the kind of feedback the course reviews gave, before they submit. |
+
+### The review step
+
+The new step asks the agent to write three to five paragraphs, addressed to the user, in this order:
+
+1. What works, named concretely: the passage, figure or decision, and why it works.
+2. The big picture: whether the `Abstract` says what we now know (and, if not, a draft of the sentence it should end with); whether the aim structures the questions; whether the analysis can tell us anything about the world.
+3. The test and the figures: whether the natural test is used and named; whether each figure shows the result its question needs, in a shared style; whether a reader can say what one data point is.
+4. The design: constraints that limit every result, stated where the results are.
+5. Length and numbers: many versions of one result reduced to one, chosen with a reason.
+6. The links: whether the `Discussion` returns to the `Introduction`, and whether the report is in the user's own voice.
+
+It also asks the agent to be fair: quote rather than paraphrase, check every claim against the report, claim no more than the report supports, and say so when the analysis is sound and the comments are about presentation. These rules came from drafting the course reviews with the agent, where its first drafts sometimes overstated what a report said.
+
+The agent does not fix anything in this step. The user decides what to act on, and changes go back through the step they belong to.
+
+## Changes to the sample reports
+
+| Date | Commit | Change |
+| --- | --- | --- |
+| 20 Dec | `3b079ed`, reverted in `0f24b38` | A heavy cut of the happiness sample, which also rewrote the `Abstract` and `Discussion`. Reverted, because it changed the meaning of text the author had written by hand. |
+| 20 Dec | `4b63d39` | A gentle cut of the happiness sample instead: whole sentences only, `Abstract` and `Discussion` untouched. Removed defences of choices in `Methods`, a rank correlation, a joint p-value, and sentences repeated from `Methods` or a caption. From 3,492 to 3,158 words. |
+| 20 Dec | `74b75f7`, `76aee7d` | The deforestation analysis moved from its own branch into `Sample Report/`, beside the happiness one. Re-run from its new place, all seven data outputs were byte-identical. The branch was then deleted. |
+| 20 Dec | `7c68860` | A gentle cut of the deforestation sample: nine clauses carrying numbers removed from `Results`. From 3,202 to 3,122 words. |
+| 20 Dec | `0185c72` | The happiness `Abstract` corrected from "about half" to "about two-fifths", matching `Results`. The walkthrough and the Word export removed. |
+
+A lesson from the reverted cut: an agent asked to shorten a document will rewrite it unless told not to. Shortening by deleting whole sentences kept the author's meaning; rewriting changed it.
+
+## Other changes
+
+- `Submissions/` is ignored on every branch (`5bb501c` on `main`, `4e1070a` on `socio-dynamical-systems`), so student reports and reviews cannot be committed. A search of every commit on every branch found that none ever had been.
+- Changes go one way, from `main` into the socioeconomic dynamical systems project, never back. That project received adapted versions of the step 4 and step 7 changes (`1b6d942`, `9a76692`). It does not yet have the review step.
