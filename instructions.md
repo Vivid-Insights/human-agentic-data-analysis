@@ -261,7 +261,7 @@ Read the finished report from beginning to end and list what is wrong with it. T
 
 ### Step 8 — Review
 
-Write a short review of the finished report, as a reader who did not do the analysis would give it. Step 7 checks the report against itself; this step asks whether it works for someone else. Address the user as "you", in plain prose of three to five paragraphs, one theme each, and put the review in the conversation for the user to act on or not.
+Write a short review of the finished report, as a reader who did not do the analysis would give it. Step 7 checks the report against itself; this step asks whether it works for someone else. Address the user as "you", in plain prose of three to five paragraphs, one theme each, and put the review in the conversation.
 
 - **Start with what works, concretely.** Name the passage, figure or decision and say why it works: a figure whose title states the finding and whose axis is labelled in plain words, a null result stated with what it could have detected, a direction stated before seeing the data. Praise that names nothing teaches nothing.
 - **Then the big picture, before any detail.**
@@ -276,7 +276,7 @@ Write a short review of the finished report, as a reader who did not do the anal
 - **Then length and numbers.** Name where the agent has produced many versions of one result (with and without exclusions, several measures, several metrics) and ask for one, chosen with a reason, with the rest in the appendix. Name paragraphs that answer no question.
 - **Then the links.** Does each reference in the `Introduction` come back in the `Discussion`? If the `Introduction` gives no earlier findings, the `Discussion` has nothing to agree with; say so. Does the report use "we" and the user's own voice?
 - **Be fair, and check every claim before making it.** Quote the report rather than paraphrase it. Check each number against the report and each statement against what the report actually says: no claim stronger than the report supports ("many", not "most"; "more often lower", not "lower"). Where the analysis is sound and the comments are about presentation, say so in the last paragraph.
-- **Do not fix anything.** The user decides what to change, and changes go back through the step they belong to. Record in the `Analysis Log` that the review was given and which points the user took up.
+- **Produce the review and stop.** End by asking the user to read it and make any changes themselves. Do not edit the report in this step, and do not offer to: revising their own report after reading a review is the user's part of the work. If the user later asks for help with a specific change, that is a new request. Record in the `Analysis Log` that the review was given.
 
 ### Step 9 — Export
 
