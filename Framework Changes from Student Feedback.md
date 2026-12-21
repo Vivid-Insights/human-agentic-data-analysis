@@ -29,6 +29,7 @@ Several of these problems were also present in the happiness sample report, whic
 | 20 Dec | `874c7ce` | Two samples instead of one. The agent compares each step with both, and at step 7 compares the whole report with both on length, numbers per section, how the `Abstract` ends, and the link from `Discussion` to `Introduction`. | Students had used the deforestation report as their model, but it was only on a separate branch. |
 | 20 Dec | `0d1bc4c` | The export check compares with the deforestation PDF; the development walkthrough is no longer part of the workspace. | The walkthrough was a development record, and the Word export was out of date. |
 | 20 Dec | `cbad9b0` | New step 8, Review: the agent writes a short review of the finished report as an outside reader would give it. Export becomes step 9. | To give users the kind of feedback the course reviews gave, before they submit. |
+| 21 Dec | `cada178` | Step 4: check the shape of the data before fitting a straight line, with the fitted line drawn on the figure; check that the data overlap enough to support an adjustment, for example with one panel per band of the adjustment variable; explain every equation in words. Step 8: the review checks the same. | Later reviews found slopes fitted to data that bend, adjustments resting on little overlap, and tests given only as formulas, including a correlation on a handful of group averages and a statistic built from means on heavy-tailed data. |
 
 ### The review step
 
