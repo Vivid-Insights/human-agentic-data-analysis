@@ -1,6 +1,6 @@
 # Framework changes from student feedback, December 2026
 
-A record of the changes made to the agent's instructions and sample reports between 18 and 29 December 2026, while reviewing the final reports of the course. Each change gives what was changed, why, and where to find it. No student is named, and no report is described in a way that would identify it.
+A record of the changes made to the agent's instructions and sample reports between 18 and 30 December 2026, while reviewing the final reports of the course. Each change gives what was changed, why, and where to find it. No student is named, and no report is described in a way that would identify it.
 
 ## Background
 
@@ -31,6 +31,7 @@ Several of these problems were also present in the happiness sample report, whic
 | 20 Dec | `cbad9b0` | New step 8, Review: the agent writes a short review of the finished report as an outside reader would give it. Export becomes step 9. | To give users the kind of feedback the course reviews gave, before they submit. |
 | 21 Dec | `cada178` | Step 4: check the shape of the data before fitting a straight line, with the fitted line drawn on the figure; check that the data overlap enough to support an adjustment, for example with one panel per band of the adjustment variable; explain every equation in words. Step 8: the review checks the same. | Later reviews found slopes fitted to data that bend, adjustments resting on little overlap, and tests given only as formulas, including a correlation on a handful of group averages and a statistic built from means on heavy-tailed data. |
 | 29 Dec | `84d2390` | Step 6: before any drafting, the user writes five or six sentences in their own words, as if emailing a colleague, and the abstract and conclusion are built from them; at most 150 words and three numbers in the abstract; at most two paragraphs of background before the question; every technical term explained in everyday words, with one name per thing. Step 5: the `Discussion` ends with one plain sentence per question and one on what we now know. Step 7: a cold-reader test, in which a fresh agent with no context reads each of the three sections alone and says what it found, what the question is, and what we now know. | See "Writing for a reader" below. |
+| 30 Dec | `34bff94` | Step 8 rewritten after all 23 course reviews were finished: the checklist is for looking, and the review raises one labelled main point and at most two or three more, in about 250 to 350 words; points the reviewer has inferred are put as questions; points that rest on knowledge the reviewer can't check, or on numbers not computed, are left out or kept qualitative. New checks: the unit of replication, whether more data would be cheap, whether a difference was defined before testing, analyst choices that change the answer, one unit driving the result, measures built from each other, where the data came from, intervals that describe no real uncertainty, the most interesting result buried in a control or exception, a null framed by what it rules out, and a concrete replacement for each weak figure. Step 4 gains four rules: name the unit of replication, decide how large an effect matters, check whether a choice changes the answer, and prefer one model on all the data. | The same problems recurred across many reviews, and the reviewer's own edits to the drafts showed how a review should be written: shorter, one main point, questions rather than assertions where unsure, nothing the reviewer couldn't defend. |
 
 ### Writing for a reader
 
@@ -40,6 +41,10 @@ Abstracts, introductions and conclusions were often long and hard to follow, eve
 - When the agent wrote a plain summary of a report for the reviewer, it was almost always easier to understand than the author's version, although the authors had used AI too. The agent had been asked to be thorough, and it was; it does not cut unless asked to.
 
 So the plain version now comes first and comes from the user: the abstract and conclusion are built from their own five or six sentences, checked against the results but kept in their words. Firm limits make "concise" checkable rather than a matter of taste, and the cold-reader test checks whether the sections work without either the user or the agent having to judge their own writing. A plain summary still has to be checked against the report: in drafting the course reviews, the agent's own summaries sometimes claimed more than a report supported.
+
+### What the reviewer's edits taught
+
+Reading the final versions of the course reviews against the agent's drafts showed how the reviewer wanted a review to work, and these became rules (`34bff94`). The reviewer cut drafts by a third or more, and kept one clearly labelled main point. Inferences became questions ("Is the correlation calculated on the averages? If so…"). A point resting on subject knowledge the reviewer could not check was dropped, even when it seemed plausible, and a number the agent had suggested but not computed was kept qualitative. "I got a bit lost" stayed in, because it is useful to the author. The most valued suggestions were concrete: the figure that would show the result, the simpler test, the design for the next study.
 
 ### The review step
 
