@@ -201,6 +201,7 @@ Write the `Discussion` and `Limitations` sections of `Report.md`. Both belong to
 - **No new analysis.** If a question arises that needs computing, say so and stop — that is a new step, not part of this one.
 - Interpretation belongs here; that is what the section is for. Grading the evidence still does not. Say what the data supports and what it cannot; do not tell the reader how much to be impressed.
 - Nothing enters the `Discussion` or `Limitations` that is not already established in `Results` or `Appendix.md`.
+- **End the `Discussion` with a short conclusion:** one plain sentence answering each question, then one sentence on what we now know that we didn't before. No new caveats; those belong in `Limitations`.
 
 ### Step 6 — Background and abstract
 
@@ -219,7 +220,14 @@ By this point `Report.md` holds everything but these two. Steps 2 to 5 have put 
 - **The background explains why the questions were worth asking**, and the questions were fixed in step 2 so that the report could not drift toward whatever turned out to be interesting. Keep that protection: the background motivates the questions as asked, it does not quietly restate them to fit the answers.
 - **Mark what could not be supported.** If a claim the structure needs turns out to have no source behind it, say so and leave it out rather than softening it into something vague enough to pass. A gap the user can see is worth more than a sentence they cannot check.
 
+**First, ask the user to write the plain version in their own words.** Before drafting the background, the abstract or the conclusion, ask the user for five or six sentences written as if emailing a colleague: what the question was, what they did, what they found, and what we now know. Do not draft it for them. The abstract and the conclusion are then built from this text: check every claim and number in it against the results, and keep the user's wording and level of language wherever it is correct. A summary written quickly to a person is usually clearer than one drafted section by section, and it puts the report in the user's own voice.
+
+- **Keep the background short enough that the question arrives early.** At most two paragraphs of background before the question, and the question itself stated in plain words.
+- **Explain every technical term in everyday words the first time it appears** in the `Abstract`, `Introduction` and conclusion, or replace it. Give each thing one name and keep it throughout.
+
 **Write the `Abstract` last**, once the background is settled and every other section is final.
+
+- **At most 150 words and at most three numbers,** ending with what we now know.
 
 - **It is the one place that states the findings up front.** The rule against anticipating conclusions governs the `Introduction`; the abstract exists to give the answer before the argument, so the two are not in conflict.
 - **Follow this order, roughly a sentence to each.** One paragraph.
@@ -243,6 +251,7 @@ Read the finished report from beginning to end and list what is wrong with it. T
 
 - **Compare the whole report with both samples,** `Sample Report/Happiness.md` and `Sample Report/Deforestation.md`, before answering the reflection questions below. Compare length, how many numbers each `Results` section carries, how the `Abstract` ends, and whether the `Discussion` returns to the `Introduction`'s references. Where this report is longer or carries more numbers than both samples, say so and point to the passages.
 
+- **Run a cold-reader test on the `Abstract`, the `Introduction` and the conclusion.** Give each section on its own to a fresh agent with no other context, and ask: from the abstract alone, what was found, in one sentence; from the introduction alone, what is the question; from the conclusion alone, what do we now know. Show the user the answers beside what the report intends. Where an answer is wrong or vague, that section is not doing its job; list it, and let the user rewrite it.
 - **Read it in order, in one pass, as a reader would.** Not section by section, and not searching for anything in particular. A term defined twice, a claim made in `Results` and contradicted in `Discussion`, a figure discussed before it appears — none of these are visible from inside the section that contains half of them.
 - **Check the argument runs end to end.** Each sub-question should be asked in the `Introduction`, its method given in `Methods`, its answer in `Results`, and its meaning in `Discussion`. One missing from any of the four is the commonest structural fault, and the easiest to miss once every section looks complete on its own.
 - **Re-check everything that goes stale.** Every number against the generated output, every figure reference against the figure it now points to, every cross-reference to another section. `When Something Changes` lists how these break.
