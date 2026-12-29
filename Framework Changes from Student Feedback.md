@@ -1,6 +1,6 @@
 # Framework changes from student feedback, December 2026
 
-A record of the changes made to the agent's instructions and sample reports between 18 and 20 December 2026, while reviewing the final reports of the course. Each change gives what was changed, why, and where to find it. No student is named, and no report is described in a way that would identify it.
+A record of the changes made to the agent's instructions and sample reports between 18 and 29 December 2026, while reviewing the final reports of the course. Each change gives what was changed, why, and where to find it. No student is named, and no report is described in a way that would identify it.
 
 ## Background
 
@@ -30,6 +30,16 @@ Several of these problems were also present in the happiness sample report, whic
 | 20 Dec | `0d1bc4c` | The export check compares with the deforestation PDF; the development walkthrough is no longer part of the workspace. | The walkthrough was a development record, and the Word export was out of date. |
 | 20 Dec | `cbad9b0` | New step 8, Review: the agent writes a short review of the finished report as an outside reader would give it. Export becomes step 9. | To give users the kind of feedback the course reviews gave, before they submit. |
 | 21 Dec | `cada178` | Step 4: check the shape of the data before fitting a straight line, with the fitted line drawn on the figure; check that the data overlap enough to support an adjustment, for example with one panel per band of the adjustment variable; explain every equation in words. Step 8: the review checks the same. | Later reviews found slopes fitted to data that bend, adjustments resting on little overlap, and tests given only as formulas, including a correlation on a handful of group averages and a statistic built from means on heavy-tailed data. |
+| 29 Dec | `84d2390` | Step 6: before any drafting, the user writes five or six sentences in their own words, as if emailing a colleague, and the abstract and conclusion are built from them; at most 150 words and three numbers in the abstract; at most two paragraphs of background before the question; every technical term explained in everyday words, with one name per thing. Step 5: the `Discussion` ends with one plain sentence per question and one on what we now know. Step 7: a cold-reader test, in which a fresh agent with no context reads each of the three sections alone and says what it found, what the question is, and what we now know. | See "Writing for a reader" below. |
+
+### Writing for a reader
+
+Abstracts, introductions and conclusions were often long and hard to follow, even when the analysis behind them was careful. Two observations from the reviews led to the changes of 29 December (`84d2390`):
+
+- Several students wrote a clearer summary of their work in the email they sent with the report than in the report's own abstract. Written quickly, in their own words, to a person, it came out plain; drafted section by section with the agent, it came out dense.
+- When the agent wrote a plain summary of a report for the reviewer, it was almost always easier to understand than the author's version, although the authors had used AI too. The agent had been asked to be thorough, and it was; it does not cut unless asked to.
+
+So the plain version now comes first and comes from the user: the abstract and conclusion are built from their own five or six sentences, checked against the results but kept in their words. Firm limits make "concise" checkable rather than a matter of taste, and the cold-reader test checks whether the sections work without either the user or the agent having to judge their own writing. A plain summary still has to be checked against the report: in drafting the course reviews, the agent's own summaries sometimes claimed more than a report supported.
 
 ### The review step
 
